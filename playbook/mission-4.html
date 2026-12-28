@@ -355,7 +355,14 @@ function mischen(a){
   for (var j=a.length-1; j>0; j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
   return a;
 }
-function sichern(){ if(window.tafelZeichnen)tafelZeichnen(); try { localStorage.setItem('olfi-stand', JSON.stringify(QUIZ_SPEICHER)); } catch(e){} window.claude && claude.hot && claude.hot.snapshot && claude.hot.snapshot(function(){ return QUIZ_SPEICHER; }); }
+function gratZeigen(){
+  [["k","grat-k",14],["r","grat-r",14]].forEach(function(e){
+    var el=document.getElementById(e[1]); if(!el)return;
+    var z=QUIZ_SPEICHER[e[0]];
+    el.hidden=!(z&&z.fertig&&z.richtig>=e[2]);
+  });
+}
+function sichern(){ if(window.tafelZeichnen)tafelZeichnen(); if(window.gratZeigen)gratZeigen(); try { localStorage.setItem('olfi-stand', JSON.stringify(QUIZ_SPEICHER)); } catch(e){} window.claude && claude.hot && claude.hot.snapshot && claude.hot.snapshot(function(){ return QUIZ_SPEICHER; }); }
 function konfetti(){
   var farben = ['#f2c94c', '#e07856', '#8a8b3e', '#5b7fc0', '#9ec97f'];
   for (var k = 0; k < 44; k++){
@@ -878,6 +885,7 @@ function start(d){ d = d || {};
   makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/wcd-zerti.jpg", badge:"Mission World Cleanup Day", alt:d.w});
   ["k","r","w","dc"].forEach(function(x){ if(!QUIZ_SPEICHER[x] && d[x]) QUIZ_SPEICHER[x]=d[x]; });
   if (window.tafelZeichnen) tafelZeichnen();
+  gratZeigen();
 }
 if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function(d){ start(d); }); } else { start((window.claude && claude.hot && claude.hot.data) || {}); }
 </script>
