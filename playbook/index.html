@@ -66,15 +66,6 @@ img[width],video[width]{height:auto !important}
 .hero-bild .maskottchen{position:absolute;width:40%;right:-16px;bottom:-24px;transform:rotate(5deg)}
 @media (max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.hero p.sub{margin:0 auto}.hero-bild{margin:8px 18px 20px}.hero-bild .maskottchen{width:36%}}
 </style>
-<header class="hero wrap" id="start">
-<div class="hero-bild">
-<img class="cover" src="img/k1-cover.jpg" alt="Comic-Cover: Olfi und das Klima – Olfi surft auf der großen Welle" width="1100" height="1951">
-</div>
-<div class="hero-text">
-<a class="cta" href="#comic">Los geht’s – zur Geschichte ▶</a>
-</div>
-</header>
-
 <!-- ===== Intro / Serie ===== -->
 <style>
 .tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:14px 0}
@@ -125,6 +116,9 @@ img[width],video[width]{height:auto !important}
 </style>
 <section class="comic band" id="comic" style="background:rgba(91,127,192,.09);padding-top:22px;padding-bottom:26px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte)">
 <span class="nr" style="background:var(--blau-tief)">Mission Klima</span>
+<div class="hero-bild" id="start" style="max-width:360px;margin:14px auto 10px">
+<img class="cover" src="img/k1-cover.jpg" alt="Comic-Cover: Olfi und das Klima – Olfi surft auf der großen Welle" width="1100" height="1951">
+</div>
 <h2>🌡️ Olfi und das Klima</h2>
 <p>In seiner ersten Mission erforscht Olfi die <strong>planetaren Grenzen</strong>, entdeckt, warum der <strong>Overshoot Day</strong> jedes Jahr früher kommt – und sucht nach Wegen, <strong>Klimaangst zu überwinden</strong>. Es geht um Freundschaft, Mut und die Kraft, niemals aufzugeben.</p>
 <h2>Boom! Die Geschichte beginnt …</h2>
@@ -252,15 +246,13 @@ img[width],video[width]{height:auto !important}
 </style>
 <section class="lektion band" id="recycling" style="background:rgba(224,120,86,.10);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
 <span class="nr" style="background:var(--koralle)">Mission Recycling</span>
-<h2>Olfi und das Recycling</h2>
-
-<div class="serie2-kopf">
-<div>
-<p>Olfis Abenteuer geht weiter! Vom Müllstrudel im Pazifik führt seine Reise mitten hinein in die Welt des Recyclings – mit fünf neuen Lektionen, drei Comic-Kapiteln und einem eigenen Quiz samt Urkunde.</p>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/ySUco_atmSs" title="Intro: Olfi – das Müllmonster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-</div>
+<div class="hero-bild" style="max-width:360px;margin:14px auto 10px">
 <img src="img/rec-cover.jpg" alt="Comic-Cover: Olfi Recycelt" loading="lazy" width="1346" height="2387">
 </div>
+<h2>Olfi und das Recycling</h2>
+
+<p>Olfis Abenteuer geht weiter! Vom Müllstrudel im Pazifik führt seine Reise mitten hinein in die Welt des Recyclings – mit fünf neuen Lektionen, drei Comic-Kapiteln und einem eigenen Quiz samt Urkunde.</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/ySUco_atmSs" title="Intro: Olfi – das Müllmonster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 
 <h3 style="font-size:28px">Comic: Was bisher geschah …</h3>
 <div class="panels" id="panels-rec1" tabindex="0" aria-label="Comic-Rückblick, mit Pfeiltasten blätterbar">
@@ -1537,6 +1529,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
 </div>
 </details>
+<p style="text-align:center;margin:16px 0 4px"><a class="cta" onclick="popZu()" href="#comic">Los geht’s – zur Geschichte ▶</a></p>
 </div>
 </div>
 <div class="popup-hinter" id="pop-toolbox" hidden>
