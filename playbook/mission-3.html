@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Create Future Playbooks – Mission 3: Olfi und der World Cleanup Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#faf6ec;--tinte:#2b2545;--oliv:#8a8b3e;--oliv-dunkel:#5f6025;--blau:#5b7fc0;--blau-tief:#3b5a9e;--gelb:#f2c94c;--koralle:#e07856;--karte:#ffffff;--rand:#e5ddc9}
+@media (prefers-color-scheme:dark){:root{--papier:#201d2e;--tinte:#efe9da;--karte:#2b2740;--rand:#3c3758;--oliv:#a3a455;--blau:#7d9bd4}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:'Patrick Hand',cursive;line-height:1.15;letter-spacing:.3px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blau-tief)}
+@media (prefers-color-scheme:dark){a{color:var(--blau)}}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.band{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+main p{max-width:70ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+img[width],video[width]{height:auto !important}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<style>
+[id]{scroll-margin-top:72px}
+.nav2{border-top:2px dashed rgba(42,39,58,.25);padding-top:6px;margin-top:2px}
+.nav2 button{font-family:'Patrick Hand',cursive;font-size:17px;color:var(--tinte);background:rgba(138,139,62,.12);border:2px solid var(--oliv);border-radius:999px;padding:4px 14px;cursor:pointer}
+.popup-box section{margin:0 0 26px !important;padding-left:0 !important;padding-right:0 !important}
+.popup-hinter[hidden]{display:none}
+.popup-hinter{position:fixed;inset:0;z-index:70;background:rgba(42,39,58,.55);display:flex;align-items:flex-start;justify-content:center;padding:76px 14px 24px;overflow:auto}
+.popup-box{background:var(--papier);border:3px solid var(--tinte);border-radius:18px;box-shadow:6px 6px 0 var(--rand);max-width:780px;width:100%;padding:16px 20px 20px;position:relative}
+.popup-zu{position:absolute;top:8px;right:10px;font-size:20px;line-height:1;background:var(--papier);border:2px solid var(--tinte);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--tinte)}
+.nav{position:sticky;top:0;z-index:50;background:var(--papier);border-bottom:3px solid var(--tinte);overflow-x:auto;white-space:nowrap}
+.nav .wrap{display:flex;gap:4px;padding:8px 20px}
+.nav a{font-family:'Patrick Hand',cursive;font-size:18px;text-decoration:none;color:var(--tinte);padding:6px 14px;border-radius:999px;border:2px solid transparent}
+.nav a:hover{border-color:var(--tinte);background:var(--gelb);color:#2b2545}
+</style>
+<nav class="nav" aria-label="Kapitel"><div class="wrap">
+<a href="../" title="Zur Playbook-Übersicht">⌂</a>
+<a href="#wcd">Start</a>
+</div>
+<div class="wrap nav2">
+<button type="button" onclick="popAuf('pop-tafel')">🗺️ Missionstafel</button>
+<button type="button" onclick="popAuf('pop-lektionen')">📚 Lektionen</button>
+<button type="button" onclick="popAuf('pop-quiz')">🧠 Quiz</button>
+<button type="button" onclick="popAuf('pop-toolbox')">🧰 Toolbox</button>
+</div></nav>
+
+<!-- ===== Hero ===== -->
+<style>
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:46px 20px 40px}
+.hero .serie{font-family:'Patrick Hand',cursive;color:var(--oliv-dunkel);font-size:20px;margin:0}
+@media (prefers-color-scheme:dark){.hero .serie{color:var(--oliv)}}
+.hero h1{font-size:clamp(40px,6.5vw,62px);margin:4px 0 8px}
+.hero p.sub{max-width:46ch;font-size:18px;margin:0}
+.badge{display:inline-block;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;margin-top:14px}
+.cta{display:inline-block;font-family:'Patrick Hand',cursive;font-size:21px;background:var(--koralle);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:9px 26px;text-decoration:none;box-shadow:4px 4px 0 var(--rand);margin-top:16px}
+.cta:active{transform:translate(2px,2px);box-shadow:none}
+.hero-bild{position:relative;margin:0 14px 14px 0}
+.hero-bild .cover{display:block;margin:0 auto;max-width:100%;max-height:560px;border:3px solid var(--tinte);border-radius:16px;box-shadow:9px 9px 0 var(--rand);transform:rotate(-2deg)}
+.hero-bild .maskottchen{position:absolute;width:40%;right:-16px;bottom:-24px;transform:rotate(5deg)}
+@media (max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.hero p.sub{margin:0 auto}.hero-bild{margin:8px 18px 20px}.hero-bild .maskottchen{width:36%}}
+</style>
+<!-- ===== Intro / Serie ===== -->
+<style>
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:14px 0}
+.tafel a{display:flex;flex-direction:column;gap:4px;background:var(--papier);border:2px solid var(--tinte);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 var(--rand)}
+.tafel .tnr{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.tafel b{font-family:'Patrick Hand',cursive;font-size:1.15rem}
+.tafel .tinfo{font-size:.9rem;opacity:.85}
+.tafel .tstat{font-style:normal;font-size:.85rem;opacity:.75;margin-top:4px}
+.tafel .tstat.zurueck{opacity:1;font-weight:700}
+.karte{background:var(--karte);border:2px solid var(--tinte);border-radius:18px;padding:24px 26px;margin:18px 0;box-shadow:5px 5px 0 var(--rand)}
+.karte h2{margin-top:0;font-size:32px}
+.video{display:flex;gap:14px;align-items:center;background:var(--karte);border:2px solid var(--tinte);border-radius:14px;padding:12px 16px;margin:12px 0;text-decoration:none;color:var(--tinte);box-shadow:4px 4px 0 var(--rand)}
+.video:hover{background:var(--gelb);color:#2b2545}
+.video .play{flex:0 0 46px;height:46px;border-radius:50%;background:var(--koralle);border:2px solid var(--tinte);display:grid;place-items:center}
+.video .play svg{margin-left:3px}
+.video b{font-family:'Patrick Hand',cursive;font-size:19px;font-weight:400;display:block}
+.video small{opacity:.75}
+.hinweis{font-size:14px;opacity:.75;margin:4px 0 0}
+.vtag{display:inline-block;background:var(--oliv);color:#fff;border:1.5px solid var(--tinte);border-radius:999px;padding:0 9px;font-style:normal;font-size:12.5px;font-family:'Nunito',sans-serif;font-weight:700;margin:0 8px 3px 0;vertical-align:middle}
+.vtag.ext{background:var(--blau)}
+.sogehts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0 6px}
+.sogehts div{background:var(--papier);border:2px solid var(--tinte);border-radius:12px;padding:12px;text-align:center;font-size:15px}
+.sogehts span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);font-family:'Patrick Hand',cursive;margin-right:6px}
+.sogehts b{display:block;font-family:'Patrick Hand',cursive;font-size:19px;font-weight:400;margin:4px 0 2px}
+.hoch{position:fixed;right:16px;bottom:16px;z-index:60;width:46px;height:46px;display:grid;place-items:center;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:50%;text-decoration:none;font-size:20px;box-shadow:3px 3px 0 var(--rand)}
+#lupe{position:fixed;inset:0;z-index:100;background:rgba(32,29,46,.85);display:none;place-items:center;padding:16px;cursor:zoom-out}
+#lupe.offen{display:grid}
+#lupe img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+.lupe-tipp{cursor:zoom-in}
+.player{max-width:720px;margin:14px auto}
+.player iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--tinte);border-radius:14px;box-shadow:4px 4px 0 var(--rand);display:block;background:#000}
+.player .vq{font-size:13.5px;opacity:.75;margin:6px 2px 0}
+</style>
+<main class="wrap">
+
+<!-- ===== Comic ===== -->
+<style>
+.comic h2{font-size:34px}
+.panels{display:flex;flex-direction:column;gap:16px;max-width:640px;margin:0 auto;padding:6px 0 12px}
+.panels>figure{margin:0;background:var(--karte);border:2px solid var(--tinte);border-radius:14px;padding:10px;box-shadow:4px 4px 0 var(--rand)}
+.panels img{border-radius:8px;width:100%}
+.pnav{display:flex;gap:10px;justify-content:center;align-items:center;margin:2px 0 8px}
+.pzahl{font-family:'Patrick Hand',cursive;font-size:17px;min-width:92px;text-align:center}
+.pnav button{font-family:'Patrick Hand',cursive;font-size:18px;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--rand)}
+.pnav button:active{transform:translate(2px,2px);box-shadow:none}
+.sprech{background:var(--karte);border:2px solid var(--tinte);border-radius:18px;padding:18px 22px;margin:16px auto;max-width:620px;font-family:'Patrick Hand',cursive;font-size:21px;position:relative}
+.sprech::after{content:"";position:absolute;left:44px;bottom:-14px;border:12px solid transparent;border-top-color:var(--tinte)}
+</style>
+
+
+<!-- ===== Lektionen ===== -->
+<style>
+.lektion{margin-top:40px;margin-bottom:40px}
+.lektion .nr{font-family:'Patrick Hand',cursive;display:inline-block;background:var(--oliv);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:2px 16px;font-size:18px}
+#lektion-1 .nr{background:var(--blau)}
+#lektion-2 .nr{background:var(--oliv)}
+#lektion-3 .nr{background:var(--gelb);color:#2b2545}
+#lektion-4 .nr{background:var(--koralle)}
+#quiz .nr{background:var(--oliv-dunkel)}
+#schulen .nr{background:var(--blau-tief)}
+#lektion-1 h2,#lektion-2 h2,#lektion-3 h2,#lektion-4 h2{border-bottom:4px solid var(--rand);display:inline-block;padding-bottom:2px}
+.lektion h2{font-size:36px;margin:8px 0 6px}
+.olfi-box{display:flex;gap:16px;background:var(--karte);border:2px dashed var(--oliv-dunkel);border-radius:16px;padding:16px 18px;margin:22px 0 16px;align-items:flex-start;position:relative}
+.olfi-box.forscher{border-color:var(--blau-tief)}
+.olfi-box.forscher::after{content:"Deine Mission!" !important;background:var(--blau)}
+.olfi-box.forscher .titel{color:var(--blau-tief)}
+@media (prefers-color-scheme:dark){.olfi-box.forscher .titel{color:var(--blau)}}
+.olfi-box::after{content:"Wichtig fürs Quiz!";position:absolute;top:-13px;right:14px;background:var(--koralle);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:1px 12px;font-size:13px;font-family:'Patrick Hand',cursive}
+@media (prefers-color-scheme:dark){.olfi-box{border-color:var(--oliv)}}
+.olfi-box img{flex:0 0 64px;width:64px}
+.olfi-box .titel{font-family:'Patrick Hand',cursive;font-size:21px;color:var(--oliv-dunkel);margin:0 0 4px}
+@media (prefers-color-scheme:dark){.olfi-box .titel{color:var(--oliv)}}
+.merk{background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:12px;padding:10px 16px;font-weight:700}
+.bildzeile{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.bildzeile figure{margin:0;background:var(--karte);border:2px solid var(--tinte);border-radius:12px;padding:8px}
+.bildzeile figcaption{font-size:13px;opacity:.7;padding:6px 4px 0}
+.grenzen{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;counter-reset:g}
+.grenzen li{background:var(--karte);border:2px solid var(--tinte);border-radius:12px;padding:10px 12px 10px 46px;position:relative;counter-increment:g;font-weight:700}
+.grenzen li::before{content:counter(g);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--blau);color:#fff;border:2px solid var(--tinte);display:grid;place-items:center;font-family:'Patrick Hand',cursive}
+.quelle{font-size:13.5px;opacity:.75;margin-top:10px}
+.quelle a{word-break:break-all}
+.skill{background:var(--karte);border:2px solid var(--tinte);border-radius:14px;padding:14px 18px;margin:10px 0}
+.skill b{font-family:'Patrick Hand',cursive;font-size:20px;font-weight:400}
+</style>
+
+
+
+
+
+
+
+
+
+<!-- ===== Comic-Finale ===== -->
+
+
+<!-- ===== Quiz ===== -->
+<style>
+#quiz .karte{border-width:3px}
+.fortschritt{height:14px;background:var(--rand);border:2px solid var(--tinte);border-radius:999px;overflow:hidden;margin:10px 0 18px}
+.fortschritt>div{height:100%;background:var(--oliv);width:0%;transition:width .3s}
+.frage{font-family:'Patrick Hand',cursive;font-size:24px;margin:0 0 14px}
+.antworten{display:grid;gap:10px}
+.antworten button{text-align:left;font:inherit;background:var(--papier);color:var(--tinte);border:2px solid var(--tinte);border-radius:12px;padding:12px 14px;cursor:pointer}
+.antworten button:hover:not(:disabled){background:var(--gelb);color:#2b2545}
+.antworten button.richtig{background:#9ec97f;color:#1d2b12;font-weight:700}
+.antworten button.falsch{background:var(--koralle);color:#fff}
+.antworten button:disabled{cursor:default}
+.feedback{min-height:28px;font-weight:700;margin:12px 0 4px}
+.qzeile{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.knopf{font-family:'Patrick Hand',cursive;font-size:19px;background:var(--blau);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:8px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--rand)}
+.knopf:active{transform:translate(2px,2px);box-shadow:none}
+.knopf[disabled]{opacity:.5;cursor:default}
+.urkunde{border:4px double var(--tinte);border-radius:16px;padding:26px;text-align:center;background:var(--papier);margin-top:14px}
+.urkunde h3{font-size:34px;margin:0 0 6px}
+.urkunde .name{font-family:'Patrick Hand',cursive;font-size:30px;color:var(--oliv-dunkel);border-bottom:2px solid var(--tinte);display:inline-block;padding:0 18px;min-width:200px}
+@media (prefers-color-scheme:dark){.urkunde .name{color:var(--oliv)}}
+.urkunde input{font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);margin:10px 0;width:min(320px,90%)}
+</style>
+
+
+
+
+<!-- ===== Serie 2: Olfi und das Recycling ===== -->
+<style>
+.faq details{background:var(--karte);border:2px solid var(--tinte);border-radius:12px;margin:8px 0;padding:0}
+.faq summary{font-family:'Patrick Hand',cursive;font-size:19px;padding:10px 14px;cursor:pointer}
+.faq details>p{padding:0 16px 12px;margin:0}
+.serie2-kopf{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.serie2-kopf img{border:3px solid var(--tinte);border-radius:14px;box-shadow:6px 6px 0 var(--rand);transform:rotate(2deg)}
+@media (max-width:700px){.serie2-kopf{grid-template-columns:1fr}}
+.urkunde2{position:relative;border:3px solid var(--tinte);border-radius:14px;overflow:hidden;max-width:560px;margin:14px auto 0}
+.urkunde2 img{width:100%;display:block}
+.urkunde2 .u2{position:absolute;top:34%;left:50%;transform:translateX(-50%);width:72%;text-align:center;color:#2b2545}
+.urkunde2 h3{font-size:clamp(20px,4.5vw,42px);margin:0}
+.urkunde2 p{margin:.3em 0;font-size:clamp(11px,2vw,19px);line-height:1.35}
+.urkunde2 .name{font-family:'Patrick Hand',cursive;font-size:clamp(18px,4vw,36px);color:var(--oliv-dunkel);border-bottom:2px solid #2b2545;display:inline-block;padding:0 18px;min-width:40%}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Serie 3: Olfi und der World Cleanup Day ===== -->
+<section class="lektion band" id="wcd" style="background:rgba(138,139,62,.10);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
+<span class="nr" style="background:var(--oliv-dunkel)">Mission World Cleanup Day</span>
+<p style="text-align:center;margin:12px 0 2px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:320px;width:62%" width="900" height="636"></p>
+<h2>🌍 Olfi und der World Cleanup Day</h2>
+
+<p>In dieser Mission geht es ums <strong>Handeln</strong>: Warum liegt so viel Müll in der Natur? Was richtet er an? Und wie organisiert ihr euren eigenen Cleanup? Der <strong>20. September</strong> ist der offizielle <strong>UN-Aktionstag</strong> (UN-Resolution 78/122) – Millionen Menschen in über 190 Ländern räumen an diesem Tag gemeinsam auf. Dieses Playbook ist das Begleitwerk dazu: Plant euren Cleanup und tragt ihn in die <a href="https://www.worldcleanupday.de/" target="_blank" rel="noopener">Event-Karte auf worldcleanupday.de</a> ein – so wird euer Cleanup Teil der weltweiten Bewegung!</p>
+<figure style="margin:14px auto;max-width:560px"><video src="img/m3-olfi-walk.mp4" width="1280" height="720" controls muted loop playsinline style="width:100%;border-radius:14px;border:2px solid var(--tinte)" aria-label="Kurzes Video: Olfi läuft über einen vermüllten Platz"></video><figcaption class="quelle">Olfi unterwegs – kurzes KI-Video zur Einstimmung.</figcaption></figure>
+
+<h3>Was ist Vermüllung – und warum gibt es so viel Müll?</h3>
+<p>Überall, wo Menschen leben, entsteht Müll: Verpackungen, Wegwerfprodukte, To-go-Becher. Wenn dieser Müll nicht in die Tonne wandert, sondern einfach in die Natur geworfen wird, nennt man das <strong>Vermüllung</strong> (auf Englisch: <em>Littering</em>).</p>
+<p class="merk">Vermüllung bedeutet: Müll wird achtlos in die Natur geworfen, statt ihn richtig zu entsorgen. Er verschwindet nicht – er bleibt, oft viele hundert Jahre.</p>
+<div class="bildzeile">
+<figure><img src="img/m3-muellberg.jpg" alt="KI-Bild: Olfi steht staunend vor einem riesigen Müllberg" loading="lazy" width="896" height="1152"></figure>
+</div>
+<p class="quelle">Bild: KI-Olfi (mit Künstlicher Intelligenz erzeugt)</p>
+<p>Die Folgen treffen Tiere und Menschen: Tiere fressen Müll oder verheddern sich darin. Plastik zerfällt zu <strong>Mikroplastik</strong>, das in Böden, Flüsse und sogar in unser Essen gelangt. Und vermüllte Orte fühlen sich für alle schlechter an – ihre Reinigung kostet Städte jedes Jahr viel Geld.</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/K1BGRFtdvn8" title="Vermüllung der Landschaft (Littering) – Muss nicht sein …" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<h3>Welcher Müll gehört wohin?</h3>
+<p>Beim Cleanup sammelt ihr viele verschiedene Dinge. Damit daraus wieder etwas Neues werden kann (das kennst du aus der Mission Recycling!), muss jeder Müll in die richtige Tonne:</p>
+<div class="faq">
+<details><summary>🟡 Gelbe Tonne / Gelber Sack</summary><p>Verpackungen aus Plastik und Metall: Joghurtbecher, Folien, Dosen, Tetrapaks. <strong>Nicht</strong> hinein gehören Zeitungspapier oder Essensreste.</p></details>
+<details><summary>🔵 Blaue Tonne – Papier</summary><p>Zeitungen, Hefte, Pappkartons. Fettige oder stark verschmutzte Pappe (Pizzakarton!) gehört in den Restmüll.</p></details>
+<details><summary>🟤 Biotonne</summary><p>Obst- und Gemüsereste, Kaffeesatz, Gartenabfälle – daraus wird Kompost und Biogas.</p></details>
+<details><summary>⚫ Restmüll</summary><p>Alles, was sich nicht trennen lässt: Hygieneartikel, kaputte Alltagsgegenstände, stark Verschmutztes.</p></details>
+<details><summary>🫙 Altglas-Container</summary><p>Flaschen und Gläser – nach Farben getrennt in Weiß-, Braun- und Grünglas. Pfandflaschen gehen zurück in den Laden!</p></details>
+<details><summary>🔋 Batterien, Elektro &amp; Sondermüll</summary><p>Batterien und Akkus enthalten giftige Stoffe und gehören zu den Sammelboxen im Laden. Alte Handys und Elektrogeräte zum Wertstoffhof. <strong>Achtung beim Cleanup:</strong> Batterien gefunden? Nur mit Handschuhen anfassen und extra sammeln.</p></details>
+<details><summary>👕 Textilien &amp; Sperrmüll</summary><p>Tragbare Kleidung in die Kleidersammlung, große Dinge wie Möbel holt der Sperrmüll ab – einfach bei eurer Stadt anmelden.</p></details>
+</div>
+
+<h3>Woher kommt der ganze Müll?</h3>
+<p>Mach das Gedankenexperiment aus Olfis Playbook: Geh in Gedanken durch deinen Tag. Müll entsteht in der <strong>Küche</strong> (Verpackungen), im <strong>Bad</strong> (Tuben, Flaschen), in der <strong>Schule</strong> (Stifte, Folien), <strong>unterwegs</strong> (To-go-Becher, Snackverpackungen), bei <strong>Spielzeug, Kleidung und Elektronik</strong>, im <strong>Garten</strong> und bei <strong>Festen</strong>. Wer weiß, wo Müll entsteht, kann ihn dort auch vermeiden!</p>
+<div class="check2">
+<div class="karte"><strong>😟 Was passiert, wenn wir nichts tun?</strong>
+<ul><li>Die Natur vermüllt immer weiter – Müll bleibt Jahrhunderte liegen.</li>
+<li>Tiere fressen Plastik oder verfangen sich darin und sterben.</li>
+<li>Mikroplastik gelangt ins Wasser, in Fische – und auf unsere Teller.</li></ul></div>
+<div class="karte"><strong>💪 Was können wir tun?</strong>
+<ul><li><strong>Vermeiden:</strong> Stofftasche, Trinkflasche, Brotdose statt Einweg.</li>
+<li><strong>Trennen &amp; zurückgeben:</strong> richtige Tonne, Pfand zurück.</li>
+<li><strong>Reparieren &amp; weitergeben</strong> statt wegwerfen.</li>
+<li><strong>Mitmachen:</strong> Cleanups – allein, mit Freunden oder der ganzen Schule!</li></ul></div>
+</div>
+<div class="bildzeile">
+<figure><img src="img/m3-cleanup-kinder.jpg" alt="KI-Bild: Olfi sammelt mit vier Kindern in Warnwesten Müll im Park" loading="lazy" width="896" height="1152"></figure>
+<figure><img src="img/m3-eu.jpg" alt="KI-Bild: Olfi steht im Plenarsaal des Europäischen Parlaments" loading="lazy" width="1024" height="1536"></figure>
+</div>
+<p class="quelle">Bilder: KI-Olfi. Olfi sammelt mit Kindern – und bringt das Thema bis in die Politik.</p>
+
+<h3>Das große Ziel: die ganze Welt räumt auf</h3>
+<p class="merk">Der World Cleanup Day findet jedes Jahr am <strong>20. September</strong> statt und ist im Kalender der Vereinten Nationen verankert. Das Ziel: <strong>5&nbsp;Prozent aller Menschen</strong> eines Landes machen mit – denn Forschende haben herausgefunden, dass eine Bewegung ab dieser Größe das Verhalten der ganzen Gesellschaft verändern kann.</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/-YCvfodpZp4" title="World Cleanup Day macht Schule" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<h3>Von der Idee zum Aktionstag: So plant ihr euren Cleanup</h3>
+<p>Olfis Playbook führt euch in acht Schritten zum eigenen Cleanup:</p>
+<div class="faq">
+<details><summary>1️⃣ Team bilden</summary><p>Sucht euch Mitstreiter: Klasse, AG, Familie, Verein. Verteilt Aufgaben – wer kümmert sich um Material, wer um Fotos, wer zählt den Müll?</p></details>
+<details><summary>2️⃣ Ort auswählen</summary><p>Schulhof, Park, Spielplatz, Bachufer? Wählt einen Ort, den ihr kennt und der sicher erreichbar ist. Fragt beim Grünflächenamt nach, ob ihr etwas beachten müsst.</p></details>
+<details><summary>3️⃣ Zeitplan machen</summary><p>1,5 bis 2 Stunden reichen für den Anfang. Plant Treffpunkt, Sammelzeit und einen gemeinsamen Abschluss ein.</p></details>
+<details><summary>4️⃣ Material besorgen</summary><p>Handschuhe, Müllsäcke, Müllzangen, Warnwesten – und eine Waage oder Strichliste für die Dokumentation. Tipp: Das Spendengesuch unten hilft, Sponsoren zu finden; Cleanup-Kits gibt es über worldcleanupday.de.</p></details>
+<details><summary>5️⃣ Sicherheit zuerst</summary><p>Nur mit Handschuhen sammeln. Scharfe oder gefährliche Dinge (Glasscherben, Spritzen) <strong>nicht anfassen</strong>, sondern Erwachsenen melden. Nie an Straßen ohne Aufsicht, Warnwesten tragen.</p></details>
+<details><summary>6️⃣ Müll dokumentieren</summary><p>Zählt oder wiegt, was ihr findet – mit dem Arbeitsblatt unten. So zeigt ihr, wie viel Müll zusammenkommt, und meldet euer Ergebnis auf worldcleanupday.de.</p></details>
+<details><summary>7️⃣ Richtig entsorgen</summary><p>Trennt den gesammelten Müll (siehe Tonnen oben) und klärt vorher mit der Stadt, wo die Säcke abgeholt werden.</p></details>
+<details><summary>8️⃣ Feiern &amp; weitersagen</summary><p>Nach dem Cleanup: gemeinsames Picknick, Fotos teilen, Ergebnis verkünden – und die Teilnahmeurkunde verteilen. Ihr habt es euch verdient!</p></details>
+</div>
+<div class="check2">
+<div class="karte"><strong>📋 Euer Cleanup-Arbeitsblatt</strong>
+<ul><li><strong>Teil 1 – Unser Cleanup:</strong> Ort, Datum, Teamname, Teammitglieder</li>
+<li><strong>Teil 2 – Strichliste:</strong> Plastikflaschen, Zigarettenstummel, Verpackungen, Glas, Metall, Papier, Sonstiges</li>
+<li><strong>Teil 3 – Nachdenken:</strong> Was hat euch überrascht? Woher kommt der Müll? Was können wir ändern?</li></ul><p style="margin-top:10px"><strong>Zum Ausdrucken:</strong> <a href="material/Arbeitsblatt-Olfi-und-der-WCD.pdf" target="_blank" rel="noopener">📄 Cleanup-Arbeitsblatt (PDF)</a> · <a href="material/Quiz-Olfi-am-WCD.pdf" target="_blank" rel="noopener">📄 Quiz als Ausdruck (PDF)</a></p></div>
+<div class="karte"><figure style="margin:0"><img src="img/olfi-flagge-kind.jpg" alt="Ein Mädchen steht vor der World-Cleanup-Day-Fahne und schaut Olfi an" loading="lazy" style="width:100%;border-radius:10px" width="1100" height="994"><figcaption class="quelle">Der echte Olfi am Aktionstag, dem 20. September. Foto: Assandri / World Cleanup Day</figcaption></figure></div>
+</div>
+
+<h3>Aus Müll wird Kunst</h3>
+<p>Müll kann mehr, als in der Tonne zu landen: Bastelt Collagen, baut Skulpturen – oder macht eine <strong>„Girlande der Schande“</strong> aus den kuriosesten Fundstücken eures Cleanups. Lasst euch von echten Künstlern inspirieren: <a href="https://www.justusguentzel.de" target="_blank" rel="noopener">Justus Güntzel</a> malt mit Müll aus dem Meer, Wolfgang Koeke baut Skulpturen aus Strandgut, und HA Schult schickte seine <em>Trash People</em> – hunderte Figuren aus Müll – einmal um die Welt.</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/KEz3U7YbNOU" title="Plastik-Müll: Kunst, Wissenschaft und Konsumwahn | Kulturjournal" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage: Echt oder KI?</p>
+<p>In dieser Mission siehst du Fotos vom <strong>KI-Olfi</strong> – sie wurden mit Künstlicher Intelligenz erzeugt. Oben in „Olfis Geschichte“ siehst du ein echtes Foto der Olfi-Puppe. Vergleiche genau: Woran erkennst du den Unterschied? Schau auf Hände, Fell, Schrift und Hintergrund. Und überlege mit deiner Klasse: Warum ist es wichtig, KI-Bilder erkennen zu können?</p></div>
+</div>
+</section>
+
+<!-- ===== Quiz 3: World Cleanup Day ===== -->
+<section class="lektion band" id="quiz3" style="background:rgba(91,127,192,.09);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
+<p class="hinweis" style="margin-top:0">Abschluss Mission World Cleanup Day</p>
+<h2>Das große World-Cleanup-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
+<div class="bildzeile" style="max-width:420px;margin-left:auto;margin-right:auto">
+<figure><img src="img/m3-quizmaster.jpg" alt="KI-Bild: Olfi schaut gespannt auf ein Tablet" loading="lazy" width="1400" height="933"></figure>
+</div>
+<p>15 Fragen aus Olfis Cleanup-Playbook – über Vermüllung, Mülltrennung und den World Cleanup Day. Ab <strong>11 richtigen Antworten</strong> hast du bestanden und bekommst deine Urkunde mit dem Olfi-Badge <strong>Mission World Cleanup Day</strong>!</p>
+<div class="fortschritt"><div id="q3-balken"></div></div>
+<div id="q3-inhalt"></div>
+</section>
+
+<!-- ===== Abschluss-Mission: Euer Cleanup ===== -->
+<style>
+.rolle-karte{cursor:pointer;position:relative}
+.rolle-karte:hover{transform:translateY(-2px)}
+.rolle-karte.gewaehlt{border-color:var(--koralle);border-width:3px}
+.rolle-karte.gewaehlt::after{content:"Deine Rolle!";position:absolute;top:-13px;right:12px;background:var(--koralle);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:1px 10px;font-size:12.5px;font-family:'Patrick Hand',cursive}
+.cta.blau{background:var(--blau)}
+</style>
+<section class="lektion band" id="cleanup" style="background:rgba(91,127,192,.09);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
+<span class="nr" style="background:var(--koralle)">Abschluss-Mission</span>
+<h2>Plant euren eigenen Cleanup!</h2>
+<p style="text-align:center;margin:8px 0 4px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:220px;width:45%" width="900" height="636"></p>
+<figure style="margin:14px auto;max-width:720px"><img src="img/mauerpark-cleanup.jpg" alt="Großes Gruppenfoto beim World Cleanup Day im Mauerpark Berlin, mit bunten World-Cleanup-Day-Fahnen" loading="lazy" style="width:100%;border-radius:14px;border:2px solid var(--tinte)" width="1400" height="716"><figcaption class="quelle">So sieht ein Cleanup aus: World Cleanup Day im Mauerpark, Berlin. Foto: Assandri / World Cleanup Day</figcaption></figure>
+<p class="merk">Verstehen ✔ · Fragen ✔ · Jetzt kommt: Handeln! Alles, was du bei Olfi gelernt hast, wird jetzt echt – mit eurem eigenen Cleanup in der Schule, im Kiez oder im Verein.</p>
+<p>Der große gemeinsame Aktionstag ist jedes Jahr der <strong>20. September</strong> – der World Cleanup Day. Euren eigenen Cleanup könnt ihr aber an jedem Tag des Jahres starten!</p>
+<p><strong>Wähle deine Rolle</strong> – bei einer echten Mission gibt es für jede:n etwas zu tun (antippen):</p>
+<div class="rollen">
+<div class="rolle-karte" data-rolle="orga" role="button" tabindex="0"><b>📋 Organisationstalent</b><p>Du planst die Mission: Sammelareal festlegen, Entsorger und Schulleitung ansprechen, Material-Checkliste abhaken und den Zeitplan für den Tag machen.</p></div>
+<div class="rolle-karte" data-rolle="forschung" role="button" tabindex="0"><b>🔎 Forscher:in</b><p>Du lieferst die Fakten: Recherchiere, welcher Müll bei euch am häufigsten ist, bereite eine Mini-Präsentation vor – und fülle nach dem Cleanup den Müll-Meldebogen aus.</p></div>
+<div class="rolle-karte" data-rolle="kunst" role="button" tabindex="0"><b>🎨 Künstler:in</b><p>Du machst die Mission sichtbar: Gestalte Poster, Flyer oder ein Banner für den Aktionstag – und dokumentiere den Tag mit Fotos.</p></div>
+<div class="rolle-karte" data-rolle="influencing" role="button" tabindex="0"><b>📣 Influencer:in</b><p>Du holst alle ins Boot: Erzähl Freund:innen und Familie von der Aktion, mach Posts und Clips mit #worldcleanupday und lade die Lokalpresse ein.</p></div>
+</div>
+<p>Und so läuft eure Mission: <strong>Absprachen</strong> treffen → <strong>Kick-off</strong> → <strong>Vorbereitung</strong> → <strong>Cleanup-Tag</strong> → <strong>Auswertung</strong> und Ergebnis melden. Den kompletten Fahrplan mit Packliste findet ihr im Kapitel <a href="#schulen">Für Schulen</a>.</p>
+<p><a class="cta" href="https://www.worldcleanupday.de/mach-mit/aktion-anmelden/" target="_blank" rel="noopener">Kostenlose Cleanup-Kits beantragen ▶</a> &nbsp; <a class="cta blau" href="https://www.worldcleanupday.de/cleanup/meldebogen" target="_blank" rel="noopener">Müll-Meldebogen ▶</a></p>
+<p class="hinweis">Egal welche Rolle: Beim Müllsammeln packen alle mit an – nur so entsteht das Gemeinschaftsgefühl, das diesen Tag so besonders macht!</p>
+</section>
+<p style="text-align:center;margin:30px 0"><a class="cta" href="mission-4.html">Weiter zu Mission 4: Digital Cleanup ▶</a></p>
+
+
+<!-- ===== Mission 4: Digital Cleanup ===== -->
+
+
+<!-- ===== Für Schulen: Müllfibel ===== -->
+<style>
+.fibel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.fibel-grid figure{margin:0;background:var(--karte);border:2px solid var(--tinte);border-radius:12px;padding:8px}
+.fibel-grid figcaption{font-family:'Patrick Hand',cursive;font-size:17px;padding:8px 4px 2px;text-align:center}
+.gruende{padding-left:0;list-style:none;counter-reset:gr}
+.gruende li{counter-increment:gr;position:relative;padding:8px 10px 8px 44px;margin:6px 0;background:var(--karte);border:2px solid var(--tinte);border-radius:10px}
+.gruende li::before{content:counter(gr);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);display:grid;place-items:center;font-family:'Patrick Hand',cursive}
+.rollen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.rollen div{background:var(--karte);border:2px solid var(--tinte);border-radius:12px;padding:12px 14px}
+.rollen b{font-family:'Patrick Hand',cursive;font-size:19px;font-weight:400;color:var(--oliv-dunkel)}
+@media (prefers-color-scheme:dark){.rollen b{color:var(--oliv)}}
+.check2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}
+.check2 .karte{margin:0}
+.check2 ul{margin:8px 0 0;padding-left:20px}
+</style>
+
+
+<!-- ===== Ausblick ===== -->
+<style>
+.teaser{display:flex;gap:16px;align-items:center}
+.teaser img{flex:0 0 90px;width:90px}
+.bald{display:inline-block;background:var(--koralle);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:middle}
+footer{border-top:3px solid var(--tinte);margin-top:44px;padding:22px 0 40px;font-size:14.5px;opacity:.85}
+</style>
+</main>
+
+<footer><div class="wrap">
+<p><strong>We Create Future Playbooks – Olfi: Missionen Klima, Recycling, World Cleanup Day &amp; Digital Cleanup</strong> · Ein Bildungsprojekt von World Cleanup Day / Let's Do It Germany e.&nbsp;V. · Gefördert durch die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>. Wissenschaftlich-pädagogische Begleitung: World Cleanup Institute for Entrepreneurship and Impact (WCI), Berlin.</p>
+<p>Alle Videos: <a href="https://www.youtube.com/channel/UCeIdLLlwoPXKoR-c0CJRZDg/videos" target="_blank" rel="noopener">YouTube-Kanal World Cleanup Day</a>. Externe Videoquellen: Die Sternsinger (Kindermissionswerk), #MoveTheDate Switzerland, BAFU. Bildquellen: World Cleanup, Mystic Art Design.</p>
+</div></footer>
+
+<a class="hoch" href="#start" aria-label="Nach oben">⬆</a>
+<div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""></div>
+<script>
+// ===== Rollenwahl =====
+function waehleRolle(r, still){
+  QUIZ_SPEICHER.rolle = r;
+  document.querySelectorAll('.rolle-karte').forEach(function(k){ k.classList.toggle('gewaehlt', k.dataset.rolle === r); });
+  try { localStorage.setItem('olfi-rolle', r); } catch(e){}
+  if (!still) sichern();
+}
+document.querySelectorAll('.rolle-karte').forEach(function(k){
+  k.addEventListener('click', function(){ waehleRolle(k.dataset.rolle); });
+  k.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); waehleRolle(k.dataset.rolle); } });
+});
+
+// ===== Lightbox =====
+var lupe = document.getElementById('lupe');
+document.querySelectorAll('.lupe-tipp').forEach(function(b){
+  b.addEventListener('click', function(){ lupe.querySelector('img').src = b.src; lupe.classList.add('offen'); });
+});
+lupe.addEventListener('click', function(){ lupe.classList.remove('offen'); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape') lupe.classList.remove('offen'); });
+
+// ===== Quiz (zwei Serien) =====
+var QUIZ_SPEICHER = {};
+function mischen(a){
+  for (var j=a.length-1; j>0; j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+  return a;
+}
+function sichern(){ if(window.tafelZeichnen)tafelZeichnen(); try { localStorage.setItem('olfi-stand', JSON.stringify(QUIZ_SPEICHER)); } catch(e){} window.claude && claude.hot && claude.hot.snapshot && claude.hot.snapshot(function(){ return QUIZ_SPEICHER; }); }
+function konfetti(){
+  var farben = ['#f2c94c', '#e07856', '#8a8b3e', '#5b7fc0', '#9ec97f'];
+  for (var k = 0; k < 44; k++){
+    var s = document.createElement('span');
+    s.style.cssText = 'position:fixed;top:-20px;z-index:99;width:10px;height:14px;pointer-events:none;' +
+      'left:' + (Math.random()*100) + 'vw;background:' + farben[k % farben.length] + ';' +
+      'border-radius:' + (k % 2 ? '50%' : '2px') + ';animation:konfettiFall ' + (2 + Math.random()*2) + 's linear forwards;' +
+      'transform:rotate(' + Math.random()*360 + 'deg)';
+    document.body.appendChild(s);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(s), 4700);
+  }
+}
+var konfettiStil = document.createElement('style');
+konfettiStil.textContent = '@keyframes konfettiFall{to{transform:translateY(105vh) rotate(680deg)}}';
+document.head.appendChild(konfettiStil);
+
+function makeQuiz(cfg){
+  var box = document.getElementById(cfg.inhalt);
+  var balken = document.getElementById(cfg.balken);
+  if (!box || !balken) return;
+  var zustand = { i:0, richtig:0, fertig:false, name:'' };
+  if (cfg.alt && typeof cfg.alt.i === 'number'){ zustand = cfg.alt; }
+  QUIZ_SPEICHER[cfg.key] = zustand;
+  var fragen = mischen(cfg.daten.slice());
+  var beantwortet = false;
+
+  function zeigeFrage(){
+    if (zustand.fertig || zustand.i >= fragen.length){ zustand.fertig = true; zeigeErgebnis(); return; }
+    var f = fragen[zustand.i];
+    balken.style.width = Math.round(100*zustand.i/fragen.length) + '%';
+    var optionen = mischen([{t:f.correct, ok:true}].concat(f.wrong.map(function(w){ return {t:w, ok:false}; })));
+    var halbzeit = (zustand.i === Math.floor(fragen.length/2)) ? '<p class="merk" style="text-align:center">🎉 Halbzeit! Schon die Hälfte geschafft – weiter so!</p>' : '';
+    var h = halbzeit + '<p class="frage">Frage ' + (zustand.i+1) + ' von ' + fragen.length + ': ' + f.q + '</p><div class="antworten">';
+    optionen.forEach(function(o, n){ h += '<button type="button" data-i="' + n + '">' + o.t + '</button>'; });
+    h += '</div><div class="feedback"></div><div class="qzeile"><span>Richtig bisher: <strong>' + zustand.richtig + '</strong></span><button class="knopf weiter" disabled>Weiter ▶</button></div>';
+    box.innerHTML = h;
+    beantwortet = false;
+    box.querySelectorAll('.antworten button').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (beantwortet) return;
+        beantwortet = true;
+        var ok = optionen[Number(b.dataset.i)].ok;
+        if (ok) zustand.richtig++;
+        box.querySelectorAll('.antworten button').forEach(function(x){
+          x.disabled = true;
+          if (optionen[Number(x.dataset.i)].ok) x.classList.add('richtig');
+        });
+        if (!ok) b.classList.add('falsch');
+        var lob = ['Richtig! Super gemacht! 🎉', 'Stark! Das stimmt! 💪', 'Genau! Olfi ist stolz auf dich! 🥳', 'Klasse! Weiter so! ⭐'];
+        var trost = ['Nicht ganz – die grüne Antwort stimmt. Du schaffst das!', 'Leider falsch – merk dir die grüne Antwort!', 'Schade! Grün zeigt dir die richtige Antwort.'];
+        box.querySelector('.feedback').textContent = ok ? lob[Math.floor(Math.random()*lob.length)] : trost[Math.floor(Math.random()*trost.length)];
+        box.querySelector('.weiter').disabled = false;
+        sichern();
+      });
+    });
+    box.querySelector('.weiter').addEventListener('click', function(){
+      zustand.i++;
+      if (zustand.i >= fragen.length) zustand.fertig = true;
+      sichern();
+      zeigeFrage();
+    });
+  }
+
+  function zeigeErgebnis(){
+    balken.style.width = '100%';
+    var bestanden = zustand.richtig >= cfg.min;
+    var h = '<p class="frage">' + (bestanden ? '🎉 Geschafft!' : '💪 Fast geschafft!') + ' Du hast <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Fragen richtig beantwortet.</p>';
+    if (bestanden){
+      konfetti();
+      h += '<p>Trag deinen Namen ein für deine Urkunde:</p>' +
+        '<input class="q-name" placeholder="Dein Name" maxlength="60" style="font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);margin:10px 0;width:min(320px,90%)" value="' + zustand.name.replace(/"/g,'&quot;') + '">';
+      h += '<div class="urkunde2"><img src="' + cfg.bild + '" alt=""><div class="u2"><h3>🏅 Urkunde</h3><p>Hiermit wird bestätigt, dass</p>' +
+        '<div class="name u-name">' + (zustand.name || '…') + '</div>' +
+        '<p>' + cfg.titel + ' mit <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Punkten bestanden hat<br>und damit das Olfi-Badge <strong>' + cfg.badge + '</strong> trägt!</p>' +
+        '<p style="opacity:.7">World Cleanup Day · ' + new Date().toLocaleDateString('de-DE') + '</p></div></div>';
+      h += '<p class="hinweis">Tipp: Mach einen Screenshot von deiner Urkunde!</p>';
+    } else {
+      h += '<p>Für die Urkunde brauchst du mindestens ' + cfg.min + ' richtige Antworten. Schau dir Olfis Erklärboxen noch einmal an – dann klappt es bestimmt!</p>';
+    }
+    h += '<div class="qzeile" style="margin-top:14px"><button class="knopf neu">Quiz neu starten</button></div>';
+    box.innerHTML = h;
+    var inp = box.querySelector('.q-name');
+    if (inp) inp.addEventListener('input', function(){
+      zustand.name = inp.value;
+      var ziel = box.querySelector('.u-name');
+      if (ziel) ziel.textContent = inp.value || '…';
+      sichern();
+    });
+    box.querySelector('.neu').addEventListener('click', function(){
+      var name = zustand.name;
+      zustand = { i:0, richtig:0, fertig:false, name:name };
+      QUIZ_SPEICHER[cfg.key] = zustand;
+      fragen = mischen(fragen.slice());
+      sichern();
+      zeigeFrage();
+    });
+  }
+  zeigeFrage();
+}
+var QUIZ_KLIMA = [
+ {
+  "q": "Was ist Klima?",
+  "correct": "Der durchschnittliche Zustand des Wetters an einem Ort über einen langen Zeitraum",
+  "wrong": [
+   "Das Wetter an einem bestimmten Tag",
+   "Die Temperatur an einem einzigen Tag",
+   "Die Menge an Regen in einer Woche"
+  ]
+ },
+ {
+  "q": "Was ist der Unterschied zwischen Wetter und Klima?",
+  "correct": "Wetter ist kurzfristig, Klima ist der Durchschnitt über einen längeren Zeitraum",
+  "wrong": [
+   "Es gibt keinen Unterschied",
+   "Klima ist kälter als Wetter",
+   "Wetter ist nur im Sommer, Klima nur im Winter"
+  ]
+ },
+ {
+  "q": "Warum ist die Atmosphäre wichtig für das Leben auf der Erde?",
+  "correct": "Sie enthält Gase wie Sauerstoff, die wir zum Atmen brauchen",
+  "wrong": [
+   "Sie ist ein Schutzschild aus Metall um die Erde",
+   "Sie macht die Erde schwerer",
+   "Sie verhindert, dass die Sonne scheint"
+  ]
+ },
+ {
+  "q": "Was bedeutet der Begriff \"Klima\" im Griechischen?",
+  "correct": "Neigung",
+  "wrong": [
+   "Sonne",
+   "Wetter",
+   "Temperatur"
+  ]
+ },
+ {
+  "q": "Was sind Klimazonen?",
+  "correct": "Gebiete mit ähnlichem Klima, die sich gürtelförmig um die Erde erstrecken",
+  "wrong": [
+   "Die verschiedenen Jahreszeiten",
+   "Orte, an denen es immer regnet",
+   "Städte in kalten Ländern"
+  ]
+ },
+ {
+  "q": "Warum verändert sich das Klima?",
+  "correct": "Wegen des Klimawandels steigt die durchschnittliche Temperatur der Erde an",
+  "wrong": [
+   "Weil die Erde langsamer dreht",
+   "Weil die Sonne kleiner wird",
+   "Weil es mehr Wolken gibt"
+  ]
+ },
+ {
+  "q": "Was ist der Klimawandel?",
+  "correct": "Eine langfristige Veränderung des Klimas, bei der es immer wärmer wird",
+  "wrong": [
+   "Ein neues Computerspiel",
+   "Eine plötzliche Wetteränderung an einem Tag",
+   "Der Wechsel von Tag zu Nacht"
+  ]
+ },
+ {
+  "q": "Was sind planetare Grenzen?",
+  "correct": "Grenzen, wie viel wir die Erde nutzen können, ohne sie dauerhaft zu schädigen",
+  "wrong": [
+   "Die Linien, die Länder trennen",
+   "Die Grenzen des Universums",
+   "Die Kanten eines Planeten"
+  ]
+ },
+ {
+  "q": "Welche der folgenden ist eine planetare Grenze?",
+  "correct": "Klimawandel",
+  "wrong": [
+   "Autofahren",
+   "Fernsehen",
+   "Frühstücken"
+  ]
+ },
+ {
+  "q": "Was ist der Earth Overshoot Day (Erdüberlastungstag)?",
+  "correct": "Der Tag, an dem wir alle natürlichen Ressourcen für das Jahr verbraucht haben",
+  "wrong": [
+   "Der längste Tag des Jahres",
+   "Der Tag, an dem die Erde stehen bleibt",
+   "Ein Feiertag für Astronauten"
+  ]
+ },
+ {
+  "q": "Was sind natürliche Ressourcen?",
+  "correct": "Dinge aus der Natur wie Wasser, Wälder, Öl und Mineralien",
+  "wrong": [
+   "Autos und Häuser",
+   "Computer und Smartphones",
+   "Kleidung und Schuhe"
+  ]
+ },
+ {
+  "q": "Warum ist der Earth Overshoot Day jedes Jahr an einem anderen Tag?",
+  "correct": "Weil wir unterschiedlich viele Ressourcen verbrauchen",
+  "wrong": [
+   "Weil die Tage kürzer werden",
+   "Weil der Kalender sich ändert",
+   "Weil es jedes Jahr ein neues Datum gibt"
+  ]
+ },
+ {
+  "q": "Wie können wir mit unserer Angst vor dem Klimawandel umgehen?",
+  "correct": "Indem wir Fähigkeiten wie Starkbleiben, Nachdenken und Probleme lösen nutzen",
+  "wrong": [
+   "Indem wir sie ignorieren",
+   "Indem wir uns verstecken",
+   "Indem wir gar nichts tun"
+  ]
+ },
+ {
+  "q": "Was bedeutet es, stark zu bleiben (Resilienz)?",
+  "correct": "Mit Stress und Angst umgehen können, ohne sich überwältigt zu fühlen",
+  "wrong": [
+   "Sehr viel Sport treiben",
+   "Immer fröhlich sein",
+   "Keine Probleme haben"
+  ]
+ },
+ {
+  "q": "Was ist kritisches Denken?",
+  "correct": "Informationen genau prüfen und verstehen, was wichtig ist",
+  "wrong": [
+   "Immer alles glauben",
+   "Nie zuhören",
+   "Nichts hinterfragen"
+  ]
+ },
+ {
+  "q": "Was bedeutet Problemlösungsfähigkeit?",
+  "correct": "Kreative Ideen finden, um Schwierigkeiten zu überwinden",
+  "wrong": [
+   "Probleme ignorieren",
+   "Andere für die Probleme verantwortlich machen",
+   "Aufgeben, wenn es schwierig wird"
+  ]
+ },
+ {
+  "q": "Was ist Empathie (Mitfühlen)?",
+  "correct": "Die Gefühle anderer verstehen und ihnen helfen",
+  "wrong": [
+   "Nur an sich selbst denken",
+   "Immer traurig sein",
+   "Keine Gefühle haben"
+  ]
+ },
+ {
+  "q": "Was bedeutet Selbstwirksamkeit (An sich glauben)?",
+  "correct": "Vertrauen, dass man selbst etwas bewirken kann",
+  "wrong": [
+   "Nichts tun können",
+   "Anderen nicht vertrauen",
+   "Immer gewinnen"
+  ]
+ },
+ {
+  "q": "Wie können wir die Umwelt schützen?",
+  "correct": "Weniger Ressourcen verbrauchen und gute Ideen umsetzen",
+  "wrong": [
+   "Mehr Müll produzieren",
+   "Nichts verändern",
+   "Alles alleine machen"
+  ]
+ },
+ {
+  "q": "Was bedeutet es, an sich selbst zu glauben?",
+  "correct": "Vertrauen, dass man selbst etwas Gutes tun kann",
+  "wrong": [
+   "Sich nie anstrengen",
+   "Anderen nicht helfen",
+   "Immer Recht haben"
+  ]
+ }
+];
+var QUIZ_RECYCLING = [
+ {
+  "q": "Was bedeutet Recycling?",
+  "correct": "Die Aufbereitung und Wiederverwertung von Abfällen",
+  "wrong": [
+   "Das Wegwerfen von Müll",
+   "Das Verbrennen von Müll",
+   "Das Vergraben von Müll"
+  ]
+ },
+ {
+  "q": "Können wir alles recyceln?",
+  "correct": "Nein, nicht alle Materialien sind recycelbar",
+  "wrong": [
+   "Ja, alles kann recycelt werden",
+   "Nur Metall kann recycelt werden",
+   "Nur Plastik kann recycelt werden"
+  ]
+ },
+ {
+  "q": "Welches Material ist gut recycelbar?",
+  "correct": "Papier und Glas",
+  "wrong": [
+   "Styropor",
+   "Schmutzige Verpackungen",
+   "Verschmutztes Plastik"
+  ]
+ },
+ {
+  "q": "Warum können schmutzige Verpackungen schwer recycelt werden?",
+  "correct": "Weil Verunreinigungen den Recyclingprozess stören",
+  "wrong": [
+   "Weil sie zu groß sind",
+   "Weil sie zu klein sind",
+   "Weil sie aus Metall sind"
+  ]
+ },
+ {
+  "q": "Was ist Plastik?",
+  "correct": "Ein künstlich hergestellter Kunststoff",
+  "wrong": [
+   "Ein natürlich vorkommendes Material",
+   "Eine Metallart",
+   "Ein Textil"
+  ]
+ },
+ {
+  "q": "Warum ist Plastik ein Problem für die Umwelt?",
+  "correct": "Weil es sehr lange braucht, um sich abzubauen",
+  "wrong": [
+   "Weil es gut recycelt werden kann",
+   "Weil es leicht ist",
+   "Weil es bunt ist"
+  ]
+ },
+ {
+  "q": "Was versteht man unter dem Pacific Garbage Patch?",
+  "correct": "Ein großes Gebiet im Pazifik mit viel Müll",
+  "wrong": [
+   "Ein Strand im Pazifik",
+   "Ein Fischarten im Pazifik",
+   "Ein Schiff im Pazifik"
+  ]
+ },
+ {
+  "q": "Wie entsteht der Pacific Garbage Patch?",
+  "correct": "Durch Meeresströmungen, die Müll sammeln",
+  "wrong": [
+   "Durch Vulkanausbrüche",
+   "Durch Erdbeben",
+   "Durch Regen"
+  ]
+ },
+ {
+  "q": "Warum ist der Müll im Meer gefährlich für Tiere?",
+  "correct": "Weil Tiere den Müll mit Nahrung verwechseln",
+  "wrong": [
+   "Weil der Müll laut ist",
+   "Weil der Müll sie jagt",
+   "Weil der Müll ihnen Häuser baut"
+  ]
+ },
+ {
+  "q": "Was können wir tun, um zu verhindern, dass Müll ins Meer gelangt?",
+  "correct": "Müll richtig entsorgen und weniger Plastik verwenden",
+  "wrong": [
+   "Mehr Plastik kaufen",
+   "Müll ins Meer werfen",
+   "Müll verbrennen"
+  ]
+ },
+ {
+  "q": "Was bedeutet \"Design for Recycling\"?",
+  "correct": "Produkte so gestalten, dass sie besser recycelt werden können",
+  "wrong": [
+   "Produkte bunt gestalten",
+   "Produkte teurer machen",
+   "Produkte kleiner machen"
+  ]
+ },
+ {
+  "q": "Warum ist es wichtig, dass Kleidung lange hält?",
+  "correct": "Damit wir sie nicht so oft wegwerfen müssen",
+  "wrong": [
+   "Weil sie dann modischer ist",
+   "Weil sie dann teurer ist",
+   "Weil sie dann leichter ist"
+  ]
+ },
+ {
+  "q": "Was ist eine organische Recyclingmethode?",
+  "correct": "Kompostierung",
+  "wrong": [
+   "Verbrennung",
+   "Vergraben in Deponien",
+   "Einfrieren"
+  ]
+ },
+ {
+  "q": "Was ist eine nicht recycelbare Materialart?",
+  "correct": "Styropor",
+  "wrong": [
+   "Glas",
+   "Papier",
+   "Aluminium"
+  ]
+ },
+ {
+  "q": "Wie lange braucht eine Plastikflasche, um sich abzubauen?",
+  "correct": "Ungefähr 450 Jahre",
+  "wrong": [
+   "1 Jahr",
+   "10 Jahre",
+   "100 Jahre"
+  ]
+ },
+ {
+  "q": "Was sind Mikroplastikpartikel?",
+  "correct": "Sehr kleine Plastikteilchen, die in der Umwelt bleiben",
+  "wrong": [
+   "Große Plastikteile",
+   "Plastikspielzeug",
+   "Recyceltes Plastik"
+  ]
+ },
+ {
+  "q": "Was passiert beim Recycling von Glas?",
+  "correct": "Glas wird geschmolzen und zu neuen Produkten geformt",
+  "wrong": [
+   "Glas wird verbrannt",
+   "Glas wird weggeworfen",
+   "Glas wird zu Papier"
+  ]
+ },
+ {
+  "q": "Warum sollten wir weniger Plastik verwenden?",
+  "correct": "Um die Umweltverschmutzung zu reduzieren",
+  "wrong": [
+   "Weil Plastik schwer ist",
+   "Weil Plastik billig ist",
+   "Weil Plastik bunt ist"
+  ]
+ },
+ {
+  "q": "Was bedeutet der Begriff \"Wiederverwertung\"?",
+  "correct": "Recycling",
+  "wrong": [
+   "Verbrennung",
+   "Vergraben",
+   "Neukauf"
+  ]
+ },
+ {
+  "q": "Was ist der Hauptvorteil von Recycling?",
+  "correct": "Es schont die Umwelt und spart Ressourcen",
+  "wrong": [
+   "Es kostet mehr Geld",
+   "Es dauert länger",
+   "Es produziert mehr Müll"
+  ]
+ }
+];
+var QUIZ_WCD = [{"q": "Was bedeutet Vermüllung (littering)?", "correct": "Wenn Müll einfach in die Natur geworfen wird", "wrong": ["Wenn Müll richtig in die Mülltonne kommt", "Wenn Müll in einer Fabrik recycelt wird"]}, {"q": "Warum ist Plastik im Meer gefährlich?", "correct": "Weil Fische es fressen und krank werden können", "wrong": ["Weil es im Wasser schwimmt und schöner aussieht", "Weil es das Meer wärmer macht"]}, {"q": "Welche Mülltonne ist für Altpapier?", "correct": "Die blaue Tonne", "wrong": ["Die gelbe Tonne", "Die braune Tonne"]}, {"q": "Was passiert mit Müll, wenn wir ihn nicht richtig entsorgen?", "correct": "Er bleibt in der Natur und verschmutzt die Umwelt", "wrong": ["Er verschwindet von selbst", "Er verwandelt sich in frische Luft"]}, {"q": "Was ist am besten für die Umwelt?", "correct": "Weniger Müll produzieren", "wrong": ["Alles einfach wegwerfen", "So viel wie möglich verbrennen"]}, {"q": "Was gehört NICHT in den Plastikmüll (gelbe Tonne)?", "correct": "Zeitungspapier", "wrong": ["Joghurtbecher", "Plastikflasche"]}, {"q": "Warum ist Müll ein Problem für Tiere?", "correct": "Sie können ihn fressen oder sich darin verheddern", "wrong": ["Sie können damit spielen", "Sie können dadurch schlauer werden"]}, {"q": "Was ist Recycling?", "correct": "Alte Materialien wiederverwenden", "wrong": ["Müll einfach in die Natur werfen", "Alles in den Restmüll werfen"]}, {"q": "Was ist der „World Cleanup Day\"?", "correct": "Ein Tag, an dem Menschen weltweit Müll sammeln", "wrong": ["Ein Tag, an dem Müll extra produziert wird", "Ein Feiertag für saubere Wohnungen"]}, {"q": "Welche dieser Dinge kann man am besten wiederverwenden?", "correct": "Eine Stofftasche", "wrong": ["Eine Plastikverpackung", "Ein Einweg-Kaffeebecher"]}, {"q": "Wo sollte Glas entsorgt werden?", "correct": "Im Altglascontainer", "wrong": ["In der blauen Tonne", "Im Plastikmüll"]}, {"q": "Welches dieser Materialien ist besonders gefährlich für die Umwelt?", "correct": "Batterien", "wrong": ["Obstschalen", "Zeitungspapier"]}, {"q": "Wie kann man beim Einkauf Müll vermeiden?", "correct": "Obst und Gemüse lose kaufen statt in Plastik", "wrong": ["Alles doppelt einpacken", "Nur verpackte Produkte kaufen"]}, {"q": "Warum sollte man Müll sammeln und dokumentieren?", "correct": "Um zu zeigen, wie viel Müll wir produzieren", "wrong": ["Weil es keinen Unterschied macht", "Um Müllberge zu bauen"]}, {"q": "Wie kann Müll in Kunst verwandelt werden?", "correct": "Indem man ihn reinigt und zu Skulpturen oder Collagen verarbeitet", "wrong": ["Indem man ihn in den Restmüll wirft", "Indem man ihn einfach herumliegen lässt"]}];
+function initDigital(gesp){
+  var kasten = document.getElementById('dc-liste'); if (!kasten) return;
+  var felder = kasten.querySelectorAll('input[type=checkbox]');
+  var st = gesp || QUIZ_SPEICHER.dc || {};
+  QUIZ_SPEICHER.dc = st;
+  function zeige(frisch){
+    var n = 0;
+    felder.forEach(function(f){ if (f.checked) n++; });
+    var b = document.getElementById('dc-balken');
+    if (b) b.style.width = (n / felder.length * 100) + '%';
+    var fertig = (n === felder.length);
+    document.getElementById('dc-badge').style.display = fertig ? 'block' : 'none';
+    if (fertig && frisch && !st._gefeiert){ st._gefeiert = true; konfetti(); sichern(); }
+    if (!fertig && st._gefeiert){ st._gefeiert = false; }
+  }
+  felder.forEach(function(f){
+    f.checked = !!st[f.dataset.nr];
+    f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
+  });
+  zeige(false);
+  var mach = document.getElementById('code-mach'), kopie = document.getElementById('code-kopie'),
+      lade = document.getElementById('code-lade'), meld = document.getElementById('code-meldung');
+  mach.addEventListener('click', function(){
+    var c = 'OLFI1.' + btoa(unescape(encodeURIComponent(JSON.stringify(QUIZ_SPEICHER))));
+    document.getElementById('code-aus').value = c;
+    document.getElementById('code-aus-halter').style.display = 'block';
+    kopie.style.display = 'inline-block';
+  });
+  kopie.addEventListener('click', function(){
+    var ta = document.getElementById('code-aus'); ta.select();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){ kopie.textContent = '✔ Kopiert!'; }).catch(function(){ try { document.execCommand('copy'); kopie.textContent = '✔ Kopiert!'; } catch(e){} });
+    } else { try { document.execCommand('copy'); kopie.textContent = '✔ Kopiert!'; } catch(e){} }
+  });
+  lade.addEventListener('click', function(){
+    var v = document.getElementById('code-ein').value.trim();
+    if (v.indexOf('OLFI1.') !== 0){ meld.textContent = 'Hmm, das sieht nicht nach einem Olfi-Code aus (er beginnt mit OLFI1.).'; return; }
+    var s;
+    try { s = JSON.parse(decodeURIComponent(escape(atob(v.slice(6))))); } catch(e){ meld.textContent = 'Der Code ist unvollständig – bitte kopiere ihn ganz genau.'; return; }
+    try { localStorage.setItem('olfi-stand', JSON.stringify(s)); localStorage.setItem('olfi-import', '1'); } catch(e){}
+    QUIZ_SPEICHER = s;
+    sichern();
+    meld.textContent = 'Geladen! Die Seite startet gleich neu …';
+    setTimeout(function(){ location.reload(); }, 900);
+  });
+}
+function start(d){ d = d || {};
+  var lokal = {}, imp = false;
+  try { lokal = JSON.parse(localStorage.getItem('olfi-stand') || '{}'); imp = localStorage.getItem('olfi-import') === '1'; if (imp) localStorage.removeItem('olfi-import'); } catch(e){}
+  d = imp ? Object.assign({}, d, lokal) : Object.assign({}, lokal, d);
+  initDigital(d.dc);
+  var r0 = d.rolle; if (!r0){ try { r0 = localStorage.getItem('olfi-rolle'); } catch(e){} }
+  if (r0) waehleRolle(r0, true);
+  makeQuiz({key:"k", daten:QUIZ_KLIMA, balken:"q-balken", inhalt:"q-inhalt", min:14, titel:"das Olfi-Klima-Quiz", bild:"img/klima-zerti.jpg", badge:"Mission Klima", alt:d.k});
+  makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/rec-zerti.jpg", badge:"Mission Recycling", alt:d.r});
+  makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/wcd-zerti.jpg", badge:"Mission World Cleanup Day", alt:d.w});
+}
+if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function(d){ start(d); }); } else { start((window.claude && claude.hot && claude.hot.data) || {}); }
+</script>
+<script>
+/* Nur ein Video gleichzeitig: startet eines, pausieren alle anderen */
+(function(){
+  function alleFrames(){return Array.prototype.slice.call(document.querySelectorAll('iframe[src*="youtube"]'));}
+  function lausche(f){try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*")}catch(e){}}
+  alleFrames().forEach(function(f){
+    if(f.src.indexOf("enablejsapi=1")===-1){f.src+=(f.src.indexOf("?")>-1?"&":"?")+"enablejsapi=1";}
+    f.addEventListener("load",function(){lausche(f)});
+    lausche(f);
+  });
+  function pausiereAndere(quelle){
+    alleFrames().forEach(function(f){
+      if(f.contentWindow!==quelle){
+        try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(e){}
+      }
+    });
+    document.querySelectorAll("video").forEach(function(v){if(v!==quelle&&!v.paused)v.pause()});
+  }
+  window.addEventListener("message",function(e){
+    if(typeof e.data!=="string"||String(e.origin).indexOf("youtube")===-1)return;
+    var d;try{d=JSON.parse(e.data)}catch(err){return}
+    if(d&&d.event==="infoDelivery"&&d.info&&d.info.playerState===1)pausiereAndere(e.source);
+  });
+  document.addEventListener("play",function(e){
+    if(e.target&&e.target.tagName==="VIDEO")pausiereAndere(e.target);
+  },true);
+})();
+</script>
+<script>
+/* Anker-Sprünge landen exakt am Kapitelanfang, auch wenn Bilder das Layout verschieben */
+/* Videos pausieren, wenn sie aus dem Blickfeld scrollen; stummes Olfi-Video startet im Blickfeld automatisch */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  function pauseFrame(f){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(e){}}
+  var io=new IntersectionObserver(function(eintraege){
+    eintraege.forEach(function(e){
+      var el=e.target;
+      if(el.tagName==="VIDEO"){
+        if(e.isIntersecting){ if(el.muted){el.play().catch(function(){})} }
+        else if(!el.paused){ el.pause(); }
+      } else {
+        if(e.isIntersecting && !el.dataset.autoDone && !gestartet){
+          gestartet=true; el.dataset.autoDone="1";
+          starteStumm(el);
+          setTimeout(function(){gestartet=false},400);
+        } else if(!e.isIntersecting){ pauseFrame(el); }
+      }
+    });
+  },{threshold:0.35});
+  var gestartet=false;
+  function starteStumm(f){
+    if(f.dataset.srcDone)return;
+    f.dataset.srcDone="1";
+    /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm + Ton-an-Knopf */
+    var ton = navigator.userActivation && navigator.userActivation.hasBeenActive;
+    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1"+(ton?"":"&mute=1");
+    if(!ton) tonKnopf(f);
+  }
+  document.addEventListener("pointerdown",function erster(e){
+  if(e.target.closest&&e.target.closest(".ton-knopf"))return;
+  document.removeEventListener("pointerdown",erster,true);
+  setTimeout(function(){
+    document.querySelectorAll(".ton-knopf").forEach(function(b){
+      var f=b.previousElementSibling&&b.previousElementSibling.querySelector?b.previousElementSibling:null;
+      var fr=b.parentNode?b.parentNode.querySelector("iframe"):null;
+      if(!fr)return;
+      var r=fr.getBoundingClientRect();
+      if(r.bottom>0&&r.top<window.innerHeight){
+        ["unMute","playVideo"].forEach(function(c){
+          try{fr.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(x){}
+        });
+        b.remove();
+      }
+    });
+  },150);
+},true);
+function tonKnopf(f){
+    var b=document.createElement("button");
+    b.textContent="🔊 Ton an";
+    b.style.cssText="margin:8px auto 0;display:block;font-family:'Patrick Hand',cursive;font-size:1.05rem;background:#F2C94C;color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--rand)";
+    b.className="ton-knopf";
+    b.addEventListener("click",function(){
+      ["unMute","playVideo"].forEach(function(c){
+        try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(e){}
+      });
+      b.remove();
+    });
+    f.parentNode.insertBefore(b, f.nextSibling);
+  }
+  document.querySelectorAll("video").forEach(function(v){io.observe(v)});
+  document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
+})();
+window.addEventListener("load",function(){
+  if(!location.hash)return;
+  var el=document.getElementById(location.hash.slice(1));
+  if(!el)return;
+  setTimeout(function(){el.scrollIntoView({block:"start"});},200);
+  setTimeout(function(){el.scrollIntoView({block:"start"});},900);
+});
+</script>
+<script>
+window.tafelZeichnen=function(){
+  var min={k:14,r:14,w:11};
+  document.querySelectorAll('.tstat').forEach(function(el){
+    var m=el.getAttribute('data-m'), ok=false, s=(typeof QUIZ_SPEICHER!=='undefined')?QUIZ_SPEICHER[m]:null;
+    if(m==='dc'){ var n=0; if(s){for(var k in s){if(s[k])n++;}} ok=(n>=10); }
+    else if(s){ ok=!!s.fertig&&(s.richtig||0)>=min[m]; }
+    el.textContent= ok?'🧩 Erinnerung zurück!':'🧩 noch verloren';
+    el.classList.toggle('zurueck',ok);
+  });
+};
+tafelZeichnen(); setTimeout(tafelZeichnen,800);
+</script>
+<div class="popup-hinter" id="pop-lektionen" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<h3 style="margin-top:0">📚 Lektionen – das Wissen zu den Missionen</h3>
+<p>Hier steckt das Wissen, mit dem ihr die Quizfragen knackt. Erst lesen, dann quizzen!</p>
+<h4 style="font-size:1.3rem">🌡️ Mission 1: Klima</h4>
+<section class="lektion" id="lektion-1">
+<span class="nr">Lektion 1</span>
+<h2>Was ist Klima?</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/HGhFRUgvAoY" title="Olfi und Prof. Anabel: Was ist Klima?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Klima ist der mittlere Zustand der Atmosphäre an einem bestimmten Ort oder in einem bestimmten Gebiet (Klimazonen) über einen längeren Zeitraum.</p>
+<p>Wenn es in einer Gegend über viele Jahre regnet, spricht man von einem „feuchten Klima“. Wenn die Temperaturen sich über viele Jahre verändern, spricht man vom „Klimawandel“.</p>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … die Atmosphäre</p>
+<p>Unter der Atmosphäre verstehen wir die Lufthülle, die sich um unsere Erde spannt. Ohne sie wäre kein Leben auf unserem blauen Planeten möglich. Denn unter den verschiedenen Gasen in dieser Hülle ist unter anderem <strong>Sauerstoff</strong> – den brauchen wir Menschen und Tiere zum Atmen. Auch <strong>Kohlendioxid</strong> ist Teil dieser Luft, das wiederum von den Pflanzen benötigt wird. <strong>Wasser</strong> befindet sich ebenfalls in einer Schicht der Atmosphäre – in Form von Wolken. Und die <strong>Ozonschicht</strong> schluckt die für uns schädliche ultraviolette UV-Strahlung der Sonne.</p></div>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/mZDSl0Mbtn0" title="Video: Klimawandel" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<h3>Der Ursprung des Begriffs „Klima“</h3>
+<p>Das Wort „Klima“ kommt vom griechischen Begriff <em>klima</em> und bedeutet so viel wie <strong>„Neigung“</strong>. Damit ist ein ganz entscheidender Faktor für den Klimaverlauf genannt: der Einstrahlungswinkel der Sonne, der eine unterschiedliche Neigung hat. Dadurch erwärmt sich die Erde mit unterschiedlichen Temperaturen.</p>
+<div class="bildzeile">
+<figure><img src="img/klima-wetter.jpg" alt="Cartoon: Klima ist der Durchschnitt des Wetters über lange Zeit" loading="lazy" width="1180" height="846"></figure>
+<figure><img src="img/klima-neigung.png" alt="Grafik: Einstrahlungswinkel der Sonne auf die Erde" loading="lazy" width="1024" height="734"></figure>
+<figure><img src="img/klimazonen.jpg" alt="Karte der Klimazonen der Erde" loading="lazy" width="512" height="366"><figcaption>Klimazonen der Erde · Grafik: Thomas Welmle</figcaption></figure>
+</div>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … Klimazonen</p>
+<p>Klimazonen erstrecken sich gürtelförmig bzw. an den Polen kreisförmig um die Erde. In einer Klimazone besitzt das vorherrschende Klima bestimmte Merkmale: Es kann heiß, kalt, trocken, feucht oder windig sein. Temperatur, Niederschlag und Sonneneinstrahlung sind in einer Klimazone ähnlich – die Vegetation kann sich trotzdem sehr unterscheiden.</p></div>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/E1ZC0FT8z24" title="Für Kinder erklärt: Klimawandel – Ursachen und Folgen (Animationsfilm)" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Welche Klimazone liegt vor deiner Haustür – und woran erkennst du sie? Beobachte eine Woche lang Wetter, Pflanzen und Tiere und vergleiche mit der Klimazonen-Karte.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/k/klima_wetter.html" target="_blank" rel="noopener">HanisauLand – Klima/Wetter</a> · <a href="https://www.sivakids.de/entstehung-atmosphaere/" target="_blank" rel="noopener">Sivakids – Entstehung der Atmosphäre</a> · <a href="https://www.kinderweltreise.de/lexikon/k/klimazonen-der-erde/" target="_blank" rel="noopener">Kinderweltreise – Klimazonen</a></p>
+</section><section class="lektion" id="lektion-2">
+<span class="nr">Lektion 2</span>
+<h2>Klimawandel und planetare Grenzen</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/GGpKArfV5eU" title="Olfi und Prof. Anabel: Was ist Klimawandel?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … warum sich das Klima verändert</p>
+<p>Der Klimawandel ist ein <strong>langfristiger Prozess</strong>, bei dem sich das Klima auf der Erde über viele Jahre hinweg verändert. Dabei steigt die durchschnittliche Temperatur der Atmosphäre, der Weltmeere und der Kontinente immer weiter an. Es wird also immer wärmer – mit Auswirkungen auf Pflanzen, Tiere und Menschen.</p></div>
+</div>
+<p class="merk">Planetare Grenzen zeigen, wie wir die Erde nutzen können, ohne sie permanent zu schädigen. Sie geben an, wie viel wir von der Natur nehmen oder verschmutzen „dürfen“, um als Menschheit weiterhin gut darauf leben zu können.</p>
+<p>Der Begriff beschreibt also, inwieweit wir die Erde belasten können, bevor wir Grenzen überschreiten – wodurch wir die Erde so unwiederbringlich kaputt machen, dass Menschen nicht länger sicher darauf leben können.</p>
+<div class="bildzeile">
+<figure><img src="img/grenzen-1.jpg" alt="Grafik zu den planetaren Grenzen" loading="lazy" width="1400" height="800"><figcaption>Bildquelle: World Cleanup</figcaption></figure>
+<figure><img src="img/grenzen-2.jpg" alt="Grafik zu den planetaren Grenzen" loading="lazy" width="1400" height="800"><figcaption>Bildquelle: World Cleanup</figcaption></figure>
+</div>
+<h3>Die neun planetaren Belastungsgrenzen</h3>
+<ol class="grenzen">
+<li>Verlust der Artenvielfalt</li>
+<li>Klimawandel</li>
+<li>Biogeochemische Kreisläufe</li>
+<li>Abbau der Ozonschicht</li>
+<li>Abholzung und Änderung der Landnutzung</li>
+<li>Ozeanversauerung</li>
+<li>Süßwassernutzung</li>
+<li>Belastung der Atmosphäre mit Aerosolen</li>
+<li>Freisetzung von neuartigen Stoffen</li>
+</ol>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/m1nBEOfNFIE" title="Die planetaren Belastbarkeitsgrenzen – und was sie für die Zukunft bedeuten" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Such dir eine der neun planetaren Grenzen aus: Was könntet ihr an eurer Schule tun, das genau diese Grenze entlastet? Sammelt drei Ideen und wählt die beste.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://utopia.de/ratgeber/planetare-grenzen-einfach-erklaert-und-auf-den-punkt-gebracht_690202/" target="_blank" rel="noopener">Utopia – Planetare Grenzen einfach erklärt</a> · <a href="https://www.duh.de/projekte/planetare-grenzen/" target="_blank" rel="noopener">Deutsche Umwelthilfe – Planetare Grenzen</a></p>
+</section><section class="lektion" id="lektion-3">
+<span class="nr">Lektion 3</span>
+<h2>Der Overshoot Day</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/UBk8Bts4Scw" title="Olfi und Prof. Anabel: Was ist der Overshoot Day?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Der Earth Overshoot Day (Erdüberlastungstag) markiert den Tag, an dem die Menschheit alle natürlichen Ressourcen aufgebraucht hat, die die Erde innerhalb eines Jahres zur Verfügung stellen kann.</p>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … natürliche Ressourcen</p>
+<p>Dazu zählen unsere <strong>Flüsse, Seen und Wälder</strong>, die wichtig sind für das Klima und das Produzieren von Sauerstoff. Ressourcen sind auch <strong>Rohstoffe</strong> wie Öl und Erdgas, Eisenerz und andere Bodenschätze.</p>
+<p>Der Erdüberlastungstag ist nicht jedes Jahr am gleichen Tag: Das liegt am hohen Konsumniveau in den Industrieländern und in Ländern, die sich wirtschaftlich stark entwickeln.</p></div>
+</div>
+<div class="bildzeile">
+<figure><img src="img/overshoot-grafik.png" alt="Grafik zum Earth Overshoot Day" loading="lazy" width="760" height="428"></figure>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/j4MMfNZvDFM" title="Der Overshoot Day kurz erklärt" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Finde heraus, auf welchen Tag der Earth Overshoot Day in diesem Jahr fällt – und was ihn um einen Tag nach hinten verschieben würde. Vergleicht eure Funde!</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://www.wwf.de/earth-overshoot-day" target="_blank" rel="noopener">WWF – Earth Overshoot Day</a> · <a href="https://www.friedrich-verlag.de/friedrich-plus/sekundarstufe/geographie/oekologie/earth-overshoot-day-2019/" target="_blank" rel="noopener">Friedrich-Verlag – Earth Overshoot Day</a> · <a href="https://ccca.ac.at/news/detail/earth-overshoot-day" target="_blank" rel="noopener">CCCA – Earth Overshoot Day</a></p>
+</section><section class="lektion" id="lektion-4">
+<span class="nr">Lektion 4</span>
+<h2>Klimawandel – müssen wir Angst haben?</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/y45RbPCGPU4" title="Olfi und Prof. Anabel: Muss ich Angst vorm Klima haben?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Nein! Es gibt fünf Fähigkeiten, die uns helfen, unsere Angst zu verstehen und mutig und mit guten Ideen die Umwelt zu schützen.</p>
+<div class="skill"><b>1. Stark bleiben (Widerstandskraft)</b><p>Hilft uns, mit Stress und Angst besser klarzukommen, ohne dass wir uns überwältigt fühlen. <strong>Wie?</strong> Wenn wir stark sind, wissen wir, dass wir schwierige Situationen überstehen können.</p></div>
+<div class="skill"><b>2. Nachdenken (Kritisches Denken)</b><p>Hilft uns, Infos genau zu prüfen und zu verstehen, was wirklich wichtig ist. <strong>Wie?</strong> Wenn wir gut nachdenken, finden wir heraus, welche Infos wahr sind, und können unsere Ängste besser einordnen.</p></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Olfi fragt … stimmt das wirklich?</p>
+<p>Wenn du das Internet oder eine KI etwas fragst, klingt die Antwort oft sehr sicher – aber auch KIs machen Fehler! Drei Prüf-Tricks für echte Nachdenker:innen: <strong>1.</strong> Frag nach der Quelle und schau sie dir selbst an. <strong>2.</strong> Vergleiche mit einer zweiten, verlässlichen Seite. <strong>3.</strong> Frag dich: Wer hat das geschrieben – und warum? So wird aus Nachdenken echte Urteilskraft.</p></div>
+</div>
+<div class="skill"><b>3. Probleme lösen</b><p>Bedeutet, kreative Ideen zu finden, statt sich entmutigen zu lassen. <strong>Wie?</strong> Wer Probleme lösen kann, verändert aktiv etwas – das gibt Mut und ein gutes Gefühl.</p></div>
+<div class="skill"><b>4. Mitfühlen (Empathie)</b><p>Heißt, die Gefühle anderer zu verstehen und ihnen zu helfen. <strong>Wie?</strong> Wer mitfühlt, merkt: Wir sind nicht allein – gemeinsam können wir die Umwelt schützen.</p></div>
+<div class="skill"><b>5. An sich glauben (Selbstwirksamkeit)</b><p>Bedeutet, darauf zu vertrauen, dass man selbst etwas bewirken kann. <strong>Wie?</strong> Wer an sich glaubt, ist motiviert, etwas Gutes zu tun – statt nur Angst zu haben.</p></div>
+<div class="bildzeile">
+<figure><img src="img/angst-1.jpg" alt="Kinder zelten in sauberer Natur – vorher und nachher" loading="lazy" width="1080" height="1080"><figcaption>Bild: World Cleanup Day</figcaption></figure>
+<figure><img src="img/angst-2.jpg" alt="Meeresschildkröte neben einer Plastiktüte" loading="lazy" width="1080" height="1080"><figcaption>Bild: World Cleanup Day</figcaption></figure>
+</div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Welche der fünf Fähigkeiten ist deine stärkste? Frag eine Person, die dich gut kennt, ob sie das genauso sieht – und übt die schwächste gemeinsam.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Literatur: Fischer &amp; Riedesser (2009), <em>Entwicklungspsychologie des Kindes- und Jugendalters</em>, Hogrefe · Petermann &amp; Wiedebusch (2016), <em>Kognitive Verhaltenstherapie mit Kindern und Jugendlichen</em>, Springer · Bauer (2012), <em>Warum ich fühle, was du fühlst</em>, Heyne · Bandura (1997), <em>Selbstwirksamkeit: Grundriss einer Theorie</em>, Beltz</p>
+</section>
+<h4 style="font-size:1.3rem">♻️ Mission 2: Recycling</h4>
+<section class="lektion" id="rec-1">
+<span class="nr" style="background:var(--blau)">R 1</span>
+<h2>Der Pacific Garbage Patch</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/kbVn4xVR5_w" title="Olfi und Prof. Anabel: GarbagePatch" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Der Pacific Garbage Patch ist ein riesiges Gebiet im Pazifischen Ozean, in dem sich ganz viel Müll – vor allem Plastik – angesammelt hat. Die Strömungen im Meer treiben ihn dorthin und schieben ihn immer wieder in dieselben Bereiche.</p>
+<p>Man kann sich das wie eine Badewanne vorstellen: Wenn man viel Dreck hineinwirft und das Wasser im Kreis dreht, bleibt der Dreck irgendwann in der Mitte liegen. So ähnlich passiert es mit dem Müll im Pazifik.</p>
+<p>Der Müll ist schlecht für Fische, Vögel und andere Meerestiere, weil sie ihn mit Futter verwechseln und krank werden können. Und er verschwindet nicht von selbst: Plastik braucht sehr lange, um sich zu zersetzen. Darum ist es wichtig, weniger Plastik zu verwenden und Müll richtig zu entsorgen, damit er gar nicht erst ins Meer gelangt.</p>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … wie Garbage Patches entstehen</p>
+<p>Von Menschen produzierte Plastikabfälle werden von der Strömung erfasst und treiben hinaus auf das offene Meer. In den großen Meereswirbeln sammeln sich diese Abfälle – sogenannte <strong>Garbage Patches</strong> entstehen. Nach einer Untersuchung der Initiative The Ocean Cleanup aus dem Jahr 2022 stammten <strong>75 bis 86 Prozent</strong> des im Great Pacific Garbage Patch gesammelten Mülls aus der Hochseefischerei. Selbst am tiefsten Punkt des Weltmeeres, dem Marianengraben, wurde bereits Mikroplastik in beachtlicher Menge gefunden.</p></div>
+</div>
+<div class="bildzeile">
+<figure><img src="img/rec-patch-1.jpg" alt="Gesammelter Plastikmüll der Initiative The Ocean Cleanup im Pazifik" loading="lazy" width="800" height="531"></figure>
+<figure><img src="img/rec-patch-2.jpg" alt="Grafik des Fangsystems von The Ocean Cleanup" loading="lazy" width="800" height="532"></figure>
+<figure><img src="img/rec-patch-3.jpg" alt="Fangsystem von The Ocean Cleanup auf dem Meer" loading="lazy" width="640" height="360"><figcaption>Fotos &amp; Grafik: The Ocean Cleanup</figcaption></figure>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/Eso3HLmPHBU" title="Great Pacific Garbage Patch: Die größte Müllhalde der Welt" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Woher kommt der Müll an eurem Schulweg? Zählt eine Woche lang, was ihr findet – und überlegt bei jedem Fundstück: Wie ist es wohl hierhergekommen?</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://naturdetektive.bfn.de/lexikon/zum-lesen/lebensraeume/wasser/plastikmuell-aufraeumen-im-meer.html" target="_blank" rel="noopener">BfN Naturdetektive – Plastikmüll im Meer</a> · <a href="https://bracenet.net/blog/der-groesste-muellstrudel-das-great-pacific-garbage-patch/" target="_blank" rel="noopener">Bracenet – Der größte Müllstrudel</a></p>
+</section><section class="lektion" id="rec-2">
+<span class="nr" style="background:var(--oliv)">R 2</span>
+<h2>Was ist Recycling?</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/U16ijcT9qAY" title="Olfi und Prof. Anabel: Was ist Recycling?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Recycling bezeichnet die Aufbereitung und Wiederverwertung von Abfällen. Papier oder Plastikverpackungen, die im Müll landen, werden mit speziellen Verfahren so verarbeitet, dass man sie noch einmal benutzen kann.</p>
+<p>Dadurch entsteht viel weniger Müll – und es werden weniger Rohstoffe wie Holz oder Erdöl benötigt, die man zur Herstellung von Papier und Plastik braucht. Recycling schont also unsere Umwelt.</p>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … woher das Wort kommt</p>
+<p>Der Ausdruck „Recycling“ kommt aus dem Englischen und bedeutet <strong>„wieder in den Kreislauf zurückbringen“</strong>. Dabei wird nur das Material wiederverwertet, nicht der Gegenstand, so wie er ist. Der deutsche Ausdruck dafür ist <strong>Wiederverwertung</strong>. In der Regel verwenden Hersteller ein Schmelzverfahren, um aus dem Ursprungsprodukt ein neues Produkt zu machen – klassische Beispiele sind Lebensmittelverpackungen, Plastikflaschen und Aluminiumdosen.</p></div>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/5XJyvsI0RJQ" title="Wie funktioniert Recycling? – WOOZLE GOOZLE" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/uffvky8h7qM" title="Was passiert mit unserem Müll? – ROBert erklärt" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Verfolge ein Produkt: Was passiert mit eurem Joghurtbecher nach der Gelben Tonne? Recherchiert seinen Weg bis zum neuen Produkt und malt ihn als Kreislauf auf.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://klexikon.zum.de/wiki/Recycling" target="_blank" rel="noopener">Klexikon – Recycling</a> · <a href="https://kinder.wdr.de/tv/neuneinhalb/neuneinhalb-lexikon/lexikon/r/lexikon-recycling" target="_blank" rel="noopener">WDR neuneinhalb – Recycling</a> · <a href="https://www.schule-und-familie.de/wissen-wusstest-du-dass/professor-stachel-erklaert-kindern-die-welt/was-ist-recycling.html" target="_blank" rel="noopener">Schule und Familie</a> · <a href="https://www.quarks.de/umwelt/muell/das-solltest-du-ueber-recycling-wissen/" target="_blank" rel="noopener">Quarks – Recycling-Wissen</a></p>
+</section><section class="lektion" id="rec-3">
+<span class="nr" style="background:var(--gelb);color:#2b2545">R 3</span>
+<h2>Was ist Plastik?</h2>
+<p class="merk">Wenn wir von Plastik sprechen, meinen wir eigentlich Kunststoff. Kunststoffe kommen in der Natur nicht vor und müssen künstlich hergestellt werden – sie können weich oder hart sein, durchsichtig oder bunt.</p>
+<p>Kunststoffe stecken fast überall: in Kleidern und Schuhen, Bettdecken und Teppichen, Matratzen und Schwämmen, in Lebensmittelverpackungen, Abwasserrohren, Stromkabeln, im Auto-Innenraum und in vielen Spielsachen. Sie sind sehr lange haltbar – und genau das wird zum Problem, wenn sie in der Umwelt landen: Sie bauen sich nur sehr langsam ab und können viele Jahrzehnte in Gewässern bleiben.</p>
+<h3>Herstellung &amp; Geschichte des Kunststoffs</h3>
+<p>Als Plastik noch Zukunftsmusik war, wurde Milch in Glasflaschen aufbewahrt und Holzzahnbürsten gehörten zum Standard. 1839 brachte Charles Goodyear mit der Kombination von Kautschuk und Schwefel die Kunststoffherstellung ins Rollen. Knapp 100 Jahre später lief Plastik regelmäßig über das Band: Wurden 1950 weltweit rund eine Million Tonnen produziert, stellen wir heute jedes Jahr etwa <strong>370 Millionen Tonnen</strong> Kunststoff her.</p>
+<div class="bildzeile"><figure><img src="img/rec-plastik-zeit.jpg" alt="Zeitleiste zur Geschichte des Plastiks" loading="lazy" width="800" height="216"></figure>
+<figure><img src="img/rec-herstellung.jpg" alt="Vom Erdöl zum Plastik: Destillation, Cracking, Synthese" loading="lazy" width="800" height="216"><figcaption>Grafik: CareElite</figcaption></figure></div>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi informiert" width="320" height="320">
+<div><p class="titel">Olfi informiert … so lange braucht Plastik, um abgebaut zu werden!</p>
+<p>Laut Angaben des NABU braucht eine <strong>Plastiktüte 20 Jahre</strong>, bis sie zerfällt, eine <strong>Getränkedose 200 Jahre</strong>, eine <strong>Plastikflasche sogar 450 Jahre</strong>. Angelschnur bleibt bis zu <strong>600 Jahre</strong> im Meer bestehen. Für die Natur ist Plastikmüll eine ernste Bedrohung.</p></div>
+</div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Finde drei Dinge in deinem Zimmer aus Plastik, die es auch ohne Plastik gäbe. Was wäre die Alternative – und hätte sie auch Nachteile?</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://www.duh.de/projekte/kreislaufwirtschaft/" target="_blank" rel="noopener">Deutsche Umwelthilfe – Kreislaufwirtschaft</a> · <a href="https://klexikon.zum.de/wiki/Kunststoff" target="_blank" rel="noopener">Klexikon – Kunststoff</a> · <a href="https://www.careelite.de/was-ist-plastik/" target="_blank" rel="noopener">CareElite – Was ist Plastik?</a></p>
+</section><section class="lektion" id="rec-4">
+<span class="nr" style="background:var(--koralle)">R 4</span>
+<h2>Kann man alles recyceln?</h2>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/xPOowWwRQo8" title="Olfi und Prof. Anabel: Methoden des Recyclings" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="merk">Nicht alles kann recycelt werden! Recycling ist wie ein Zauber, der alten Sachen hilft, wieder neu zu werden – aber der Zauber funktioniert nicht bei allem.</p>
+<div class="check2">
+<div class="karte"><strong>✅ Gut recycelbar</strong>
+<ul><li><strong>Papier:</strong> Alte Zeitungen und Pappkartons werden zu neuem Papier.</li>
+<li><strong>Glas:</strong> Flaschen werden geschmolzen und zu neuen Flaschen.</li>
+<li><strong>Plastik:</strong> Einige Arten wie PET (Wasserflaschen) lassen sich gut recyceln.</li></ul></div>
+<div class="karte"><strong>⚠️ Schwer recycelbar</strong>
+<ul><li><strong>Schmutzige Verpackungen:</strong> Eine fettige Pizzaschachtel lässt sich nicht mehr gut recyceln.</li>
+<li><strong>Gemischte Materialien:</strong> Tetra Paks bestehen aus verschiedenen Schichten, die sich schwer trennen lassen.</li></ul></div>
+<div class="karte"><strong>❌ Kaum recycelbar</strong>
+<ul><li><strong>Styropor:</strong> Das weiße Verpackungsmaterial ist oft nicht recycelbar.</li>
+<li><strong>Plastikbesteck und -geschirr:</strong> Kann in vielen Fällen nicht recycelt werden.</li></ul></div>
+</div>
+<div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
+<div><p class="titel">Olfi erklärt … welche Arten von Recycling es gibt</p>
+<p><strong>Rohstoffrecycling</strong> (chemisches Recycling): Rückgewinnung von Rohstoffen durch chemische Prozesse, z.&nbsp;B. aus Kunststoffverpackungen. · <strong>Thermisches Recycling:</strong> Energie wird aus der Abfallverbrennung gewonnen. · <strong>Materialrecycling:</strong> mechanische Verarbeitung, z.&nbsp;B. alte Autoreifen zu Granulat oder Tartan. · <strong>Organisches Recycling:</strong> biologisch abbaubare Abfälle werden kompostiert – es entstehen Methan, organische Stoffe oder Kompost.</p></div>
+</div>
+<p>Übrigens: Wenn Kleidung ohne schädliche Chemikalien gemacht wird, können wir sie später besser recyceln. Beim <strong>„Design for Recycling“</strong> wird von Anfang an darauf geachtet – und wichtig ist auch, dass Kleidung lange hält, damit wir sie nicht so oft wegwerfen müssen.</p>
+<div class="bildzeile">
+<figure><img src="img/rec-textil-1.jpg" alt="Illustration Kleidungsrecycling" loading="lazy" width="740" height="740"></figure>
+<figure><img src="img/rec-textil-2.jpg" alt="Altkleider-Container mit Kleiderspenden" loading="lazy" width="826" height="529"><figcaption>Bildquelle: freepik</figcaption></figure>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/ISGTKdlZV8Y" title="Der Recycling-Check – Reportage für Kinder" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Checkt eure Pausenbrote: Welche Verpackungen sind gut, schwer oder gar nicht recycelbar? Entwerft das perfekte müllfreie Pausenbrot.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+<p class="quelle">Quellen: <a href="https://www.umweltbundesamt.de" target="_blank" rel="noopener">Umweltbundesamt</a> · <a href="https://www.duh.de" target="_blank" rel="noopener">Deutsche Umwelthilfe</a> · <a href="https://www.bde.de" target="_blank" rel="noopener">BDE</a> · <a href="https://www.recyclingportal.eu" target="_blank" rel="noopener">Recyclingportal</a> · <a href="https://www.products.pcc.eu/de/blog/was-ist-recycling-worauf-beruht-es-welche-arten-und-stufen-gibt-es/" target="_blank" rel="noopener">PCC – Arten des Recyclings</a></p>
+</section><section class="lektion" id="rec-5-wissen">
+<span class="nr" style="background:var(--blau-tief)">R 5</span>
+<h2>Der Kreislauf – vom Alten zum Neuen</h2>
+<p class="merk">Olfis Fragen – und die Antworten: Klick dich durch den Recycling-Kreislauf!</p>
+<div class="faq">
+<details><summary>Wie macht man aus alter Kleidung neue Stoffe?</summary><p>Die alten Textilien werden zerkleinert und in kleine Fasern aufgespalten. Aus diesen Fasern kann man neue Garne spinnen, die für neue Kleidung benutzt werden. <em>(Quelle: Planet Wissen – Altkleider)</em></p></details>
+<details><summary>Was passiert mit alter Kleidung, die ich nicht mehr brauche?</summary><p>Sie wird gesammelt und sortiert. Ist sie noch gut, kann jemand anderes sie tragen. Ist sie kaputt, wird sie zerkleinert, und aus den Fasern entstehen neue Dinge – so bleibt der Stoff nicht als Müll liegen.</p></details>
+<details><summary>Was passiert mit Knöpfen und Reißverschlüssen?</summary><p>Bevor die Stoffe recycelt werden, werden Knöpfe, Reißverschlüsse und andere Teile entfernt. Danach wird alles gut gewaschen, damit der Stoff sauber ist und neu verwendet werden kann. <em>(Quellen: Utopia, Grüne Mode)</em></p></details>
+<details><summary>Können alte Stoffe auch zu Dingen werden, die keine Kleidung sind?</summary><p>Ja! Wenn der Stoff nicht für Kleidung geeignet ist, macht man daraus zum Beispiel Putzlappen oder Dämmmaterial für Häuser. Das nennt man Upcycling! <em>(Quelle: Deutsche Welle)</em></p></details>
+<details><summary>Kann man alle Stoffe aus Kleidung recyceln?</summary><p>Leider nicht. Manche Materialien bestehen aus verschiedenen Fasern oder wurden chemisch behandelt – sie sind schwer wiederzuverwenden und werden oft zu Putzlappen oder Dämmmaterial. <em>(Quelle: Greenpeace)</em></p></details>
+<details><summary>Wie sammeln Menschen Müll, um ihn zu recyceln?</summary><p>Es gibt Sammelstellen, an denen man Plastik, Glas, Papier und Kleidung trennen kann. So können die Dinge leichter wiederverwendet werden. <em>(Quelle: BUND)</em></p></details>
+<details><summary>Was kann man aus alten Plastikflaschen machen?</summary><p>Zum Beispiel Blumentöpfe oder Taschen basteln! So müssen die Flaschen nicht als Müll enden und bekommen eine neue Aufgabe. <em>(Quelle: NABU)</em></p></details>
+<details><summary>Kann man auch aus Papier und Glas neue Dinge machen?</summary><p>Ja – Altpapier wird z.&nbsp;B. zu Isoliermaterial für Häuser verarbeitet, und aus altem Glas kann man schöne Fliesen machen. Aus Altem entsteht etwas ganz Neues! <em>(Quelle: Verbraucherzentrale)</em></p></details>
+<details><summary>Wie werden Kronkorken entsorgt?</summary><p>Kronkorken zählen zum Verpackungsmüll und gehören in den Gelben Sack bzw. die Gelbe Tonne – nicht in den Restmüll! Am besten kurz ausspülen. Manche Organisationen sammeln Kronkorken sogar für wohltätige Zwecke.</p></details>
+<details><summary>Warum ist es wichtig, Recycling zu verstehen?</summary><p>Recycling hilft, weniger Müll zu produzieren und Dinge wiederzuverwenden. So können wir die Umwelt besser schützen – und jede:r kann mitmachen! <em>(Quelle: Planet Schule)</em></p></details>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/FXpom4hDwok" title="Der Recyclingkreislauf von Papier-Verpackungen" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
+<div><p class="titel">Forscherfrage</p>
+<p>Was wird aus eurer Altkleidersammlung wirklich? Fragt beim Container-Betreiber oder Recyclinghof nach – und prüft, ob die Antwort zu dem passt, was ihr hier gelernt habt.</p>
+<p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
+</div>
+</section>
+</div>
+</div>
+<div class="popup-hinter" id="pop-quiz" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<h3 style="margin-top:0">🧠 Die großen Mission-Quizze</h3>
+<p>Ab 14 Punkten holt ihr das Erinnerungsstück zurück – die Antworten stecken in den 📚 Lektionen!</p>
+<section id="quiz" class="lektion band" style="background:rgba(138,139,62,.13);padding-top:26px;padding-bottom:30px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte);margin-bottom:0">
+<span class="nr">Abschluss Mission Klima</span>
+<h2>Das große Klima-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
+<p>20 Fragen zu allen vier Lektionen. Ab <strong>14 richtigen Antworten</strong> ist das Quiz bestanden – und du bekommst deine Urkunde!</p>
+<div class="karte" id="quiz-karte">
+<div class="fortschritt" aria-hidden="true"><div id="q-balken"></div></div>
+<div id="q-inhalt"><p>Quiz wird geladen …</p></div>
+</div>
+</section><section id="quiz2" class="lektion band" style="background:rgba(138,139,62,.13);padding-top:26px;padding-bottom:30px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte);margin-bottom:0">
+<span class="nr" style="background:var(--oliv-dunkel)">Abschluss Mission Recycling</span>
+<h2>Das große Recycling-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
+<p>20 Fragen zu den Recycling-Lektionen. Ab <strong>14 richtigen Antworten</strong> ist das Quiz bestanden – und du bekommst deine Recycling-Urkunde!</p>
+<div class="karte">
+<div class="fortschritt" aria-hidden="true"><div id="q2-balken"></div></div>
+<div id="q2-inhalt"><p>Quiz wird geladen …</p></div>
+</div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/GbPJjI9FhIo" title="Olfi gratuliert – Abschluss der Serie" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</section>
+</div>
+</div>
+<div class="popup-hinter" id="pop-tafel" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<p class="serie" style="margin:0">We Create Future Playbooks</p>
+<h2 style="margin:2px 0 12px">Rettet Olfis Erinnerung!</h2>
+<p class="sub">Olfi, das Müllmonster, ist am 20. September mitten im Großen Pazifischen Müllstrudel aufgewacht – <strong>ohne Gedächtnis</strong>. Nur ihr könnt es ihm zurückbringen! Mit jeder Mission kehrt ein Stück Erinnerung zurück: <strong>Klima</strong>, <strong>Recycling</strong>, <strong>World Cleanup Day</strong> und <strong>Digital Cleanup</strong>. Mit Comics, Videos, Quizzen, Urkunden – und ganz viel Mut.</p>
+<div class="badge">Verstehen · Fragen · Handeln — für Kinder &amp; Schulklassen</div>
+
+<h3 style="margin:16px 0 6px">🗺️ Euer Spielstand</h3>
+<p>Vier Erinnerungsstücke sind im Müllstrudel verloren gegangen – jede bestandene Mission bringt eines zurück. <strong>Die Missionen bauen aufeinander auf: am besten der Reihe nach spielen!</strong></p>
+<div class="tafel">
+<a href="./#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
+<a href="mission-2.html"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
+<a href="mission-3.html"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
+<a href="mission-4.html"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
+</div>
+<details class="geschichte" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
+<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">📖 Wie alles begann: Olfis Geschichte</summary>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
+<div style="flex:1 1 300px">
+<p>An einem 20. September, dem World Cleanup Day, geschah etwas Unglaubliches: Millionen Menschen auf der ganzen Welt sammelten Müll – an Stränden, in Wäldern, in Städten. Ihre gemeinsame Anstrengung setzte eine gewaltige Energie frei. Ein Blitz zuckte über den Himmel … und Olfi erwachte mitten im Ozean.</p>
+<p>Er wusste nicht, wo er war – und nicht einmal, <em>wer</em> er war. Mit der Strömung trieb er durch ein Feld aus Plastik und Treibgut: den <strong>Great Pacific Garbage Patch</strong>, den größten Müllstrudel der Welt. Stück für Stück kehrten seine Erinnerungen zurück: Er lernte über Meeresströmungen und Mikroplastik, über Klima und Kreislaufwirtschaft – und mit jedem gelösten Rätsel verstand er ein Stück mehr von sich selbst.</p>
+<p>Genau darum geht es in diesen Playbooks: <strong>Mit jeder Mission, die du abschließt, kehrt ein Stück von Olfis Erinnerung zurück.</strong> Mission Klima, Mission Recycling, Mission World Cleanup Day – du hilfst Olfi, seine Geschichte zu vervollständigen. Und nebenbei wirst du selbst zur Expertin oder zum Experten für unseren Planeten.</p>
+</div>
+<figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
+</div>
+</details>
+<p style="text-align:center;margin:16px 0 4px"><a class="cta" onclick="popZu()" href="./#comic">Los geht’s – zur Geschichte ▶</a></p>
+</div>
+</div>
+<div class="popup-hinter" id="pop-toolbox" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<h3 style="margin-top:0">🧰 Olfis Toolbox</h3>
+<div style="margin-top:10px">
+
+<p>Dies ist <strong>Mission Klima</strong> – danach warten <strong>Recycling</strong>, <strong>World Cleanup Day</strong> und <strong>Digital Cleanup</strong>, jede mit eigenem Quiz und Badge. Und am Ende startet ihr eure eigene Mission: euren Cleanup!</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<div class="sogehts">
+<div><span>1</span>📖<b>Lesen &amp; schauen</b>Comic, Lektionen und Videos entdecken</div>
+<div><span>2</span>🔎<b>Gut aufpassen</b>In den „Olfi erklärt…“-Boxen stecken die Quiz-Antworten</div>
+<div><span>3</span>🏅<b>Quiz bestehen</b>Ab 14 Punkten gibt es deine Urkunde!</div>
+</div>
+<p class="hinweis">Herzlicher Dank an unseren Förderpartner, die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>, deren Unterstützung dieses Projekt möglich gemacht hat.</p>
+</div>
+</div>
+</div>
+<script>
+function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function popZu(){document.querySelectorAll(".popup-hinter").forEach(function(p){p.hidden=true});document.body.style.overflow="";}
+document.querySelectorAll(".popup-hinter").forEach(function(p){
+  p.addEventListener("click",function(e){if(e.target===p)popZu();});
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")popZu();});
+document.querySelectorAll(".popup-hinter .tafel a").forEach(function(a){a.addEventListener("click",function(){popZu();});});
+</script>
+</body>
+</html>
