@@ -1504,9 +1504,22 @@ if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function
   function starteStumm(f){
     if(f.dataset.srcDone)return;
     f.dataset.srcDone="1";
-    /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm als Fallback */
+    /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm + Ton-an-Knopf */
     var ton = navigator.userActivation && navigator.userActivation.hasBeenActive;
     f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1"+(ton?"":"&mute=1");
+    if(!ton) tonKnopf(f);
+  }
+  function tonKnopf(f){
+    var b=document.createElement("button");
+    b.textContent="🔊 Ton an";
+    b.style.cssText="margin:8px auto 0;display:block;font-family:'Patrick Hand',cursive;font-size:1.05rem;background:#F2C94C;color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--rand)";
+    b.addEventListener("click",function(){
+      ["unMute","playVideo"].forEach(function(c){
+        try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(e){}
+      });
+      b.remove();
+    });
+    f.parentNode.insertBefore(b, f.nextSibling);
   }
   document.querySelectorAll("video").forEach(function(v){io.observe(v)});
   document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
