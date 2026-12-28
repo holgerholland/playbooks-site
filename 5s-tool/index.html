@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5S-Digital – Das Arbeitsblatt-Tool zum Digital Cleanup</title>
+<meta name="description" content="Das interaktive 5S-Digital-Arbeitsblatt für Schulklassen und Teams: Digital Cleanup planen, durchführen und das Ergebnis dokumentieren. Von Let's Do It Germany e. V. und dem World Cleanup Institute (WCI).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#faf6ec;--tinte:#2b2545;--oliv:#8a8b3e;--blau:#5b7fc0;--gelb:#f2c94c;--koralle:#e07856;--pink:#e5097f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:'Nunito',sans-serif;font-size:1.04rem;line-height:1.6}
+h1,h2,h3{font-family:'Patrick Hand',cursive;line-height:1.15;margin:0 0 .35em}
+h1{font-size:clamp(2rem,5vw,3.1rem)}
+h2{font-size:clamp(1.5rem,3.5vw,2rem)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(180deg, rgba(229,9,127,.12), rgba(242,201,76,.10));border-bottom:3px solid var(--tinte);padding:44px 0 30px}
+.modell{background:#fff;border:3px solid var(--tinte);border-radius:16px;padding:14px;margin:20px 0}
+.modell img{width:100%;display:block}
+.modus{display:flex;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.modus button{font-family:'Patrick Hand',cursive;font-size:1.2rem;padding:10px 24px;border-radius:999px;border:3px solid var(--tinte);background:#fff;cursor:pointer}
+.modus button.aktiv{background:var(--gelb);box-shadow:3px 3px 0 var(--tinte)}
+.phase{background:#fff;border:3px solid var(--tinte);border-radius:16px;margin:16px 0;overflow:hidden}
+.phase summary{cursor:pointer;padding:14px 18px;font-family:'Patrick Hand',cursive;font-size:1.3rem;background:rgba(242,201,76,.18);list-style:none;display:flex;gap:12px;align-items:center}
+.phase summary::-webkit-details-marker{display:none}
+.phase .s-nr{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--tinte);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.phase .innen{padding:6px 18px 16px}
+.phase label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(43,37,69,.25);cursor:pointer}
+.phase label:last-child{border-bottom:none}
+.phase input[type=checkbox]{width:21px;height:21px;flex:0 0 auto;margin-top:2px;accent-color:var(--oliv)}
+.phase input:checked + span{opacity:.6;text-decoration:line-through}
+.nur-team{display:none}
+body.team .nur-team{display:flex}
+body.team .nur-klasse{display:none}
+.erfassung{background:#fff;border:3px solid var(--tinte);border-radius:16px;padding:18px 20px;margin:26px 0}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px}
+.felder label{font-weight:700;font-size:.92rem;display:block}
+.felder input{width:100%;font-family:'Nunito',sans-serif;font-size:1.05rem;padding:9px 12px;border:2px solid var(--tinte);border-radius:10px;margin-top:4px;background:var(--papier)}
+.ergebnis{background:rgba(138,139,62,.15);border:3px solid var(--tinte);border-radius:16px;padding:18px 20px;margin:20px 0}
+.ergebnis .zahl{font-family:'Patrick Hand',cursive;font-size:2rem}
+.knopf{font-family:'Patrick Hand',cursive;font-size:1.1rem;padding:9px 22px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);cursor:pointer;margin:6px 8px 0 0}
+.fortschritt{height:16px;background:#fff;border:2px solid var(--tinte);border-radius:999px;overflow:hidden;margin:14px 0}
+.fortschritt div{height:100%;width:0;background:var(--oliv);transition:width .3s}
+.quelle{font-size:.85rem;opacity:.8}
+footer{border-top:3px solid var(--tinte);margin-top:34px;padding:22px 0 34px;font-size:.9rem}
+@media print{
+  .modus,.knopf,header .modell{display:none}
+  .phase{break-inside:avoid}
+  body{background:#fff;font-size:11pt}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><a href="../" style="text-decoration:none">← Zur Playbook-Übersicht</a></p>
+    <h1>5S-Digital – das Arbeitsblatt zum Digital Cleanup Day</h1>
+    <p style="max-width:40em">Aufräumen mit System: Die 5S-Methode stammt aus der japanischen Kaizen-Philosophie, wird in der Forschung fürs Datenmanagement eingesetzt – und funktioniert genauso für euren Digital Cleanup. Hakt ab, tragt euer Ergebnis ein, druckt es aus oder teilt es.</p>
+    <div class="modell"><img src="img/5s-modell.jpg" alt="5S-Digital-Modell: Kritischer Impuls führt in den Kreislauf Sortieren, Strukturieren, Sauberkeit, Standardisieren, Selbstdisziplin"></div>
+    <div class="modus" role="group" aria-label="Modus wählen">
+      <button type="button" id="m-klasse" class="aktiv">🏫 Schulklasse</button>
+      <button type="button" id="m-team">🏢 Team / Unternehmen</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="fortschritt"><div id="s-balken"></div></div>
+
+  <details class="phase" open>
+    <summary><span class="s-nr">⚡</span> Kritischer Impuls – der Start</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="i1"> <span class="nur-klasse">Schaut gemeinsam nach: Wie voll sind eure Geräte und euer Klassen-Ordner? Schreibt die Speicherstände auf.</span><span class="nur-team">Bestandsaufnahme: Wie viele Daten liegen auf Laufwerken, in Postfächern und in der Cloud? Speicherstände dokumentieren.</span></label>
+      <label><input type="checkbox" data-k="i2"> <span class="nur-klasse">Besprecht: Warum ist digitaler Müll ein Problem? (Rechenzentren, Strom, Ablenkung)</span><span class="nur-team">Kick-off im Team: Warum Digital Cleanup? Ziele festlegen (Speicher, Kosten, Fokus, Datenschutz).</span></label>
+    </div>
+  </details>
+
+  <details class="phase">
+    <summary><span class="s-nr">1</span> Sortieren – Nötiges von Unnötigem trennen</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="s1"> <span>Doppelte Fotos und Dateien finden und löschen</span></label>
+      <label><input type="checkbox" data-k="s2"> <span>Downloads-Ordner leeren</span></label>
+      <label><input type="checkbox" data-k="s3"> <span>Ungenutzte Apps und Programme deinstallieren</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="s4"> <span>ROT-Daten identifizieren: redundant, obsolet, trivial – was davon kann weg?</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="s5"> <span>Alte Projektordner archivieren oder löschen (Aufbewahrungsfristen beachten)</span></label>
+    </div>
+  </details>
+
+  <details class="phase">
+    <summary><span class="s-nr">2</span> Strukturieren – alles bekommt seinen Platz</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="t1"> <span>Ordnerstruktur anlegen: wenige, klare Ordner statt Chaos</span></label>
+      <label><input type="checkbox" data-k="t2"> <span>Desktop und Favoriten aufräumen</span></label>
+      <label class="nur-klasse"><input type="checkbox" data-k="t3"> <span>Dateien verständlich benennen (z. B. Fach_Thema_Datum)</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="t4"> <span>Namenskonvention vereinbaren (z. B. Abteilung_Jahr-Monat_Projekt) und dokumentieren</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="t5"> <span>Eine gemeinsame Ablage statt fünf Parallel-Speicherorten festlegen</span></label>
+    </div>
+  </details>
+
+  <details class="phase">
+    <summary><span class="s-nr">3</span> Sauberkeit – regelmäßig reinigen</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="u1"> <span>Papierkorb leeren – auch im Mail-Programm</span></label>
+      <label><input type="checkbox" data-k="u2"> <span>Newsletter abbestellen, die niemand liest</span></label>
+      <label><input type="checkbox" data-k="u3"> <span>Alte Chats, Gruppen und Verteiler aufräumen</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="u4"> <span>Geteilte Laufwerke durchgehen: verwaiste Dateien klären statt liegen lassen</span></label>
+    </div>
+  </details>
+
+  <details class="phase">
+    <summary><span class="s-nr">4</span> Standardisieren – Regeln festhalten</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="v1"> <span class="nur-klasse">Eure Klassen-Regeln aufschreiben: Wo wird was gespeichert? Was fliegt raus?</span><span class="nur-team">Ablage- und Löschregeln schriftlich festhalten und fürs ganze Team sichtbar machen</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="v2"> <span>Zuständigkeiten klären: Wer pflegt welche Ablage? (Data Stewards benennen)</span></label>
+      <label><input type="checkbox" data-k="v3"> <span class="nur-klasse">Eine Checkliste für den nächsten Aufräum-Tag erstellen</span><span class="nur-team">5S-Checkliste für wiederkehrende Cleanup-Routinen anlegen</span></label>
+    </div>
+  </details>
+
+  <details class="phase">
+    <summary><span class="s-nr">5</span> Selbstdisziplin – dranbleiben</summary>
+    <div class="innen">
+      <label><input type="checkbox" data-k="w1"> <span class="nur-klasse">Aufräum-Tag im Klassenkalender festlegen – z. B. einmal im Monat</span><span class="nur-team">Wiederkehrenden Digital-Cleanup-Termin einstellen (z. B. monatlich, plus Digital Cleanup Day im März)</span></label>
+      <label><input type="checkbox" data-k="w2"> <span>Neue Gewohnheit: erst denken, dann speichern – braucht das wirklich jemand?</span></label>
+      <label class="nur-team"><input type="checkbox" data-k="w3"> <span>Erfolge sichtbar machen: Ergebnis intern teilen und feiern</span></label>
+    </div>
+  </details>
+
+  <section class="erfassung">
+    <h2>📋 Euer Ergebnis</h2>
+    <p>Tragt ein, was ihr geschafft habt – die Zusammenfassung entsteht automatisch.</p>
+    <div class="felder">
+      <label>Team- / Klassenname<input type="text" id="f-name" placeholder="z. B. Klasse 5b"></label>
+      <label>Anzahl Personen<input type="number" id="f-personen" min="1" placeholder="25"></label>
+      <label>Gelöschte Daten (GB)<input type="number" id="f-gb" min="0" step="0.1" placeholder="12"></label>
+      <label>Gelöschte E-Mails<input type="number" id="f-mails" min="0" placeholder="500"></label>
+      <label>Abbestellte Newsletter<input type="number" id="f-news" min="0" placeholder="15"></label>
+      <label>Gelöschte Apps / Programme<input type="number" id="f-apps" min="0" placeholder="8"></label>
+    </div>
+    <div class="ergebnis" id="ergebnis" style="display:none">
+      <div class="zahl" id="e-titel"></div>
+      <p id="e-text"></p>
+    </div>
+    <button type="button" class="knopf" id="k-kopie">📋 Ergebnis kopieren</button>
+    <button type="button" class="knopf" onclick="window.print()">🖨️ Arbeitsblatt drucken</button>
+    <button type="button" class="knopf" id="k-reset">Neu starten</button>
+    <p class="quelle" id="k-meldung"></p>
+  </section>
+
+  <p class="quelle">Methodik: 5S nach der Kaizen-Philosophie; wissenschaftliche Anwendung im Datenmanagement nach <a href="https://doi.org/10.5281/zenodo.4494258" target="_blank" rel="noopener">TKFDM – Die 5S-Methodik im Forschungsdatenmanagement (DOI 10.5281/zenodo.4494258, CC0)</a>. Hintergrund Rechenzentren: <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA, Energy and AI</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>5S-Digital</strong> · Ein Werkzeug von Let&rsquo;s Do It Germany e.&nbsp;V. · Wissenschaftlich-pädagogische Begleitung: World Cleanup Institute for Entrepreneurship and Impact (WCI), Berlin · <a href="../">Zu den Playbooks</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ST = {};
+  try { ST = JSON.parse(localStorage.getItem('fuenf-s-stand') || '{}'); } catch(e){}
+  function sichern(){ try { localStorage.setItem('fuenf-s-stand', JSON.stringify(ST)); } catch(e){} }
+
+  // Modus
+  var kKnopf = document.getElementById('m-klasse'), tKnopf = document.getElementById('m-team');
+  function setzeModus(m){
+    ST.modus = m;
+    document.body.classList.toggle('team', m === 'team');
+    kKnopf.classList.toggle('aktiv', m !== 'team');
+    tKnopf.classList.toggle('aktiv', m === 'team');
+    sichern(); zeige();
+  }
+  kKnopf.addEventListener('click', function(){ setzeModus('klasse'); });
+  tKnopf.addEventListener('click', function(){ setzeModus('team'); });
+
+  // Checkliste
+  var felder = document.querySelectorAll('.phase input[type=checkbox]');
+  ST.haken = ST.haken || {};
+  felder.forEach(function(f){
+    f.checked = !!ST.haken[f.dataset.k];
+    f.addEventListener('change', function(){ ST.haken[f.dataset.k] = f.checked; sichern(); zeige(); });
+  });
+  function sichtbar(f){ return f.closest('label').offsetParent !== null; }
+  function zeige(){
+    var alle = 0, fertig = 0;
+    felder.forEach(function(f){ if (sichtbar(f)){ alle++; if (f.checked) fertig++; } });
+    document.getElementById('s-balken').style.width = (alle ? fertig / alle * 100 : 0) + '%';
+    ergebnis();
+  }
+
+  // Erfassung
+  var eingaben = ['f-name', 'f-personen', 'f-gb', 'f-mails', 'f-news', 'f-apps'];
+  ST.werte = ST.werte || {};
+  eingaben.forEach(function(id){
+    var el = document.getElementById(id);
+    if (ST.werte[id]) el.value = ST.werte[id];
+    el.addEventListener('input', function(){ ST.werte[id] = el.value; sichern(); ergebnis(); });
+  });
+  function ergebnisText(){
+    var w = ST.werte || {};
+    var name = w['f-name'] || (ST.modus === 'team' ? 'Unser Team' : 'Unsere Klasse');
+    var teile = [];
+    if (w['f-gb']) teile.push(w['f-gb'] + ' GB Daten gelöscht');
+    if (w['f-mails']) teile.push(w['f-mails'] + ' E-Mails entsorgt');
+    if (w['f-news']) teile.push(w['f-news'] + ' Newsletter abbestellt');
+    if (w['f-apps']) teile.push(w['f-apps'] + ' Apps entfernt');
+    var p = w['f-personen'] ? ' – mit ' + w['f-personen'] + ' Personen' : '';
+    return { name: name, teile: teile, p: p };
+  }
+  function ergebnis(){
+    var e = ergebnisText();
+    var kasten = document.getElementById('ergebnis');
+    if (!e.teile.length){ kasten.style.display = 'none'; return; }
+    kasten.style.display = 'block';
+    document.getElementById('e-titel').textContent = '🎉 ' + e.name + ' hat aufgeräumt!';
+    document.getElementById('e-text').textContent = e.teile.join(' · ') + e.p + '. Digital Cleanup mit der 5S-Methode – worldcleanupday.de';
+  }
+  document.getElementById('k-kopie').addEventListener('click', function(){
+    var e = ergebnisText();
+    var text = e.name + ' hat beim Digital Cleanup ' + (e.teile.join(', ') || 'aufgeräumt') + e.p + '! #DigitalCleanupDay #WorldCleanupDay';
+    var meld = document.getElementById('k-meldung');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ meld.textContent = 'Kopiert – bereit zum Teilen!'; }).catch(function(){ meld.textContent = text; });
+    } else { meld.textContent = text; }
+  });
+  document.getElementById('k-reset').addEventListener('click', function(){
+    if (!confirm('Alles zurücksetzen?')) return;
+    ST = { modus: ST.modus };
+    sichern();
+    felder.forEach(function(f){ f.checked = false; });
+    eingaben.forEach(function(id){ document.getElementById(id).value = ''; });
+    zeige();
+  });
+
+  setzeModus(ST.modus === 'team' ? 'team' : 'klasse');
+})();
+</script>
+</body>
+</html>
