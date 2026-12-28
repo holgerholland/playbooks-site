@@ -1423,6 +1423,22 @@ if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function
 </script>
 <script>
 /* Anker-Sprünge landen exakt am Kapitelanfang, auch wenn Bilder das Layout verschieben */
+/* Videos pausieren, wenn sie aus dem Blickfeld scrollen; stummes Olfi-Video startet im Blickfeld automatisch */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  function pauseFrame(f){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(e){}}
+  var io=new IntersectionObserver(function(eintraege){
+    eintraege.forEach(function(e){
+      var el=e.target;
+      if(el.tagName==="VIDEO"){
+        if(e.isIntersecting){ if(el.muted){el.play().catch(function(){})} }
+        else if(!el.paused){ el.pause(); }
+      } else if(!e.isIntersecting){ pauseFrame(el); }
+    });
+  },{threshold:0.35});
+  document.querySelectorAll("video").forEach(function(v){io.observe(v)});
+  document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
+})();
 window.addEventListener("load",function(){
   if(!location.hash)return;
   var el=document.getElementById(location.hash.slice(1));
