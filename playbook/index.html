@@ -110,6 +110,9 @@ main p{max-width:70ch}
 <p>In einer Welt, in der Müllberge immer höher wachsen und die Ozeane von Plastik verschmutzt sind, erhebt sich ein ungewöhnlicher Held: <strong>Olfi, das Müllmonster!</strong> Doch Olfi leidet an astronomischer Amnesie und hat sein Gedächtnis verloren. Verwirrt und orientierungslos beginnt er seine abenteuerliche Reise – um dem Müll auf den Grund zu gehen und die verlorenen Fragmente seiner Vergangenheit wiederzufinden.</p>
 <p>In dieser Folge erforscht Olfi die <strong>planetaren Grenzen</strong>, entdeckt, warum der <strong>Overshoot Day</strong> jedes Jahr früher kommt – und sucht nach Wegen, <strong>Klimaangst zu überwinden</strong>. Es geht um Freundschaft, Mut und die Kraft, niemals aufzugeben.</p>
 <details class="geschichte" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
+<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">ℹ️ Mehr entdecken: Olfis Geschichte, Trailer &amp; So geht&rsquo;s</summary>
+<div style="margin-top:10px">
+<details class="geschichte" style="margin-top:4px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
 <summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">📖 Wie alles begann: Olfis Geschichte</summary>
 <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
 <div style="flex:1 1 300px">
@@ -120,7 +123,7 @@ main p{max-width:70ch}
 <figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
 </div>
 </details>
-<p>Dies ist <strong>Mission Klima</strong> – danach wartet <strong>Mission Recycling</strong> mit eigenem Quiz. Und am Ende startet ihr eure eigene Mission: euren Cleanup!</p>
+<p>Dies ist <strong>Mission Klima</strong> – danach warten <strong>Recycling</strong>, <strong>World Cleanup Day</strong> und <strong>Digital Cleanup</strong>, jede mit eigenem Quiz und Badge. Und am Ende startet ihr eure eigene Mission: euren Cleanup!</p>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="vq"><em class="vtag">Olfi-Video</em>Trailer: World Cleanup Day and Olfi – The Waste Monster</p></div>
 
 <div class="sogehts">
@@ -129,6 +132,8 @@ main p{max-width:70ch}
 <div><span>3</span>🏅<b>Quiz bestehen</b>Ab 14 Punkten gibt es deine Urkunde!</div>
 </div>
 <p class="hinweis">Herzlicher Dank an unseren Förderpartner, die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>, deren Unterstützung dieses Projekt möglich gemacht hat.</p>
+</div>
+</details>
 </section>
 
 <!-- ===== Comic ===== -->
@@ -1437,7 +1442,6 @@ if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function
         if(e.isIntersecting && !el.dataset.autoDone && !gestartet){
           gestartet=true; el.dataset.autoDone="1";
           starteStumm(el);
-          setTimeout(function(){starteStumm(el)},1200);
           setTimeout(function(){gestartet=false},400);
         } else if(!e.isIntersecting){ pauseFrame(el); }
       }
@@ -1445,10 +1449,9 @@ if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function
   },{threshold:0.35});
   var gestartet=false;
   function starteStumm(f){
-    try{
-      f.contentWindow.postMessage(JSON.stringify({event:"command",func:"mute",args:[]}),"*");
-      f.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
-    }catch(e){}
+    if(f.dataset.srcDone)return;
+    f.dataset.srcDone="1";
+    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1&mute=1";
   }
   document.querySelectorAll("video").forEach(function(v){io.observe(v)});
   document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
