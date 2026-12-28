@@ -887,7 +887,10 @@ function start(d){ d = d || {};
   if (window.tafelZeichnen) tafelZeichnen();
   gratZeigen();
 }
-if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function(d){ start(d); }); } else { start((window.claude && claude.hot && claude.hot.data) || {}); }
+function startSobaldBereit(){
+  if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function(d){ start(d); }); } else { start((window.claude && claude.hot && claude.hot.data) || {}); }
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', startSobaldBereit); } else { startSobaldBereit(); }
 </script>
 <script>
 /* Nur ein Video gleichzeitig: startet eines, pausieren alle anderen */
