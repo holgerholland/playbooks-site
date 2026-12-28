@@ -877,6 +877,8 @@ function start(d){ d = d || {};
   makeQuiz({key:"k", daten:QUIZ_KLIMA, balken:"q-balken", inhalt:"q-inhalt", min:14, titel:"das Olfi-Klima-Quiz", bild:"img/klima-zerti.jpg", badge:"Mission Klima", alt:d.k});
   makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/rec-zerti.jpg", badge:"Mission Recycling", alt:d.r});
   makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/wcd-zerti.jpg", badge:"Mission World Cleanup Day", alt:d.w});
+  ["k","r","w","dc"].forEach(function(x){ if(!QUIZ_SPEICHER[x] && d[x]) QUIZ_SPEICHER[x]=d[x]; });
+  if (window.tafelZeichnen) tafelZeichnen();
 }
 if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function(d){ start(d); }); } else { start((window.claude && claude.hot && claude.hot.data) || {}); }
 </script>
@@ -1267,8 +1269,8 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <div class="popup-hinter" id="pop-quiz" hidden>
 <div class="popup-box">
 <button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
-<h3 style="margin-top:0">🧠 Die großen Mission-Quizze</h3>
-<p>Ab 14 Punkten holt ihr das Erinnerungsstück zurück – die Antworten stecken in den 📚 Lektionen!</p>
+<h3 style="margin-top:0">🧠 Das große Klima-Quiz</h3>
+<p>Die Antworten stecken in den 📚 Lektionen und in der Geschichte!</p>
 <section id="quiz" class="lektion band" style="background:rgba(138,139,62,.13);padding-top:26px;padding-bottom:30px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte);margin-bottom:0">
 <span class="nr">Abschluss Mission Klima</span>
 <h2>Das große Klima-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
@@ -1279,26 +1281,8 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </div>
 
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/ym2DcZpx1T0" title="Olfi gratuliert – Klima-Mission geschafft!" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-</section><section id="quiz2" class="lektion band" style="background:rgba(138,139,62,.13);padding-top:26px;padding-bottom:30px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte);margin-bottom:0">
-<span class="nr" style="background:var(--oliv-dunkel)">Abschluss Mission Recycling</span>
-<h2>Das große Recycling-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
-<p>20 Fragen zu den Recycling-Lektionen. Ab <strong>14 richtigen Antworten</strong> ist das Quiz bestanden – und du bekommst deine Recycling-Urkunde!</p>
-<div class="karte">
-<div class="fortschritt" aria-hidden="true"><div id="q2-balken"></div></div>
-<div id="q2-inhalt"><p>Quiz wird geladen …</p></div>
-</div>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/GbPJjI9FhIo" title="Olfi gratuliert – Abschluss der Serie" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </section>
-<section class="lektion band" id="quiz3" style="background:rgba(91,127,192,.09);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
-<p class="hinweis" style="margin-top:0">Abschluss Mission World Cleanup Day</p>
-<h2>Das große World-Cleanup-Quiz <img src="img/olfi-fragt.png" alt="" style="width:54px;vertical-align:middle" width="320" height="320"></h2>
-<div class="bildzeile" style="max-width:420px;margin-left:auto;margin-right:auto">
-<figure><img src="img/m3-quizmaster.jpg" alt="KI-Bild: Olfi schaut gespannt auf ein Tablet" loading="lazy" width="1400" height="933"></figure>
-</div>
-<p>15 Fragen aus Olfis Cleanup-Playbook – über Vermüllung, Mülltrennung und den World Cleanup Day. Ab <strong>11 richtigen Antworten</strong> hast du bestanden und bekommst deine Urkunde mit dem Olfi-Badge <strong>Mission World Cleanup Day</strong>!</p>
-<div class="fortschritt"><div id="q3-balken"></div></div>
-<div id="q3-inhalt"></div>
-</section>
+
 
 </div>
 </div>
