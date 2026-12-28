@@ -364,6 +364,22 @@ function mischen(a){
   for (var j=a.length-1; j>0; j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
   return a;
 }
+function tafelZeichnen(){
+  var min = {k:14, r:14, w:11};
+  document.querySelectorAll('.tstat').forEach(function(e){
+    var m = e.dataset.m, ok = false;
+    if (m === 'dc'){
+      var st = QUIZ_SPEICHER.dc || {}, n = 0;
+      for (var k in st){ if (k !== '_gefeiert' && st[k]) n++; }
+      ok = n >= 10;
+    } else {
+      var z = QUIZ_SPEICHER[m];
+      ok = !!(z && z.fertig && z.richtig >= min[m]);
+    }
+    e.textContent = ok ? '\ud83e\udde9 Erinnerung zur\u00fcck!' : '\ud83e\udde9 noch verloren';
+    e.classList.toggle('zurueck', ok);
+  });
+}
 function gratZeigen(){
   [["k","grat-k",14],["r","grat-r",14]].forEach(function(e){
     var el=document.getElementById(e[1]); if(!el)return;
