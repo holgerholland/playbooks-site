@@ -1452,7 +1452,9 @@ if (window.claude && claude.hot && claude.hot.ready) { claude.hot.ready(function
   function starteStumm(f){
     if(f.dataset.srcDone)return;
     f.dataset.srcDone="1";
-    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1&mute=1";
+    /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm als Fallback */
+    var ton = navigator.userActivation && navigator.userActivation.hasBeenActive;
+    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1"+(ton?"":"&mute=1");
   }
   document.querySelectorAll("video").forEach(function(v){io.observe(v)});
   document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
