@@ -28,6 +28,11 @@ img[width],video[width]{height:auto !important}
 <!-- ===== Navigation ===== -->
 <style>
 [id]{scroll-margin-top:72px}
+.nav2{border-top:2px dashed rgba(42,39,58,.25);padding-top:6px;margin-top:2px}
+.nav2 button{font-family:'Patrick Hand',cursive;font-size:17px;color:var(--tinte);background:rgba(138,139,62,.12);border:2px solid var(--oliv);border-radius:999px;padding:4px 14px;cursor:pointer}
+.popup-hinter{position:fixed;inset:0;z-index:70;background:rgba(42,39,58,.55);display:flex;align-items:flex-start;justify-content:center;padding:76px 14px 24px;overflow:auto}
+.popup-box{background:var(--papier);border:3px solid var(--tinte);border-radius:18px;box-shadow:6px 6px 0 var(--rand);max-width:780px;width:100%;padding:16px 20px 20px;position:relative}
+.popup-zu{position:absolute;top:8px;right:10px;font-size:20px;line-height:1;background:var(--papier);border:2px solid var(--tinte);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--tinte)}
 .nav{position:sticky;top:0;z-index:50;background:var(--papier);border-bottom:3px solid var(--tinte);overflow-x:auto;white-space:nowrap}
 .nav .wrap{display:flex;gap:4px;padding:8px 20px}
 .nav a{font-family:'Patrick Hand',cursive;font-size:18px;text-decoration:none;color:var(--tinte);padding:6px 14px;border-radius:999px;border:2px solid transparent}
@@ -36,7 +41,10 @@ img[width],video[width]{height:auto !important}
 <nav class="nav" aria-label="Kapitel"><div class="wrap">
 <a href="../" title="Zur Playbook-Übersicht">⌂</a>
 <a href="#start">Start</a>
-<a href="#toolbox">🧰 Toolbox</a>
+</div>
+<div class="wrap nav2">
+<button type="button" onclick="popAuf('pop-tafel')">🗺️ Missionstafel</button>
+<button type="button" onclick="popAuf('pop-toolbox')">🧰 Toolbox</button>
 </div></nav>
 
 <!-- ===== Hero ===== -->
@@ -101,47 +109,6 @@ img[width],video[width]{height:auto !important}
 .player .vq{font-size:13.5px;opacity:.75;margin:6px 2px 0}
 </style>
 <main class="wrap">
-<section class="karte" id="tafel">
-<details class="geschichte" style="margin:10px 0 14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:8px 14px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.15rem">🗺️ Missionstafel anzeigen – euer Spielstand</summary>
-<div style="margin-top:8px">
-<p>Vier Erinnerungsstücke sind im Müllstrudel verloren gegangen – jede bestandene Mission bringt eines zurück. <strong>Die Missionen bauen aufeinander auf: am besten der Reihe nach spielen!</strong></p>
-<div class="tafel">
-<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
-<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
-<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
-<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
-</div>
-<details class="geschichte" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">📖 Wie alles begann: Olfis Geschichte</summary>
-<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
-<div style="flex:1 1 300px">
-<p>An einem 20. September, dem World Cleanup Day, geschah etwas Unglaubliches: Millionen Menschen auf der ganzen Welt sammelten Müll – an Stränden, in Wäldern, in Städten. Ihre gemeinsame Anstrengung setzte eine gewaltige Energie frei. Ein Blitz zuckte über den Himmel … und Olfi erwachte mitten im Ozean.</p>
-<p>Er wusste nicht, wo er war – und nicht einmal, <em>wer</em> er war. Mit der Strömung trieb er durch ein Feld aus Plastik und Treibgut: den <strong>Great Pacific Garbage Patch</strong>, den größten Müllstrudel der Welt. Stück für Stück kehrten seine Erinnerungen zurück: Er lernte über Meeresströmungen und Mikroplastik, über Klima und Kreislaufwirtschaft – und mit jedem gelösten Rätsel verstand er ein Stück mehr von sich selbst.</p>
-<p>Genau darum geht es in diesen Playbooks: <strong>Mit jeder Mission, die du abschließt, kehrt ein Stück von Olfis Erinnerung zurück.</strong> Mission Klima, Mission Recycling, Mission World Cleanup Day – du hilfst Olfi, seine Geschichte zu vervollständigen. Und nebenbei wirst du selbst zur Expertin oder zum Experten für unseren Planeten.</p>
-</div>
-<figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
-</div>
-</details>
-</div>
-</details>
-
-<details class="geschichte" id="toolbox" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">🧰 Olfis Toolbox: Trailer, So geht&rsquo;s &amp; Material</summary>
-<div style="margin-top:10px">
-
-<p>Dies ist <strong>Mission Klima</strong> – danach warten <strong>Recycling</strong>, <strong>World Cleanup Day</strong> und <strong>Digital Cleanup</strong>, jede mit eigenem Quiz und Badge. Und am Ende startet ihr eure eigene Mission: euren Cleanup!</p>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-
-<div class="sogehts">
-<div><span>1</span>📖<b>Lesen &amp; schauen</b>Comic, Lektionen und Videos entdecken</div>
-<div><span>2</span>🔎<b>Gut aufpassen</b>In den „Olfi erklärt…“-Boxen stecken die Quiz-Antworten</div>
-<div><span>3</span>🏅<b>Quiz bestehen</b>Ab 14 Punkten gibt es deine Urkunde!</div>
-</div>
-<p class="hinweis">Herzlicher Dank an unseren Förderpartner, die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>, deren Unterstützung dieses Projekt möglich gemacht hat.</p>
-</div>
-</details>
-</section>
 
 <!-- ===== Comic ===== -->
 <style>
@@ -159,17 +126,6 @@ img[width],video[width]{height:auto !important}
 <section class="comic band" id="comic" style="background:rgba(91,127,192,.09);padding-top:22px;padding-bottom:26px;border-top:3px solid var(--tinte);border-bottom:3px solid var(--tinte)">
 <p class="hinweis" style="margin-top:0">Mission 1 · Verstehen · Fragen · Handeln</p>
 <h2>🌡️ Olfi und das Klima</h2>
-<details class="geschichte" style="margin:10px 0 16px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:8px 14px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.1rem">🗺️ Missionstafel einblenden</summary>
-<div style="margin-top:8px">
-<div class="tafel">
-<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
-<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
-<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
-<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
-</div>
-</div>
-</details>
 <p>In seiner ersten Mission erforscht Olfi die <strong>planetaren Grenzen</strong>, entdeckt, warum der <strong>Overshoot Day</strong> jedes Jahr früher kommt – und sucht nach Wegen, <strong>Klimaangst zu überwinden</strong>. Es geht um Freundschaft, Mut und die Kraft, niemals aufzugeben.</p>
 <h2>Boom! Die Geschichte beginnt …</h2>
 
@@ -411,17 +367,6 @@ img[width],video[width]{height:auto !important}
 <section class="lektion band" id="recycling" style="background:rgba(224,120,86,.10);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
 <span class="nr" style="background:var(--koralle)">Mission Recycling</span>
 <h2>Olfi und das Recycling</h2>
-<details class="geschichte" style="margin:10px 0 16px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:8px 14px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.1rem">🗺️ Missionstafel einblenden</summary>
-<div style="margin-top:8px">
-<div class="tafel">
-<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
-<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
-<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
-<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
-</div>
-</div>
-</details>
 
 <div class="serie2-kopf">
 <div>
@@ -612,17 +557,6 @@ img[width],video[width]{height:auto !important}
 <p class="hinweis" style="margin-top:0">Mission 3 · Verstehen · Fragen · Handeln</p>
 <p style="text-align:center;margin:12px 0 2px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:320px;width:62%" width="900" height="636"></p>
 <h2>🌍 Olfi und der World Cleanup Day</h2>
-<details class="geschichte" style="margin:10px 0 16px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:8px 14px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.1rem">🗺️ Missionstafel einblenden</summary>
-<div style="margin-top:8px">
-<div class="tafel">
-<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
-<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
-<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
-<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
-</div>
-</div>
-</details>
 
 <p>In dieser Mission geht es ums <strong>Handeln</strong>: Warum liegt so viel Müll in der Natur? Was richtet er an? Und wie organisiert ihr euren eigenen Cleanup? Der <strong>20. September</strong> ist der offizielle <strong>UN-Aktionstag</strong> (UN-Resolution 78/122) – Millionen Menschen in über 190 Ländern räumen an diesem Tag gemeinsam auf. Dieses Playbook ist das Begleitwerk dazu: Plant euren Cleanup und tragt ihn in die <a href="https://www.worldcleanupday.de/" target="_blank" rel="noopener">Event-Karte auf worldcleanupday.de</a> ein – so wird euer Cleanup Teil der weltweiten Bewegung!</p>
 <figure style="margin:14px auto;max-width:560px"><video src="img/m3-olfi-walk.mp4" width="1280" height="720" controls muted loop playsinline style="width:100%;border-radius:14px;border:2px solid var(--tinte)" aria-label="Kurzes Video: Olfi läuft über einen vermüllten Platz"></video><figcaption class="quelle">Olfi unterwegs – kurzes KI-Video zur Einstimmung.</figcaption></figure>
@@ -753,17 +687,6 @@ img[width],video[width]{height:auto !important}
 </style>
 <p class="hinweis" style="margin-top:0">Mission 4 · Verstehen · Fragen · Handeln</p>
 <h2>💾 Olfi und der Digital Cleanup – der unsichtbare Müll</h2>
-<details class="geschichte" style="margin:10px 0 16px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:8px 14px">
-<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.1rem">🗺️ Missionstafel einblenden</summary>
-<div style="margin-top:8px">
-<div class="tafel">
-<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
-<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
-<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
-<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
-</div>
-</div>
-</details>
 
 <p>Das letzte Erinnerungsstück führt an einen Ort, den man nicht anfassen kann – denn Müll gibt es nicht nur auf der Straße. Auch auf Handys, Tablets und in der Cloud sammelt sich Müll: alte Fotos doppelt und dreifach, Apps, die niemand öffnet, tausende ungelesene Mails. Dieser Müll ist unsichtbar – aber er liegt in <strong>Rechenzentren</strong>: riesigen Hallen voller Computer, die Tag und Nacht Strom brauchen und gekühlt werden müssen. Deshalb gibt es jedes Jahr im März den <strong>Digital Cleanup Day</strong>.</p>
 <p class="merk">Rechenzentren verbrauchten zuletzt rund 1,5&nbsp;Prozent des weltweiten Stroms – und ihr Verbrauch verdoppelt sich bis 2030 auf etwa 1.000&nbsp;Terawattstunden. Das ist mehr, als ganz Japan heute verbraucht. <em>(Quelle: Internationale Energieagentur, IEA)</em></p>
@@ -1544,6 +1467,55 @@ window.tafelZeichnen=function(){
   });
 };
 tafelZeichnen(); setTimeout(tafelZeichnen,800);
+</script>
+<div class="popup-hinter" id="pop-tafel" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<h3 style="margin-top:0">🗺️ Missionstafel – euer Spielstand</h3>
+<p>Vier Erinnerungsstücke sind im Müllstrudel verloren gegangen – jede bestandene Mission bringt eines zurück. <strong>Die Missionen bauen aufeinander auf: am besten der Reihe nach spielen!</strong></p>
+<div class="tafel">
+<a href="#comic"><span class="tnr">Mission 1</span><b>🌡️ Klima</b><span class="tinfo">Wo alles begann: die Welt verstehen</span><em class="tstat" data-m="k">🧩 noch verloren</em></a>
+<a href="#recycling"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
+<a href="#wcd"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
+<a href="#digital"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
+</div>
+<details class="geschichte" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
+<summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">📖 Wie alles begann: Olfis Geschichte</summary>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
+<div style="flex:1 1 300px">
+<p>An einem 20. September, dem World Cleanup Day, geschah etwas Unglaubliches: Millionen Menschen auf der ganzen Welt sammelten Müll – an Stränden, in Wäldern, in Städten. Ihre gemeinsame Anstrengung setzte eine gewaltige Energie frei. Ein Blitz zuckte über den Himmel … und Olfi erwachte mitten im Ozean.</p>
+<p>Er wusste nicht, wo er war – und nicht einmal, <em>wer</em> er war. Mit der Strömung trieb er durch ein Feld aus Plastik und Treibgut: den <strong>Great Pacific Garbage Patch</strong>, den größten Müllstrudel der Welt. Stück für Stück kehrten seine Erinnerungen zurück: Er lernte über Meeresströmungen und Mikroplastik, über Klima und Kreislaufwirtschaft – und mit jedem gelösten Rätsel verstand er ein Stück mehr von sich selbst.</p>
+<p>Genau darum geht es in diesen Playbooks: <strong>Mit jeder Mission, die du abschließt, kehrt ein Stück von Olfis Erinnerung zurück.</strong> Mission Klima, Mission Recycling, Mission World Cleanup Day – du hilfst Olfi, seine Geschichte zu vervollständigen. Und nebenbei wirst du selbst zur Expertin oder zum Experten für unseren Planeten.</p>
+</div>
+<figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
+</div>
+</div>
+<div class="popup-hinter" id="pop-toolbox" hidden>
+<div class="popup-box">
+<button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
+<h3 style="margin-top:0">🧰 Olfis Toolbox</h3>
+<div style="margin-top:10px">
+
+<p>Dies ist <strong>Mission Klima</strong> – danach warten <strong>Recycling</strong>, <strong>World Cleanup Day</strong> und <strong>Digital Cleanup</strong>, jede mit eigenem Quiz und Badge. Und am Ende startet ihr eure eigene Mission: euren Cleanup!</p>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<div class="sogehts">
+<div><span>1</span>📖<b>Lesen &amp; schauen</b>Comic, Lektionen und Videos entdecken</div>
+<div><span>2</span>🔎<b>Gut aufpassen</b>In den „Olfi erklärt…“-Boxen stecken die Quiz-Antworten</div>
+<div><span>3</span>🏅<b>Quiz bestehen</b>Ab 14 Punkten gibt es deine Urkunde!</div>
+</div>
+<p class="hinweis">Herzlicher Dank an unseren Förderpartner, die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>, deren Unterstützung dieses Projekt möglich gemacht hat.</p>
+</div>
+</div>
+</div>
+<script>
+function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function popZu(){document.querySelectorAll(".popup-hinter").forEach(function(p){p.hidden=true});document.body.style.overflow="";}
+document.querySelectorAll(".popup-hinter").forEach(function(p){
+  p.addEventListener("click",function(e){if(e.target===p)popZu();});
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")popZu();});
+document.querySelectorAll(".popup-hinter .tafel a").forEach(function(a){a.addEventListener("click",function(){popZu();});});
 </script>
 </body>
 </html>
