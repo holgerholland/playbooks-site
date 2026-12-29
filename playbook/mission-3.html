@@ -544,7 +544,7 @@ function urkundeBild(titel, badge, nm, punkte, max){
         c.fillStyle = '#2b2545';
         var y = hh*0.40;
         c.font = f2 + 'px Nunito, sans-serif';
-        c.fillText('Hiermit wird bestÃ¤tigt, dass', cx, y, maxB);
+        c.fillText('Hiermit wird bestätigt, dass', cx, y, maxB);
         y += f3*1.55;
         c.font = f3 + 'px "Patrick Hand", cursive';
         var nw = Math.min(c.measureText(nm).width, maxB*0.9);
@@ -561,7 +561,7 @@ function urkundeBild(titel, badge, nm, punkte, max){
         c.fillText('und ' + titel + ' mit ' + punkte + ' von ' + max + ' Punkten bestanden hat!', cx, y, maxB);
         y += f2*2.1;
         c.globalAlpha = 0.65;
-        c.fillText(new Date().toLocaleDateString('de-DE') + ' Â· playbooks.worldcleanup.org', cx, y, maxB);
+        c.fillText(new Date().toLocaleDateString('de-DE') + ' · playbooks.worldcleanup.org', cx, y, maxB);
         c.globalAlpha = 1;
         y += f2*1.7;
         var sw = w*0.28, sh = sw*sig.naturalHeight/sig.naturalWidth;
