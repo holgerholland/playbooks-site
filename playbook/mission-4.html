@@ -1044,6 +1044,7 @@ function start(d){ d = d || {};
   makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission Recycling", alt:d.r});
   makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission World Cleanup Day", alt:d.w});
   ["k","r","w","dc"].forEach(function(x){ if(!QUIZ_SPEICHER[x] && d[x]) QUIZ_SPEICHER[x]=d[x]; });
+  if(d.lekt && !QUIZ_SPEICHER.lekt) QUIZ_SPEICHER.lekt=d.lekt;
   if (window.tafelZeichnen) tafelZeichnen();
   gratZeigen();
 }
@@ -1247,7 +1248,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </div>
 </div>
 <script>
-function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();if(typeof lektZeichnen==="function")lektZeichnen();}
 function lektionAuf(ziel){
   popAuf('pop-lektionen');
   setTimeout(function(){
@@ -1262,6 +1263,41 @@ document.querySelectorAll(".popup-hinter").forEach(function(p){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")popZu();});
 document.querySelectorAll(".popup-hinter .tafel a").forEach(function(a){a.addEventListener("click",function(){popZu();});});
+</script>
+<script>
+/* Lektions-Fortschritt: abhaken, speichern (olfi-stand/Olfi-Code), visualisieren */
+var LEKT_M=(location.pathname.match(/mission-(\d)/)||[0,'1'])[1];
+function lektStand(){
+  if(typeof QUIZ_SPEICHER==='undefined')return {};
+  if(!QUIZ_SPEICHER.lekt)QUIZ_SPEICHER.lekt={};
+  if(!QUIZ_SPEICHER.lekt['m'+LEKT_M])QUIZ_SPEICHER.lekt['m'+LEKT_M]={};
+  return QUIZ_SPEICHER.lekt['m'+LEKT_M];
+}
+function lektZeichnen(){
+  var secs=Array.prototype.slice.call(document.querySelectorAll('#pop-lektionen section.lektion'));
+  if(!secs.length)return;
+  var st=lektStand(), done=0;
+  secs.forEach(function(s){
+    var ok=!!st[s.id]; if(ok)done++;
+    var nr=s.querySelector('.nr');
+    if(nr) nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
+  });
+  var b=document.getElementById('lekt-balken');
+  if(b) b.style.width=Math.round(done/secs.length*100)+'%';
+  var z=document.getElementById('lekt-stand');
+  if(z) z.textContent=done+' von '+secs.length+' Lektionen gelesen'+(done===secs.length?' – stark! 🎉':'');
+  var nav=Array.prototype.slice.call(document.querySelectorAll('.nav2 button')).filter(function(x){return x.textContent.indexOf('Lektionen')>-1})[0];
+  if(nav) nav.textContent='📚 Lektionen '+done+'/'+secs.length;
+}
+function lektFertig(btn){
+  var s=btn.closest('section');
+  if(s&&s.id){
+    lektStand()[s.id]=1;
+    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+  }
+  lektZeichnen(); popZu();
+}
+document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,80)});
 </script>
 </body>
 </html>

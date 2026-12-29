@@ -1051,6 +1051,7 @@ function start(d){ d = d || {};
   makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission Recycling", alt:d.r});
   makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission World Cleanup Day", alt:d.w});
   ["k","r","w","dc"].forEach(function(x){ if(!QUIZ_SPEICHER[x] && d[x]) QUIZ_SPEICHER[x]=d[x]; });
+  if(d.lekt && !QUIZ_SPEICHER.lekt) QUIZ_SPEICHER.lekt=d.lekt;
   if (window.tafelZeichnen) tafelZeichnen();
   gratZeigen();
 }
@@ -1179,6 +1180,8 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <button type="button" class="popup-zu" onclick="popZu()" aria-label="Schließen">✕</button>
 <h3 style="margin-top:0">📚 Lektionen – Mission 1: Klima</h3>
 <p>Hier steckt das Wissen, mit dem ihr die Quizfragen knackt. Erst lesen, dann quizzen!</p>
+<div style="height:12px;border:2px solid var(--tinte);border-radius:999px;background:var(--karte);overflow:hidden;margin:8px 0 2px"><div id="lekt-balken" style="height:100%;width:0%;background:var(--oliv);transition:width .4s"></div></div>
+<p class="quelle" id="lekt-stand" style="margin:0 0 12px"></p>
 <section class="lektion" id="lektion-1">
 <span class="nr">Lektion 1</span>
 <h2>Was ist Klima?</h2>
@@ -1207,7 +1210,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/k/klima_wetter.html" target="_blank" rel="noopener">HanisauLand – Klima/Wetter</a> · <a href="https://www.sivakids.de/entstehung-atmosphaere/" target="_blank" rel="noopener">Sivakids – Entstehung der Atmosphäre</a> · <a href="https://www.kinderweltreise.de/lexikon/k/klimazonen-der-erde/" target="_blank" rel="noopener">Kinderweltreise – Klimazonen</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="popZu()">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
 </section><section class="lektion" id="lektion-2">
 <span class="nr">Lektion 2</span>
 <h2>Klimawandel und planetare Grenzen</h2>
@@ -1240,7 +1243,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://utopia.de/ratgeber/planetare-grenzen-einfach-erklaert-und-auf-den-punkt-gebracht_690202/" target="_blank" rel="noopener">Utopia – Planetare Grenzen einfach erklärt</a> · <a href="https://www.duh.de/projekte/planetare-grenzen/" target="_blank" rel="noopener">Deutsche Umwelthilfe – Planetare Grenzen</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="popZu()">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
 </section><section class="lektion" id="lektion-3">
 <span class="nr">Lektion 3</span>
 <h2>Der Overshoot Day</h2>
@@ -1260,7 +1263,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://www.wwf.de/earth-overshoot-day" target="_blank" rel="noopener">WWF – Earth Overshoot Day</a> · <a href="https://www.friedrich-verlag.de/friedrich-plus/sekundarstufe/geographie/oekologie/earth-overshoot-day-2019/" target="_blank" rel="noopener">Friedrich-Verlag – Earth Overshoot Day</a> · <a href="https://ccca.ac.at/news/detail/earth-overshoot-day" target="_blank" rel="noopener">CCCA – Earth Overshoot Day</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="popZu()">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
 </section><section class="lektion" id="lektion-4">
 <span class="nr">Lektion 4</span>
 <h2>Klimawandel – müssen wir Angst haben?</h2>
@@ -1284,7 +1287,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Literatur: Fischer &amp; Riedesser (2009), <em>Entwicklungspsychologie des Kindes- und Jugendalters</em>, Hogrefe · Petermann &amp; Wiedebusch (2016), <em>Kognitive Verhaltenstherapie mit Kindern und Jugendlichen</em>, Springer · Bauer (2012), <em>Warum ich fühle, was du fühlst</em>, Heyne · Bandura (1997), <em>Selbstwirksamkeit: Grundriss einer Theorie</em>, Beltz</p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="popZu()">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
 </section>
 </div>
 </div>
@@ -1375,7 +1378,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </div>
 </div>
 <script>
-function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();if(typeof lektZeichnen==="function")lektZeichnen();}
 function lektionAuf(ziel){
   popAuf('pop-lektionen');
   setTimeout(function(){
@@ -1390,6 +1393,41 @@ document.querySelectorAll(".popup-hinter").forEach(function(p){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")popZu();});
 document.querySelectorAll(".popup-hinter .tafel a").forEach(function(a){a.addEventListener("click",function(){popZu();});});
+</script>
+<script>
+/* Lektions-Fortschritt: abhaken, speichern (olfi-stand/Olfi-Code), visualisieren */
+var LEKT_M=(location.pathname.match(/mission-(\d)/)||[0,'1'])[1];
+function lektStand(){
+  if(typeof QUIZ_SPEICHER==='undefined')return {};
+  if(!QUIZ_SPEICHER.lekt)QUIZ_SPEICHER.lekt={};
+  if(!QUIZ_SPEICHER.lekt['m'+LEKT_M])QUIZ_SPEICHER.lekt['m'+LEKT_M]={};
+  return QUIZ_SPEICHER.lekt['m'+LEKT_M];
+}
+function lektZeichnen(){
+  var secs=Array.prototype.slice.call(document.querySelectorAll('#pop-lektionen section.lektion'));
+  if(!secs.length)return;
+  var st=lektStand(), done=0;
+  secs.forEach(function(s){
+    var ok=!!st[s.id]; if(ok)done++;
+    var nr=s.querySelector('.nr');
+    if(nr) nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
+  });
+  var b=document.getElementById('lekt-balken');
+  if(b) b.style.width=Math.round(done/secs.length*100)+'%';
+  var z=document.getElementById('lekt-stand');
+  if(z) z.textContent=done+' von '+secs.length+' Lektionen gelesen'+(done===secs.length?' – stark! 🎉':'');
+  var nav=Array.prototype.slice.call(document.querySelectorAll('.nav2 button')).filter(function(x){return x.textContent.indexOf('Lektionen')>-1})[0];
+  if(nav) nav.textContent='📚 Lektionen '+done+'/'+secs.length;
+}
+function lektFertig(btn){
+  var s=btn.closest('section');
+  if(s&&s.id){
+    lektStand()[s.id]=1;
+    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+  }
+  lektZeichnen(); popZu();
+}
+document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,80)});
 </script>
 </body>
 </html>
