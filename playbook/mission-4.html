@@ -464,7 +464,7 @@ function makeQuiz(cfg){
         '<div class="name u-name">' + (zustand.name || '…') + '</div>' +
         '<p>' + cfg.titel + ' mit <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Punkten bestanden hat<br>und damit das Olfi-Badge <strong>' + cfg.badge + '</strong> trägt!</p>' +
         '<p style="opacity:.7">World Cleanup Day · ' + new Date().toLocaleDateString('de-DE') + '</p></div></div>';
-      h += '<p class="hinweis">Tipp: Mach einen Screenshot von deiner Urkunde!</p>';
+      h += '<div class="qzeile" style="margin-top:10px"><button class="knopf u-save">🖼️ Urkunde als Bild speichern</button></div>';
     } else {
       h += '<p>Für die Urkunde brauchst du mindestens ' + cfg.min + ' richtige Antworten. Schau oben in die 📚 Lektionen und in Olfis Geschichte – dann klappt es bestimmt!</p>';
     }
@@ -476,6 +476,49 @@ function makeQuiz(cfg){
       var ziel = box.querySelector('.u-name');
       if (ziel) ziel.textContent = inp.value || '…';
       sichern();
+    });
+    var sv = box.querySelector('.u-save');
+    if (sv) sv.addEventListener('click', function(){
+      var img = new Image();
+      img.src = cfg.bild;
+      img.onload = function(){
+        document.fonts.ready.then(function(){
+          var w = img.naturalWidth, hh = img.naturalHeight;
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+          var c = cv.getContext('2d');
+          c.drawImage(img, 0, 0);
+          var cx = w/2, f1 = w*0.062, f2 = w*0.030, f3 = w*0.055, maxB = w*0.72;
+          c.textAlign = 'center'; c.fillStyle = '#2b2545';
+          var y = hh*0.34 + f1;
+          c.font = f1 + 'px "Patrick Hand", cursive';
+          c.fillText('🏅 Urkunde', cx, y, maxB);
+          y += f2*2.0;
+          c.font = f2 + 'px Nunito, sans-serif';
+          c.fillText('Hiermit wird bestätigt, dass', cx, y, maxB);
+          y += f3*1.4;
+          c.font = f3 + 'px "Patrick Hand", cursive';
+          c.fillStyle = '#5f6025';
+          var nm = zustand.name || '…';
+          c.fillText(nm, cx, y, maxB);
+          var nw = Math.min(c.measureText(nm).width, maxB) + f3*0.8;
+          c.strokeStyle = '#2b2545'; c.lineWidth = Math.max(2, w*0.002);
+          c.beginPath(); c.moveTo(cx - nw/2, y + f3*0.25); c.lineTo(cx + nw/2, y + f3*0.25); c.stroke();
+          c.fillStyle = '#2b2545';
+          y += f2*2.6;
+          c.font = f2 + 'px Nunito, sans-serif';
+          c.fillText(cfg.titel + ' mit ' + zustand.richtig + ' von ' + fragen.length + ' Punkten bestanden hat', cx, y, maxB);
+          y += f2*1.5;
+          c.fillText('und damit das Olfi-Badge „' + cfg.badge + '“ trägt!', cx, y, maxB);
+          y += f2*1.9;
+          c.globalAlpha = 0.7;
+          c.fillText('World Cleanup Day · ' + new Date().toLocaleDateString('de-DE'), cx, y, maxB);
+          c.globalAlpha = 1;
+          var a = document.createElement('a');
+          a.download = 'Olfi-Urkunde-' + cfg.badge.replace(/\s+/g, '-') + '.png';
+          a.href = cv.toDataURL('image/png');
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+      };
     });
     box.querySelector('.neu').addEventListener('click', function(){
       var name = zustand.name;
