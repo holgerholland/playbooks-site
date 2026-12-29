@@ -469,6 +469,7 @@ function makeQuiz(cfg){
   }
 
   function zeigeErgebnis(){
+    zustand.fertig = true; sichern();
     balken.style.width = '100%';
     var bestanden = zustand.richtig >= cfg.min;
     var h = '<p class="frage">' + (bestanden ? '🎉 Geschafft!' : '💪 Fast geschafft!') + ' Du hast <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Fragen richtig beantwortet.</p>';
