@@ -1425,7 +1425,20 @@ function lektZeichnen(){
   secs.forEach(function(s){
     var ok=!!st[s.id]; if(ok)done++;
     var nr=s.querySelector('.nr');
-    if(nr) nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
+    if(nr){
+      nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
+      if(!nr.dataset.klick){
+        nr.dataset.klick="1";
+        nr.style.cursor="pointer";
+        nr.title="Antippen: gelesen/ungelesen umschalten";
+        nr.addEventListener('click',function(){
+          var st2=lektStand();
+          if(st2[s.id]) delete st2[s.id]; else st2[s.id]=1;
+          try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+          lektZeichnen();
+        });
+      }
+    }
   });
   var b=document.getElementById('lekt-balken');
   if(b) b.style.width=Math.round(done/secs.length*100)+'%';
