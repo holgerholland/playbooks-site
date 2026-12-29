@@ -597,12 +597,15 @@ function wcfDaten(){
   var q = QUIZ_SPEICHER || {};
   function m(st, max, min){ st = st || {}; var p = st.fertig ? (st.richtig||0) : (st.richtig||0);
     return { score: p, max: max, passed: !!(st.fertig && p >= min) }; }
-  var dc = q.dc || {}, n = 0;
-  for (var k in dc){ if (k.charAt(0) === 'n' && dc[k]) n++; }
+  var dc = q.dc || {}, n = 0, nb = 0;
+  for (var k in dc){
+    if (/^n(10|[1-9])$/.test(k) && dc[k]) n++;
+    if (/^n1[1-5]$/.test(k) && dc[k]) nb++;
+  }
   var d = { v: 1, source: 'playbooks', created: new Date().toISOString(),
     name: (q.k && q.k.name) || (q.r && q.r.name) || (q.w && q.w.name) || (dc.name) || '',
     missions: { climate: m(q.k, 20, 14), recycling: m(q.r, 20, 14), wcd: m(q.w, 15, 11),
-      digital: { score: n, max: 10, passed: n === 10 } } };
+      digital: { score: n, max: 10, passed: n === 10, bonus: nb, bonus_max: 5 } } };
   d.master_passed = d.missions.climate.passed && d.missions.recycling.passed && d.missions.wcd.passed && d.missions.digital.passed;
   return d;
 }
@@ -974,6 +977,8 @@ var QUIZ_WCD = [{"q": "Was bedeutet Vermüllung (littering)?", "correct": "Wenn 
 function initDigital(gesp){
   var kasten = document.getElementById('dc-liste'); if (!kasten) return;
   var felder = kasten.querySelectorAll('input[type=checkbox]');
+  var kasten2 = document.getElementById('dc-liste2');
+  var felder2 = kasten2 ? kasten2.querySelectorAll('input[type=checkbox]') : [];
   var st = gesp || QUIZ_SPEICHER.dc || {};
   QUIZ_SPEICHER.dc = st;
   function zeige(frisch){
@@ -987,6 +992,12 @@ function initDigital(gesp){
     if (du) du.hidden = !fertig;
     if (fertig && frisch && !st._gefeiert){ st._gefeiert = true; konfetti(); sichern(); }
     if (!fertig && st._gefeiert){ st._gefeiert = false; }
+    var nb = 0;
+    felder2.forEach(function(f){ if (f.checked) nb++; });
+    var b2 = document.getElementById('dcb-balken');
+    if (b2) b2.style.width = (felder2.length ? nb / felder2.length * 100 : 0) + '%';
+    var bb = document.getElementById('dcb-badge');
+    if (bb) bb.style.display = (felder2.length && nb === felder2.length) ? 'block' : 'none';
   }
   var dn = document.getElementById('dcu-name');
   if (dn){
@@ -997,6 +1008,10 @@ function initDigital(gesp){
     });
   }
   felder.forEach(function(f){
+    f.checked = !!st[f.dataset.nr];
+    f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
+  });
+  felder2.forEach(function(f){
     f.checked = !!st[f.dataset.nr];
     f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
   });
@@ -1172,7 +1187,7 @@ window.tafelZeichnen=function(){
   var min={k:14,r:14,w:11};
   document.querySelectorAll('.tstat').forEach(function(el){
     var m=el.getAttribute('data-m'), ok=false, s=(typeof QUIZ_SPEICHER!=='undefined')?QUIZ_SPEICHER[m]:null;
-    if(m==='dc'){ var n=0; if(s){for(var k in s){if(s[k])n++;}} ok=(n>=10); }
+    if(m==='dc'){ var n=0; if(s){for(var k in s){if(/^n(10|[1-9])$/.test(k)&&s[k])n++;}} ok=(n>=10); }
     else if(s){ ok=!!s.fertig&&(s.richtig||0)>=min[m]; }
     el.textContent= ok?'🧩 Erinnerung zurück!':'🧩 noch verloren';
     el.classList.toggle('zurueck',ok);

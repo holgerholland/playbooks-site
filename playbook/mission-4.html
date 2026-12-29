@@ -252,9 +252,10 @@ img[width],video[width]{height:auto !important}
 <!-- ===== Mission 4: Digital Cleanup ===== -->
 <section class="lektion band" id="digital" style="background:rgba(43,37,69,.07);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
 <style>
-#dc-liste label{display:flex;gap:10px;align-items:flex-start;background:var(--papier);border:2px solid var(--tinte);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
-#dc-liste input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--oliv)}
-#dc-liste input:checked + span{opacity:.65;text-decoration:line-through}
+#dc-liste label,#dc-liste2 label{display:flex;gap:10px;align-items:flex-start;background:var(--papier);border:2px solid var(--tinte);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
+#dc-liste input,#dc-liste2 input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--oliv)}
+#dc-liste input:checked + span,#dc-liste2 input:checked + span{opacity:.65;text-decoration:line-through}
+#dcb-badge{display:none;text-align:center;background:rgba(122,158,67,.18);border:2px solid var(--tinte);border-radius:14px;padding:12px;margin-top:12px;font-family:'Patrick Hand',cursive;font-size:1.2rem}
 #dc-badge{display:none;text-align:center;background:rgba(242,201,76,.25);border:2px solid var(--tinte);border-radius:14px;padding:14px;margin-top:12px;font-family:'Patrick Hand',cursive;font-size:1.3rem}
 </style>
 <span class="nr" style="background:var(--blau)">Mission Digital Cleanup</span>
@@ -302,6 +303,18 @@ img[width],video[width]{height:auto !important}
 <input id="dcu-name" placeholder="Dein Name oder Teamname" style="font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);width:min(320px,90%)">
 <p style="margin:10px 0 0"><button type="button" class="knopf" id="dcu-save" style="font-family:'Patrick Hand',cursive;font-size:1.05rem;padding:8px 18px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2b2545;cursor:pointer">🖼️ Urkunde als Bild speichern</button></p>
 </div>
+<h3 style="margin-top:34px">🌱 Bonus: Werde Pixel-Profi</h3>
+<p>Fünf Gewohnheits-Challenges aus unserem Programm <a href="https://worldcleanup.org/research/sustainable-data-culture/planet-and-pixels/" target="_blank" rel="noopener">Planet &amp; Pixels</a>. Fürs Badge brauchst du sie nicht – aber sie machen aus dem großen Aufräumen eine Gewohnheit. Jede dauert nur ein paar Minuten:</p>
+<div class="fortschritt"><div id="dcb-balken" style="height:100%;width:0%;background:var(--oliv);transition:width .4s"></div></div>
+<div id="dc-liste2">
+<label><input type="checkbox" data-nr="n11"> <span><b>11 · Digital-Pause:</b> Eine Stunde ganz ohne Bildschirm – merk dir, was du stattdessen gemacht hast.</span></label>
+<label><input type="checkbox" data-nr="n12"> <span><b>12 · Foto-Stopp:</b> Überlege heute vor jedem Foto: Brauche ich das wirklich? Ein gutes Foto statt zehn.</span></label>
+<label><input type="checkbox" data-nr="n13"> <span><b>13 · Feste Mail-Zeiten:</b> Checke Mails und Chats nur zu zwei festen Zeiten – nicht ständig zwischendurch.</span></label>
+<label><input type="checkbox" data-nr="n14"> <span><b>14 · ROT-Detektiv:</b> Finde in einem Ordner je eine <b>R</b>edundante, <b>O</b>bsolete und <b>T</b>riviale Datei – weg damit!</span></label>
+<label><input type="checkbox" data-nr="n15"> <span><b>15 · Trick weitergeben:</b> Zeig jemandem aus Familie oder Klasse deinen besten Aufräum-Trick.</span></label>
+</div>
+<div id="dcb-badge">🌱 Alle fünf geschafft – du bist ein echter Pixel-Profi!</div>
+
 <div class="olfi-box forscher"><img src="img/olfi-fragt.png" alt="Olfi fragt" width="320" height="320">
 <div><p class="titel">Forscherfrage: Deine Digitalbilanz</p>
 <p>Schau vor dem Aufräumen in die Speicher-Anzeige deines Geräts und schreibe die Zahl auf. Räume auf – und schau danach noch einmal nach. Wie viele Gigabyte hast du befreit? Vergleicht eure Ergebnisse in der Klasse: Zusammen kommt ihr bestimmt auf hunderte Gigabyte!</p></div>
@@ -588,12 +601,15 @@ function wcfDaten(){
   var q = QUIZ_SPEICHER || {};
   function m(st, max, min){ st = st || {}; var p = st.fertig ? (st.richtig||0) : (st.richtig||0);
     return { score: p, max: max, passed: !!(st.fertig && p >= min) }; }
-  var dc = q.dc || {}, n = 0;
-  for (var k in dc){ if (k.charAt(0) === 'n' && dc[k]) n++; }
+  var dc = q.dc || {}, n = 0, nb = 0;
+  for (var k in dc){
+    if (/^n(10|[1-9])$/.test(k) && dc[k]) n++;
+    if (/^n1[1-5]$/.test(k) && dc[k]) nb++;
+  }
   var d = { v: 1, source: 'playbooks', created: new Date().toISOString(),
     name: (q.k && q.k.name) || (q.r && q.r.name) || (q.w && q.w.name) || (dc.name) || '',
     missions: { climate: m(q.k, 20, 14), recycling: m(q.r, 20, 14), wcd: m(q.w, 15, 11),
-      digital: { score: n, max: 10, passed: n === 10 } } };
+      digital: { score: n, max: 10, passed: n === 10, bonus: nb, bonus_max: 5 } } };
   d.master_passed = d.missions.climate.passed && d.missions.recycling.passed && d.missions.wcd.passed && d.missions.digital.passed;
   return d;
 }
@@ -965,6 +981,8 @@ var QUIZ_WCD = [{"q": "Was bedeutet Vermüllung (littering)?", "correct": "Wenn 
 function initDigital(gesp){
   var kasten = document.getElementById('dc-liste'); if (!kasten) return;
   var felder = kasten.querySelectorAll('input[type=checkbox]');
+  var kasten2 = document.getElementById('dc-liste2');
+  var felder2 = kasten2 ? kasten2.querySelectorAll('input[type=checkbox]') : [];
   var st = gesp || QUIZ_SPEICHER.dc || {};
   QUIZ_SPEICHER.dc = st;
   function zeige(frisch){
@@ -978,6 +996,12 @@ function initDigital(gesp){
     if (du) du.hidden = !fertig;
     if (fertig && frisch && !st._gefeiert){ st._gefeiert = true; konfetti(); sichern(); }
     if (!fertig && st._gefeiert){ st._gefeiert = false; }
+    var nb = 0;
+    felder2.forEach(function(f){ if (f.checked) nb++; });
+    var b2 = document.getElementById('dcb-balken');
+    if (b2) b2.style.width = (felder2.length ? nb / felder2.length * 100 : 0) + '%';
+    var bb = document.getElementById('dcb-badge');
+    if (bb) bb.style.display = (felder2.length && nb === felder2.length) ? 'block' : 'none';
   }
   var dn = document.getElementById('dcu-name');
   if (dn){
@@ -988,6 +1012,10 @@ function initDigital(gesp){
     });
   }
   felder.forEach(function(f){
+    f.checked = !!st[f.dataset.nr];
+    f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
+  });
+  felder2.forEach(function(f){
     f.checked = !!st[f.dataset.nr];
     f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
   });
@@ -1163,7 +1191,7 @@ window.tafelZeichnen=function(){
   var min={k:14,r:14,w:11};
   document.querySelectorAll('.tstat').forEach(function(el){
     var m=el.getAttribute('data-m'), ok=false, s=(typeof QUIZ_SPEICHER!=='undefined')?QUIZ_SPEICHER[m]:null;
-    if(m==='dc'){ var n=0; if(s){for(var k in s){if(s[k])n++;}} ok=(n>=10); }
+    if(m==='dc'){ var n=0; if(s){for(var k in s){if(/^n(10|[1-9])$/.test(k)&&s[k])n++;}} ok=(n>=10); }
     else if(s){ ok=!!s.fertig&&(s.richtig||0)>=min[m]; }
     el.textContent= ok?'🧩 Erinnerung zurück!':'🧩 noch verloren';
     el.classList.toggle('zurueck',ok);
