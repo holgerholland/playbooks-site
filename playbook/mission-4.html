@@ -1297,6 +1297,13 @@ function lektFertig(btn){
   }
   lektZeichnen(); popZu();
 }
+function lektReset(){
+  if(typeof QUIZ_SPEICHER!=='undefined' && QUIZ_SPEICHER.lekt){
+    delete QUIZ_SPEICHER.lekt['m'+LEKT_M];
+    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+  }
+  lektZeichnen();
+}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,80)});
 </script>
 </body>

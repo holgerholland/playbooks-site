@@ -1181,7 +1181,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <h3 style="margin-top:0">📚 Lektionen – Mission 1: Klima</h3>
 <p>Hier steckt das Wissen, mit dem ihr die Quizfragen knackt. Erst lesen, dann quizzen!</p>
 <div style="height:12px;border:2px solid var(--tinte);border-radius:999px;background:var(--karte);overflow:hidden;margin:8px 0 2px"><div id="lekt-balken" style="height:100%;width:0%;background:var(--oliv);transition:width .4s"></div></div>
-<p class="quelle" id="lekt-stand" style="margin:0 0 12px"></p>
+<p class="quelle" style="margin:0 0 12px"><span id="lekt-stand"></span> · <a href="#" onclick="lektReset();return false">↺ zurücksetzen</a></p>
 <section class="lektion" id="lektion-1">
 <span class="nr">Lektion 1</span>
 <h2>Was ist Klima?</h2>
@@ -1426,6 +1426,13 @@ function lektFertig(btn){
     try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
   }
   lektZeichnen(); popZu();
+}
+function lektReset(){
+  if(typeof QUIZ_SPEICHER!=='undefined' && QUIZ_SPEICHER.lekt){
+    delete QUIZ_SPEICHER.lekt['m'+LEKT_M];
+    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+  }
+  lektZeichnen();
 }
 document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,80)});
 </script>
