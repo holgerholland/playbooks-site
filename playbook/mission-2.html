@@ -1510,9 +1510,15 @@ function lektFertig(btn){
   wrap.onclick=function(e){
     var b=e.target.closest('.lekt-antwort'); if(!b)return;
     if(b.dataset.ok==='1'){
-      st[s.id]=1; lektSpeichern(); lektZeichnen();
+      st[s.id]=1; lektSpeichern();
       wrap.innerHTML='<span style="font-weight:700;font-size:19px">✅ Richtig! Lektion abgehakt …</span>';
-      setTimeout(popZu,1100);
+      wrap.onclick=null;
+      lektZeichnen();
+      setTimeout(function(){
+        wrap.innerHTML='<button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button>';
+        lektZeichnen();
+        popZu();
+      },1100);
     } else {
       b.disabled=true; b.style.opacity='.45';
       var t=wrap.querySelector('.lekt-tipp'); if(t) t.style.display='block';
