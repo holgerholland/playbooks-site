@@ -415,12 +415,24 @@ function makeQuiz(cfg){
   var beantwortet = false;
 
   function zeigeFrage(){
-    if (zustand.fertig || zustand.i >= fragen.length){ zustand.fertig = true; zeigeErgebnis(); return; }
-    var f = fragen[zustand.i];
-    balken.style.width = Math.round(100*zustand.i/fragen.length) + '%';
+    zustand.offen = zustand.offen || [];
+    if (zustand.fertig){ zeigeErgebnis(); return; }
+    if (!zustand.runde2 && zustand.i >= fragen.length){
+      if (zustand.offen.length){ zustand.runde2 = true; zustand.j = 0; } else { zustand.fertig = true; zeigeErgebnis(); return; }
+    }
+    var r2 = !!zustand.runde2, liste = fragen, pos = zustand.i;
+    if (r2){
+      liste = zustand.offen.map(function(t){ return cfg.daten.filter(function(x){ return x.q === t; })[0]; }).filter(Boolean);
+      pos = zustand.j || 0;
+      if (pos >= liste.length){ zustand.fertig = true; zeigeErgebnis(); return; }
+    }
+    var f = liste[pos];
+    balken.style.width = Math.round(100*pos/liste.length) + '%';
     var optionen = mischen([{t:f.correct, ok:true}].concat(f.wrong.map(function(w){ return {t:w, ok:false}; })));
-    var halbzeit = (zustand.i === Math.floor(fragen.length/2)) ? '<p class="merk" style="text-align:center">🎉 Halbzeit! Schon die Hälfte geschafft – weiter so!</p>' : '';
-    var h = halbzeit + '<p class="frage">Frage ' + (zustand.i+1) + ' von ' + fragen.length + ': ' + f.q + '</p><div class="antworten">';
+    var vorspann = '';
+    if (r2 && pos === 0) vorspann = '<p class="merk" style="text-align:center">🔁 Zweite Chance! Olfi hat sich ' + liste.length + (liste.length === 1 ? ' Frage' : ' Fragen') + ' gemerkt, die noch nicht saßen. Jetzt holst du die Punkte nach!</p>';
+    else if (!r2 && pos === Math.floor(liste.length/2)) vorspann = '<p class="merk" style="text-align:center">🎉 Halbzeit! Schon die Hälfte geschafft – weiter so!</p>';
+    var h = vorspann + '<p class="frage">' + (r2 ? 'Zweite Chance · ' : '') + 'Frage ' + (pos+1) + ' von ' + liste.length + ': ' + f.q + '</p><div class="antworten">';
     optionen.forEach(function(o, n){ h += '<button type="button" data-i="' + n + '">' + o.t + '</button>'; });
     h += '</div><div class="feedback"></div><div class="qzeile"><span>Richtig bisher: <strong>' + zustand.richtig + '</strong></span><button class="knopf weiter" disabled>Weiter ▶</button></div>';
     box.innerHTML = h;
@@ -431,21 +443,26 @@ function makeQuiz(cfg){
         beantwortet = true;
         var ok = optionen[Number(b.dataset.i)].ok;
         if (ok) zustand.richtig++;
+        else if (!r2 && zustand.offen.indexOf(f.q) < 0) zustand.offen.push(f.q);
         box.querySelectorAll('.antworten button').forEach(function(x){
           x.disabled = true;
           if (optionen[Number(x.dataset.i)].ok) x.classList.add('richtig');
         });
         if (!ok) b.classList.add('falsch');
-        var lob = ['Richtig! Super gemacht! 🎉', 'Stark! Das stimmt! 💪', 'Genau! Olfi ist stolz auf dich! 🥳', 'Klasse! Weiter so! ⭐'];
-        var trost = ['Nicht ganz – die grüne Antwort stimmt. Du schaffst das!', 'Leider falsch – merk dir die grüne Antwort!', 'Schade! Grün zeigt dir die richtige Antwort.'];
+        var lob = r2
+          ? ['Jetzt sitzt es! Punkt nachgeholt! 🎉', 'Na also – gemerkt! Olfi ist stolz auf dich! 🥳', 'Stark! Aus dem Fehler gelernt! 💪']
+          : ['Richtig! Super gemacht! 🎉', 'Stark! Das stimmt! 💪', 'Genau! Olfi ist stolz auf dich! 🥳', 'Klasse! Weiter so! ⭐'];
+        var trost = r2
+          ? ['Knifflig! Merk dir die grüne Antwort – in den 📚 Lektionen oben erklärt Olfi mehr dazu.', 'Noch nicht ganz. Grün zeigt die Lösung – schau später in die 📚 Lektionen, dann klappt es beim nächsten Mal!']
+          : ['Olfi: „Hm, das dachte ich auch erst! Schau auf die grüne Antwort – die Frage kommt am Ende noch einmal.“', 'Olfi: „Ups, da bin ich auch schon reingefallen! Merk dir Grün – du bekommst eine zweite Chance.“', 'Olfi: „Nicht schlimm, so lernt man! Die grüne Antwort stimmt – wir probieren es am Ende nochmal.“'];
         box.querySelector('.feedback').textContent = ok ? lob[Math.floor(Math.random()*lob.length)] : trost[Math.floor(Math.random()*trost.length)];
         box.querySelector('.weiter').disabled = false;
         sichern();
       });
     });
     box.querySelector('.weiter').addEventListener('click', function(){
-      zustand.i++;
-      if (zustand.i >= fragen.length) zustand.fertig = true;
+      if (r2){ zustand.j = (zustand.j || 0) + 1; }
+      else { zustand.i++; }
       sichern();
       zeigeFrage();
     });
@@ -465,7 +482,7 @@ function makeQuiz(cfg){
         '<p style="opacity:.7">World Cleanup Day · ' + new Date().toLocaleDateString('de-DE') + '</p></div></div>';
       h += '<p class="hinweis">Tipp: Mach einen Screenshot von deiner Urkunde!</p>';
     } else {
-      h += '<p>Für die Urkunde brauchst du mindestens ' + cfg.min + ' richtige Antworten. Schau dir Olfis Erklärboxen noch einmal an – dann klappt es bestimmt!</p>';
+      h += '<p>Für die Urkunde brauchst du mindestens ' + cfg.min + ' richtige Antworten. Schau oben in die 📚 Lektionen und in Olfis Geschichte – dann klappt es bestimmt!</p>';
     }
     h += '<div class="qzeile" style="margin-top:14px"><button class="knopf neu">Quiz neu starten</button></div>';
     box.innerHTML = h;
@@ -478,7 +495,7 @@ function makeQuiz(cfg){
     });
     box.querySelector('.neu').addEventListener('click', function(){
       var name = zustand.name;
-      zustand = { i:0, richtig:0, fertig:false, name:name };
+      zustand = { i:0, richtig:0, fertig:false, name:name, offen:[], runde2:false, j:0 };
       QUIZ_SPEICHER[cfg.key] = zustand;
       fragen = mischen(fragen.slice());
       sichern();
