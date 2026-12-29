@@ -1105,9 +1105,11 @@ if (document.readyState === 'loading') { document.addEventListener('DOMContentLo
   function starteStumm(f){
     if(f.dataset.srcDone)return;
     f.dataset.srcDone="1";
+    /* Auf Touch-Geraeten kein Autostart: dort blockiert YouTube Autoplay oft und der Player bleibt schwarz */
+    if (window.matchMedia && matchMedia("(pointer:coarse)").matches) return;
     /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm + Ton-an-Knopf */
     var ton = navigator.userActivation && navigator.userActivation.hasBeenActive;
-    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1"+(ton?"":"&mute=1");
+    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1&enablejsapi=1"+(ton?"":"&mute=1");
     if(!ton) tonKnopf(f);
   }
   document.addEventListener("pointerdown",function erster(e){
