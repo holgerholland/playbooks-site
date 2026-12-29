@@ -259,7 +259,7 @@ img[width],video[width]{height:auto !important}
 
 <p>Das letzte Erinnerungsstück führt an einen Ort, den man nicht anfassen kann – denn Müll gibt es nicht nur auf der Straße. Auch auf Handys, Tablets und in der Cloud sammelt sich Müll: alte Fotos doppelt und dreifach, Apps, die niemand öffnet, tausende ungelesene Mails. Dieser Müll ist unsichtbar – aber er liegt in <strong>Rechenzentren</strong>: riesigen Hallen voller Computer, die Tag und Nacht Strom brauchen und gekühlt werden müssen. Deshalb gibt es jedes Jahr im März den <strong>Digital Cleanup Day</strong>.</p>
 <p class="merk">Rechenzentren verbrauchten zuletzt rund 1,5&nbsp;Prozent des weltweiten Stroms – und ihr Verbrauch verdoppelt sich bis 2030 auf etwa 1.000&nbsp;Terawattstunden. Das ist mehr, als ganz Japan heute verbraucht. <em>(Quelle: Internationale Energieagentur, IEA)</em></p>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/pThU2t8Rn3M" title="Digital Cleanup Day Germany" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/pThU2t8Rn3M?enablejsapi=1" title="Digital Cleanup Day Germany" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="wv"><button type="button" onclick="popAuf('pop-toolbox')">🧰 Wissen vertiefen: 5S-Methode &amp; Leitfäden</button></p>
 <div class="olfi-box"><img src="img/olfi-erklaert.png" alt="Olfi erklärt" width="320" height="320">
 <div><p class="titel">Olfi erklärt: Wiegt eine E-Mail etwas?</p>
@@ -1082,67 +1082,67 @@ if (document.readyState === 'loading') { document.addEventListener('DOMContentLo
 </script>
 <script>
 /* Anker-Sprünge landen exakt am Kapitelanfang, auch wenn Bilder das Layout verschieben */
-/* Videos pausieren, wenn sie aus dem Blickfeld scrollen; stummes Olfi-Video startet im Blickfeld automatisch */
+/* Videos: starten, sobald sie ins Blickfeld scrollen; pausieren beim Herausscrollen; starten beim Zurückscrollen erneut */
 (function(){
   if(!("IntersectionObserver" in window))return;
-  function pauseFrame(f){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*")}catch(e){}}
-  var io=new IntersectionObserver(function(eintraege){
-    eintraege.forEach(function(e){
-      var el=e.target;
-      if(el.tagName==="VIDEO"){
-        if(e.isIntersecting){ if(el.muted){el.play().catch(function(){})} }
-        else if(!el.paused){ el.pause(); }
-      } else {
-        if(e.isIntersecting && !el.dataset.autoDone && !gestartet){
-          gestartet=true; el.dataset.autoDone="1";
-          starteStumm(el);
-          setTimeout(function(){gestartet=false},400);
-        } else if(!e.isIntersecting){ pauseFrame(el); }
-      }
-    });
-  },{threshold:0.35});
-  var gestartet=false;
-  function starteStumm(f){
-    if(f.dataset.srcDone)return;
-    f.dataset.srcDone="1";
-    /* Auf Touch-Geraeten kein Autostart: dort blockiert YouTube Autoplay oft und der Player bleibt schwarz */
-    if (window.matchMedia && matchMedia("(pointer:coarse)").matches) return;
-    /* Mit Ton, sobald der Browser es erlaubt (nach erster Interaktion); sonst stumm + Ton-an-Knopf */
-    var ton = navigator.userActivation && navigator.userActivation.hasBeenActive;
-    f.src=f.src+(f.src.indexOf("?")>-1?"&":"?")+"autoplay=1&enablejsapi=1"+(ton?"":"&mute=1");
-    if(!ton) tonKnopf(f);
-  }
-  document.addEventListener("pointerdown",function erster(e){
-  if(e.target.closest&&e.target.closest(".ton-knopf"))return;
-  document.removeEventListener("pointerdown",erster,true);
-  setTimeout(function(){
-    document.querySelectorAll(".ton-knopf").forEach(function(b){
-      var f=b.previousElementSibling&&b.previousElementSibling.querySelector?b.previousElementSibling:null;
-      var fr=b.parentNode?b.parentNode.querySelector("iframe"):null;
-      if(!fr)return;
-      var r=fr.getBoundingClientRect();
-      if(r.bottom>0&&r.top<window.innerHeight){
-        ["unMute","playVideo"].forEach(function(c){
-          try{fr.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(x){}
-        });
-        b.remove();
-      }
-    });
-  },150);
-},true);
-function tonKnopf(f){
+  function cmd(f,c){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(e){}}
+  function tonKnopf(f){
+    if(f.parentNode.querySelector(".ton-knopf"))return;
     var b=document.createElement("button");
     b.textContent="🔊 Ton an";
-    b.style.cssText="margin:8px auto 0;display:block;font-family:'Patrick Hand',cursive;font-size:1.05rem;background:#F2C94C;color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--rand)";
+    b.style.cssText="margin:8px auto 0;display:block;font-family:'Patrick Hand',cursive;font-size:1.05rem;background:#F2C94C;color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:6px 18px;cursor:pointer";
     b.className="ton-knopf";
     b.addEventListener("click",function(){
-      ["unMute","playVideo"].forEach(function(c){
-        try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")}catch(e){}
-      });
+      f.dataset.ton="an";
+      ["unMute","playVideo"].forEach(function(c){cmd(f,c)});
       b.remove();
     });
     f.parentNode.insertBefore(b, f.nextSibling);
   }
+  function spiele(el){
+    if(el.dataset.ton==="an"){ cmd(el,"unMute"); }
+    cmd(el,"playVideo");
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var el=e.target;
+      if(el.tagName==="VIDEO"){
+        if(e.isIntersecting){ if(el.muted){el.play().catch(function(){})} }
+        else if(!el.paused){ el.pause(); }
+        return;
+      }
+      if(e.isIntersecting){
+        el.dataset.sichtbar="1";
+        if(!el.dataset.ton){
+          cmd(el,"mute");
+          el.dataset.ton=(navigator.userActivation && navigator.userActivation.hasBeenActive)?"an":"stumm";
+          if(el.dataset.ton==="stumm") tonKnopf(el);
+        }
+        spiele(el);
+        /* Player kann beim ersten Mal noch laden – einmal nachfassen */
+        setTimeout(function(){ if(el.dataset.sichtbar==="1") spiele(el); },1200);
+      } else {
+        el.dataset.sichtbar="";
+        cmd(el,"pauseVideo");
+      }
+    });
+  },{threshold:0.35});
+  document.addEventListener("pointerdown",function erster(e){
+    if(e.target.closest&&e.target.closest(".ton-knopf"))return;
+    document.removeEventListener("pointerdown",erster,true);
+    setTimeout(function(){
+      document.querySelectorAll(".ton-knopf").forEach(function(b){
+        var fr=b.parentNode?b.parentNode.querySelector("iframe"):null;
+        if(!fr)return;
+        var r=fr.getBoundingClientRect();
+        if(r.bottom>0&&r.top<window.innerHeight){
+          fr.dataset.ton="an";
+          ["unMute","playVideo"].forEach(function(c){cmd(fr,c)});
+          b.remove();
+        }
+      });
+    },150);
+  },true);
   document.querySelectorAll("video").forEach(function(v){io.observe(v)});
   document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){io.observe(f)});
 })();
@@ -1216,7 +1216,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <div style="margin-top:10px">
 
 <p>Dies ist <strong>Mission 4: Digital Cleanup</strong> – die letzte Mission! Jedes Jahr im <strong>März</strong> ist Digital Cleanup Day. Mit den 10 Challenges holt ihr Olfis letztes Erinnerungsstück zurück.</p>
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/0O6xPl0FS94?enablejsapi=1" title="Trailer: World Cleanup Day and Olfi – The Waste Monster" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 
 <div class="sogehts">
 <div><span>1</span>📖<b>Lesen &amp; schauen</b>Comic, Lektionen und Videos entdecken</div>
