@@ -1388,8 +1388,8 @@ function lektionAuf(ziel){
   popAuf('pop-lektionen');
   setTimeout(function(){
     var e = document.getElementById(ziel);
-    var b = document.querySelector('#pop-lektionen .popup-box');
-    if (e && b) b.scrollTop = e.offsetTop - 70;
+    var h = document.getElementById('pop-lektionen');
+    if (e && h) h.scrollTop = e.offsetTop;
   }, 60);
 }
 function popZu(){document.querySelectorAll(".popup-hinter").forEach(function(p){p.hidden=true});document.body.style.overflow="";}
