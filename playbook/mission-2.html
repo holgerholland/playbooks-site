@@ -1479,6 +1479,16 @@ function lektZeichnen(){
   if(z) z.textContent=done+' von '+secs.length+' Lektionen gecheckt'+(done===secs.length?' – stark! 🎉':'');
   var nav=Array.prototype.slice.call(document.querySelectorAll('.nav2 button')).filter(function(x){return x.textContent.indexOf('Lektionen')>-1})[0];
   if(nav) nav.textContent='📚 Lektionen '+done+'/'+secs.length;
+  /* Stream-Knöpfe spiegeln den Lektionsstand */
+  Array.prototype.slice.call(document.querySelectorAll('.wv button[onclick*="lektionAuf"]')).forEach(function(b){
+    var m=(b.getAttribute('onclick')||'').match(/lektionAuf\('([^']+)'\)/);
+    if(!m) return;
+    if(!b.dataset.txt) b.dataset.txt=b.textContent.replace('📚','').replace(/^[✅⭕]\s*/,'').trim();
+    var ok=!!st[m[1]];
+    b.textContent=(ok?'✅ ':'⭕ ')+b.dataset.txt+(ok?'':' – noch offen');
+    b.style.background=ok?'var(--oliv)':'var(--koralle)';
+    b.style.color='#fff';
+  });
 }
 function lektFertig(btn){
   var s=btn.closest('section');
