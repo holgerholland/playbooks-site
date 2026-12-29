@@ -124,6 +124,10 @@ img[width],video[width]{height:auto !important}
 <!-- ===== Lektionen ===== -->
 <style>
 .wv{text-align:center;margin:18px 0}
+#pop-lektionen .lektion.gelesen{border-left:6px solid var(--oliv);padding-left:14px;border-radius:4px}
+#pop-lektionen .lektion.gelesen .nr{background:var(--oliv);color:#fff}
+#pop-lektionen .lektion.gelesen h2{color:var(--oliv-dunkel)}
+@media (prefers-color-scheme:dark){#pop-lektionen .lektion.gelesen h2{color:var(--oliv)}}
 .lekt-antwort{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 14px;border:2px solid var(--tinte);border-radius:12px;background:var(--karte);color:var(--tinte);font:inherit;font-size:16px;cursor:pointer}
 .lekt-antwort:hover{background:var(--gelb);color:#2b2545}
 .lekt-tipp{color:var(--koralle);font-weight:700}
@@ -1444,6 +1448,7 @@ function lektZeichnen(){
   var st=lektStand(), done=0;
   secs.forEach(function(s){
     var ok=!!st[s.id]; if(ok)done++;
+    s.classList.toggle('gelesen', ok);
     var nr=s.querySelector('.nr');
     if(nr){
       nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
