@@ -10,7 +10,7 @@
 :root{--papier:#faf6ec;--tinte:#2b2545;--oliv:#8a8b3e;--oliv-dunkel:#5f6025;--blau:#5b7fc0;--blau-tief:#3b5a9e;--gelb:#f2c94c;--koralle:#e07856;--karte:#ffffff;--rand:#e5ddc9}
 @media (prefers-color-scheme:dark){:root{--papier:#201d2e;--tinte:#efe9da;--karte:#2b2740;--rand:#3c3758;--oliv:#a3a455;--blau:#7d9bd4}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--papier);color:var(--tinte);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.65}
 h1,h2,h3{font-family:'Patrick Hand',cursive;line-height:1.15;letter-spacing:.3px}
 img{max-width:100%;height:auto;display:block}
@@ -18,7 +18,7 @@ a{color:var(--blau-tief)}
 @media (prefers-color-scheme:dark){a{color:var(--blau)}}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
 .band{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
-main p{max-width:70ch}
+main p{max-width:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 img[width],video[width]{height:auto !important}
 </style>
@@ -98,7 +98,7 @@ img[width],video[width]{height:auto !important}
 #lupe.offen{display:grid}
 #lupe img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lupe-tipp{cursor:zoom-in}
-.player{max-width:720px;margin:14px auto}
+.player{max-width:none;margin:14px 0}
 .player iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--tinte);border-radius:14px;box-shadow:4px 4px 0 var(--rand);display:block;background:#000}
 .player .vq{font-size:13.5px;opacity:.75;margin:6px 2px 0}
 </style>
@@ -227,7 +227,7 @@ img[width],video[width]{height:auto !important}
 <!-- ===== Serie 3: Olfi und der World Cleanup Day ===== -->
 <section class="lektion band" id="wcd" style="background:rgba(138,139,62,.10);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
 <span class="nr" style="background:var(--oliv-dunkel)">Mission World Cleanup Day</span>
-<p style="text-align:center;margin:12px 0 2px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:320px;width:62%" width="900" height="636"></p>
+<p style="text-align:left;margin:12px 0 2px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:320px;width:62%" width="900" height="636"></p>
 <h2>🌍 Olfi und der World Cleanup Day</h2>
 
 <p>In dieser Mission geht es ums <strong>Handeln</strong>: Warum liegt so viel Müll in der Natur? Was richtet er an? Und wie organisiert ihr euren eigenen Cleanup? Der <strong>20. September</strong> ist der offizielle <strong>UN-Aktionstag</strong> (UN-Resolution 78/122) – Millionen Menschen in über 190 Ländern räumen an diesem Tag gemeinsam auf. Dieses Playbook ist das Begleitwerk dazu: Plant euren Cleanup und tragt ihn in die <a href="https://www.worldcleanupday.de/" target="_blank" rel="noopener">Event-Karte auf worldcleanupday.de</a> ein – so wird euer Cleanup Teil der weltweiten Bewegung!</p>
@@ -254,8 +254,8 @@ img[width],video[width]{height:auto !important}
 <section class="lektion band" id="cleanup" style="background:rgba(91,127,192,.09);padding-top:26px;padding-bottom:30px;border-bottom:3px solid var(--tinte);margin-top:0;margin-bottom:0">
 <span class="nr" style="background:var(--koralle)">Abschluss-Mission</span>
 <h2>Plant euren eigenen Cleanup!</h2>
-<p style="text-align:center;margin:8px 0 4px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:220px;width:45%" width="900" height="636"></p>
-<figure style="margin:14px auto;max-width:720px"><img src="img/mauerpark-cleanup.jpg" alt="Großes Gruppenfoto beim World Cleanup Day im Mauerpark Berlin, mit bunten World-Cleanup-Day-Fahnen" loading="lazy" style="width:100%;border-radius:14px;border:2px solid var(--tinte)" width="1400" height="716"><figcaption class="quelle">So sieht ein Cleanup aus: World Cleanup Day im Mauerpark, Berlin. Foto: Assandri / World Cleanup Day</figcaption></figure>
+<p style="text-align:left;margin:8px 0 4px"><img src="img/wcd-logo.png" alt="World Cleanup Day – Logo" loading="lazy" style="max-width:220px;width:45%" width="900" height="636"></p>
+<figure style="margin:14px 0;max-width:100%"><img src="img/mauerpark-cleanup.jpg" alt="Großes Gruppenfoto beim World Cleanup Day im Mauerpark Berlin, mit bunten World-Cleanup-Day-Fahnen" loading="lazy" style="width:100%;border-radius:14px;border:2px solid var(--tinte)" width="1400" height="716"><figcaption class="quelle">So sieht ein Cleanup aus: World Cleanup Day im Mauerpark, Berlin. Foto: Assandri / World Cleanup Day</figcaption></figure>
 <p class="merk">Verstehen ✔ · Fragen ✔ · Jetzt kommt: Handeln! Alles, was du bei Olfi gelernt hast, wird jetzt echt – mit eurem eigenen Cleanup in der Schule, im Kiez oder im Verein.</p>
 <p>Der große gemeinsame Aktionstag ist jedes Jahr der <strong>20. September</strong> – der World Cleanup Day. Euren eigenen Cleanup könnt ihr aber an jedem Tag des Jahres starten!</p>
 <p><strong>Wähle deine Rolle</strong> – bei einer echten Mission gibt es für jede:n etwas zu tun (antippen):</p>
