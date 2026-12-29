@@ -51,6 +51,7 @@ img[width],video[width]{height:auto !important}
 <div class="wrap nav2">
 <button type="button" onclick="popAuf('pop-tafel')">🗺️ Missionstafel</button>
 <button type="button" onclick="popAuf('pop-lektionen')">📚 Lektionen</button>
+<button type="button" id="nav-schritte" onclick="popZu();document.getElementById('cleanup').scrollIntoView({behavior:'smooth'})">🧭 8 Schritte</button>
 <button type="button" onclick="popAuf('pop-quiz')">🧠 Quiz</button>
 <button type="button" onclick="popAuf('pop-toolbox')">🧰 Toolbox</button>
 </div></nav>
@@ -79,6 +80,9 @@ img[width],video[width]{height:auto !important}
 .tafel .tinfo{font-size:.9rem;opacity:.85}
 .tafel .tstat{font-style:normal;font-size:.85rem;opacity:.75;margin-top:4px}
 .tafel .tstat.zurueck{opacity:1;font-weight:700}
+.tafel a.fertig{border-color:#4a7c2f;background:rgba(158,201,127,.18)}
+.tafel a.fertig .tstat{color:#2e6b1f}
+@media (prefers-color-scheme:dark){.tafel a.fertig{border-color:#9ec97f;background:rgba(158,201,127,.12)}.tafel a.fertig .tstat{color:#9ec97f}}
 .karte{background:var(--karte);border:2px solid var(--tinte);border-radius:18px;padding:24px 26px;margin:18px 0;box-shadow:5px 5px 0 var(--rand)}
 .karte h2{margin-top:0;font-size:32px}
 .video{display:flex;gap:14px;align-items:center;background:var(--karte);border:2px solid var(--tinte);border-radius:14px;padding:12px 16px;margin:12px 0;text-decoration:none;color:var(--tinte);box-shadow:4px 4px 0 var(--rand)}
@@ -407,8 +411,9 @@ function tafelZeichnen(){
       var z = QUIZ_SPEICHER[m];
       ok = !!(z && z.fertig && z.richtig >= min[m]);
     }
-    e.textContent = ok ? '\ud83e\udde9 Erinnerung zur\u00fcck!' : '\ud83e\udde9 noch verloren';
+    e.textContent = ok ? '\u2705 Erinnerung zur\u00fcck!' : '\ud83e\udde9 noch verloren';
     e.classList.toggle('zurueck', ok);
+    var ka = e.closest('a'); if (ka) ka.classList.toggle('fertig', ok);
   });
 }
 function gratZeigen(){
@@ -1193,8 +1198,9 @@ window.tafelZeichnen=function(){
     var m=el.getAttribute('data-m'), ok=false, s=(typeof QUIZ_SPEICHER!=='undefined')?QUIZ_SPEICHER[m]:null;
     if(m==='dc'){ var n=0; if(s){for(var k in s){if(/^n(10|[1-9])$/.test(k)&&s[k])n++;}} ok=(n>=10); }
     else if(s){ ok=!!s.fertig&&(s.richtig||0)>=min[m]; }
-    el.textContent= ok?'🧩 Erinnerung zurück!':'🧩 noch verloren';
+    el.textContent= ok?'✅ Erinnerung zurück!':'🧩 noch verloren';
     el.classList.toggle('zurueck',ok);
+    var ka=el.closest('a'); if(ka) ka.classList.toggle('fertig',ok);
   });
 };
 tafelZeichnen(); setTimeout(tafelZeichnen,800);
@@ -1491,7 +1497,9 @@ function lektZeichnen(){
     var m=(b.getAttribute('onclick')||'').match(/lektionAuf\('([^']+)'\)/);
     if(!m) return;
     if(!b.dataset.txt) b.dataset.txt=b.textContent.replace('📚','').replace(/^[✅⭕]\s*/,'').trim();
-    var ok=!!st[m[1]];
+    var ziel=document.getElementById(m[1]);
+    var sek=(ziel&&ziel.closest)?ziel.closest('section.lektion'):null;
+    var ok=!!(st[m[1]]||(sek&&sek.id&&st[sek.id]));
     b.textContent=(ok?'✅ ':'⭕ ')+b.dataset.txt+(ok?'':' – noch offen');
     b.style.background=ok?'var(--oliv)':'var(--koralle)';
     b.style.color='#fff';
@@ -1551,6 +1559,10 @@ document.addEventListener('DOMContentLoaded',function(){
     if(z) z.textContent=n+' von '+felder.length+' erledigt'+(st.cleanup?' – ihr seid echte Umweltheld:innen! 🎉':'');
     var b=document.getElementById('schritte-balken');
     if(b) b.style.width=Math.round(n/felder.length*100)+'%';
+    var n8=0;
+    felder.forEach(function(c){ if(c.checked && c.dataset.s!=='cleanup') n8++; });
+    var navS=document.getElementById('nav-schritte');
+    if(navS) navS.textContent='🧭 8 Schritte '+n8+'/8'+(st.cleanup?' 🎉':'');
   }
   felder.forEach(function(c){
     c.addEventListener('change',function(){
