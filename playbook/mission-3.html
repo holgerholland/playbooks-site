@@ -483,7 +483,7 @@ function makeQuiz(cfg){
     }
     var r2 = !!zustand.runde2, liste = fragen, pos = zustand.i;
     if (r2){
-      liste = zustand.offen.map(function(t){ return cfg.daten.filter(function(x){ return x.q === t; })[0]; }).filter(Boolean);
+      liste = zustand.offen.map(function(t){ return typeof t === 'number' ? cfg.daten[t] : cfg.daten.filter(function(x){ return x.q === t; })[0]; }).filter(Boolean);
       pos = zustand.j || 0;
       if (pos >= liste.length){ zustand.fertig = true; zeigeErgebnis(); return; }
     }
@@ -504,7 +504,7 @@ function makeQuiz(cfg){
         beantwortet = true;
         var ok = optionen[Number(b.dataset.i)].ok;
         if (ok) zustand.richtig++;
-        else if (!r2 && zustand.offen.indexOf(f.q) < 0) zustand.offen.push(f.q);
+        else if (!r2){ var nr = cfg.daten.indexOf(f); if (nr >= 0 && zustand.offen.indexOf(nr) < 0) zustand.offen.push(nr); }
         box.querySelectorAll('.antworten button').forEach(function(x){
           x.disabled = true;
           if (optionen[Number(x.dataset.i)].ok) x.classList.add('richtig');
@@ -958,6 +958,12 @@ function initDigital(gesp){
     document.getElementById('code-aus').value = c;
     document.getElementById('code-aus-halter').style.display = 'block';
     kopie.style.display = 'inline-block';
+    var mail = document.getElementById('code-mail');
+    if (mail){
+      mail.href = 'mailto:?subject=' + encodeURIComponent('Mein Olfi-Code (We Create Future Playbooks)') +
+        '&body=' + encodeURIComponent('Das ist mein Olfi-Code. Auf https://playbooks.worldcleanup.org/playbook/mission-4.html bei „Dein Olfi-Code“ einfügen und laden:\n\n' + c + '\n');
+      mail.style.display = 'inline-block';
+    }
   });
   kopie.addEventListener('click', function(){
     var ta = document.getElementById('code-aus'); ta.select();
