@@ -31,6 +31,9 @@ img[width],video[width]{height:auto !important}
 .nav2{border-top:2px dashed rgba(42,39,58,.25);padding-top:6px;margin-top:2px}
 .nav2 button{font-family:'Patrick Hand',cursive;font-size:17px;color:var(--tinte);background:rgba(138,139,62,.12);border:2px solid var(--oliv);border-radius:999px;padding:4px 14px;cursor:pointer}
 .popup-box section{margin:0 0 26px !important;padding-left:0 !important;padding-right:0 !important}
+.code-kasten{background:var(--papier);border:2px solid var(--tinte);border-radius:12px;padding:12px 14px;margin-top:10px}
+.code-kasten textarea{width:100%;min-height:72px;font-family:monospace;font-size:.85rem;border:1px dashed var(--tinte);border-radius:8px;padding:8px;box-sizing:border-box;background:var(--karte);color:var(--tinte)}
+.code-knopf{font-family:'Patrick Hand',cursive;font-size:1.05rem;padding:8px 18px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2a273a;cursor:pointer;margin:6px 6px 0 0;display:inline-block}
 .popup-hinter[hidden]{display:none}
 .popup-hinter{position:fixed;inset:0;z-index:70;background:rgba(42,39,58,.55);display:flex;align-items:flex-start;justify-content:center;padding:76px 14px 24px;overflow:auto}
 .popup-box{background:var(--papier);border:3px solid var(--tinte);border-radius:18px;box-shadow:6px 6px 0 var(--rand);max-width:780px;width:100%;padding:16px 20px 20px;position:relative}
@@ -244,9 +247,6 @@ img[width],video[width]{height:auto !important}
 #dc-liste input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--oliv)}
 #dc-liste input:checked + span{opacity:.65;text-decoration:line-through}
 #dc-badge{display:none;text-align:center;background:rgba(242,201,76,.25);border:2px solid var(--tinte);border-radius:14px;padding:14px;margin-top:12px;font-family:'Patrick Hand',cursive;font-size:1.3rem}
-.code-kasten{background:var(--papier);border:2px solid var(--tinte);border-radius:12px;padding:12px 14px;margin-top:10px}
-.code-kasten textarea{width:100%;min-height:72px;font-family:monospace;font-size:.85rem;border:1px dashed var(--tinte);border-radius:8px;padding:8px;box-sizing:border-box}
-.code-knopf{font-family:'Patrick Hand',cursive;font-size:1.05rem;padding:8px 18px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);cursor:pointer;margin:6px 6px 0 0}
 </style>
 <span class="nr" style="background:var(--blau)">Mission Digital Cleanup</span>
 <h2>💾 Olfi und der Digital Cleanup – der unsichtbare Müll</h2>
@@ -279,17 +279,8 @@ img[width],video[width]{height:auto !important}
 <p>Schau vor dem Aufräumen in die Speicher-Anzeige deines Geräts und schreibe die Zahl auf. Räume auf – und schau danach noch einmal nach. Wie viele Gigabyte hast du befreit? Vergleicht eure Ergebnisse in der Klasse: Zusammen kommt ihr bestimmt auf hunderte Gigabyte!</p></div>
 </div>
 <h3>🔑 Dein Olfi-Code</h3>
-<p>Mit deinem Olfi-Code nimmst du deinen Fortschritt mit – auf ein anderes Gerät oder in den Computerraum der Schule. Code erzeugen, kopieren und gut aufbewahren (zum Beispiel ins Heft kleben oder dir selbst schicken). Auf dem neuen Gerät einfügen – fertig!</p>
-<div class="code-kasten">
-<button type="button" class="code-knopf" id="code-mach">Code erzeugen</button>
-<button type="button" class="code-knopf" id="code-kopie" style="display:none">📋 Kopieren</button>
-<a class="code-knopf" id="code-mail" style="display:none;text-decoration:none" href="#">📧 Per Mail an mich senden</a>
-<div id="code-aus-halter" style="display:none;margin-top:8px"><textarea id="code-aus" readonly></textarea></div>
-<p style="margin:14px 0 6px"><strong>Du hast schon einen Code?</strong></p>
-<textarea id="code-ein" placeholder="OLFI1.…"></textarea>
-<button type="button" class="code-knopf" id="code-lade">Code laden</button>
-<p id="code-meldung" class="quelle"></p>
-</div>
+<p>Euren Fortschritt nehmt ihr mit dem Olfi-Code mit – er liegt jetzt in der Toolbox, auf jeder Missionsseite.</p>
+<p><a class="cta" style="cursor:pointer" onclick="popAuf('pop-toolbox')">🧰 Zum Olfi-Code in der Toolbox</a></p>
 <p class="quelle">Quellen: <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA, Energy and AI</a> · <a href="https://blog.seagate.com/?p=110271" target="_blank" rel="noopener">IDC, Data Age 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8441580" target="_blank" rel="noopener">Freitag et al. 2021, Patterns</a></p>
 </section>
 <p style="text-align:center;margin:30px 0"><a class="cta" href="../">Zurück zur Playbook-Übersicht ⌂</a></p>
@@ -882,6 +873,9 @@ function initDigital(gesp){
     f.addEventListener('change', function(){ st[f.dataset.nr] = f.checked; sichern(); zeige(true); });
   });
   zeige(false);
+}
+function initCode(){
+  if (!document.getElementById('code-mach')) return;
   var mach = document.getElementById('code-mach'), kopie = document.getElementById('code-kopie'),
       lade = document.getElementById('code-lade'), meld = document.getElementById('code-meldung');
   mach.addEventListener('click', function(){
@@ -892,7 +886,7 @@ function initDigital(gesp){
     var mail = document.getElementById('code-mail');
     if (mail){
       mail.href = 'mailto:?subject=' + encodeURIComponent('Mein Olfi-Code (We Create Future Playbooks)') +
-        '&body=' + encodeURIComponent('Das ist mein Olfi-Code. Auf https://playbooks.worldcleanup.org/playbook/mission-4.html bei „Dein Olfi-Code“ einfügen und laden:\n\n' + c + '\n');
+        '&body=' + encodeURIComponent('Das ist mein Olfi-Code. Auf https://playbooks.worldcleanup.org/playbook/ oben die Toolbox öffnen, bei „Dein Olfi-Code“ einfügen und laden:\n\n' + c + '\n');
       mail.style.display = 'inline-block';
     }
   });
@@ -919,6 +913,7 @@ function start(d){ d = d || {};
   try { lokal = JSON.parse(localStorage.getItem('olfi-stand') || '{}'); imp = localStorage.getItem('olfi-import') === '1'; if (imp) localStorage.removeItem('olfi-import'); } catch(e){}
   d = imp ? Object.assign({}, d, lokal) : Object.assign({}, lokal, d);
   initDigital(d.dc);
+  initCode();
   var r0 = d.rolle; if (!r0){ try { r0 = localStorage.getItem('olfi-rolle'); } catch(e){} }
   if (r0) waehleRolle(r0, true);
   makeQuiz({key:"k", daten:QUIZ_KLIMA, balken:"q-balken", inhalt:"q-inhalt", min:14, titel:"das Olfi-Klima-Quiz", bild:"img/klima-zerti.jpg", badge:"Mission Klima", alt:d.k});
@@ -1113,6 +1108,18 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <ul style="margin:0 0 6px;padding-left:22px">
 <li><a href="../5s-tool/" target="_blank" rel="noopener">5S-Digital – das Arbeitsblatt zum Digital Cleanup Day</a></li>
 </ul>
+<h4 style="font-size:1.15rem;margin:18px 0 4px">🔑 Dein Olfi-Code</h4>
+<p style="margin-top:0">Mit deinem Olfi-Code nimmst du deinen Fortschritt mit – auf ein anderes Gerät oder in den Computerraum der Schule. Code erzeugen, kopieren und gut aufbewahren (zum Beispiel ins Heft kleben oder dir selbst schicken). Auf dem neuen Gerät einfügen – fertig!</p>
+<div class="code-kasten">
+<button type="button" class="code-knopf" id="code-mach">Code erzeugen</button>
+<button type="button" class="code-knopf" id="code-kopie" style="display:none">📋 Kopieren</button>
+<a class="code-knopf" id="code-mail" style="display:none;text-decoration:none" href="#">📧 Per Mail an mich senden</a>
+<div id="code-aus-halter" style="display:none;margin-top:8px"><textarea id="code-aus" readonly></textarea></div>
+<p style="margin:14px 0 6px"><strong>Du hast schon einen Code?</strong></p>
+<textarea id="code-ein" placeholder="OLFI1.…"></textarea>
+<button type="button" class="code-knopf" id="code-lade">Code laden</button>
+<p id="code-meldung" class="quelle"></p>
+</div>
 <p class="hinweis">Herzlicher Dank an unseren Förderpartner, die <a href="https://www.deutsche-stiftung-engagement-und-ehrenamt.de/" target="_blank" rel="noopener">Deutsche Stiftung für Engagement und Ehrenamt</a>, deren Unterstützung dieses Projekt möglich gemacht hat.</p>
 </div>
 </div>
