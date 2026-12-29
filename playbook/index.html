@@ -152,19 +152,24 @@ img[width],video[width]{height:auto !important}
 </div>
 <h3 style="font-size:26px">🎬 Olfi fragt nach: Was ist Klima?</h3>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/HGhFRUgvAoY" title="Olfi und Prof. Anabel: Was ist Klima?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('lektion-1')">📚 Wissen vertiefen: Was ist Klima?</button></p>
 
 <p class="sprech" style="max-width:520px;margin:22px auto 26px">Klima – kapiert! Aber warum verändert es sich dann? Frau Professorin, ich hab da noch eine Frage …</p>
 <h3 style="font-size:26px">🎬 Olfi fragt nach: Was ist Klimawandel?</h3>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/GGpKArfV5eU" title="Olfi und Prof. Anabel: Was ist Klimawandel?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('lektion-2')">📚 Wissen vertiefen: Klimawandel &amp; planetare Grenzen</button></p>
 
 <p class="sprech" style="max-width:520px;margin:22px auto 26px">Puh! Und wie viel Erde verbrauchen wir eigentlich? Da war doch dieser komische Tag …</p>
 <h3 style="font-size:26px">🎬 Olfi fragt nach: Was ist der Overshoot Day?</h3>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/UBk8Bts4Scw" title="Olfi und Prof. Anabel: Was ist der Overshoot Day?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('lektion-3')">📚 Wissen vertiefen: Der Overshoot Day</button></p>
 
 </section>
 
 <!-- ===== Lektionen ===== -->
 <style>
+.wv{text-align:center;margin:18px 0}
+.wv button{font-family:'Patrick Hand',cursive;font-size:19px;padding:8px 20px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2b2545;cursor:pointer;box-shadow:3px 3px 0 var(--rand)}
 .lektion{margin-top:40px;margin-bottom:40px}
 .lektion .nr{font-family:'Patrick Hand',cursive;display:inline-block;background:var(--oliv);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:2px 16px;font-size:18px}
 #lektion-1 .nr{background:var(--blau)}
@@ -210,6 +215,7 @@ img[width],video[width]{height:auto !important}
 <p class="sprech" style="max-width:520px;margin:22px auto 26px">Moment mal … war das da im Müllteppich etwa eine <strong>Haiflosse</strong>?! Olfi wird mulmig. Muss man eigentlich Angst haben – vorm Klima und vor Haien?</p>
 <h3 style="font-size:26px">🎬 Olfi fragt nach: Muss ich Angst vorm Klima haben?</h3>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/y45RbPCGPU4" title="Olfi und Prof. Anabel: Muss ich Angst vorm Klima haben?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('lektion-4')">📚 Wissen vertiefen: Keine Angst vorm Klima</button></p>
 
 <section class="comic" id="haie">
 <h2>Die Sache mit den Haien …</h2>
@@ -1364,6 +1370,14 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </div>
 <script>
 function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function lektionAuf(ziel){
+  popAuf('pop-lektionen');
+  setTimeout(function(){
+    var e = document.getElementById(ziel);
+    var b = document.querySelector('#pop-lektionen .popup-box');
+    if (e && b) b.scrollTop = e.offsetTop - 70;
+  }, 60);
+}
 function popZu(){document.querySelectorAll(".popup-hinter").forEach(function(p){p.hidden=true});document.body.style.overflow="";}
 document.querySelectorAll(".popup-hinter").forEach(function(p){
   p.addEventListener("click",function(e){if(e.target===p)popZu();});

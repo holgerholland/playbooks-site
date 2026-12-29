@@ -123,6 +123,8 @@ img[width],video[width]{height:auto !important}
 
 <!-- ===== Lektionen ===== -->
 <style>
+.wv{text-align:center;margin:18px 0}
+.wv button{font-family:'Patrick Hand',cursive;font-size:19px;padding:8px 20px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2b2545;cursor:pointer;box-shadow:3px 3px 0 var(--rand)}
 .lektion{margin-top:40px;margin-bottom:40px}
 .lektion .nr{font-family:'Patrick Hand',cursive;display:inline-block;background:var(--oliv);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:2px 16px;font-size:18px}
 #lektion-1 .nr{background:var(--blau)}
@@ -247,6 +249,7 @@ img[width],video[width]{height:auto !important}
 </div>
 <h3 style="font-size:26px">🎬 Olfi fragt nach: Der Pacific Garbage Patch</h3>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/kbVn4xVR5_w" title="Olfi und Prof. Anabel: GarbagePatch" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('rec-1')">📚 Wissen vertiefen: Der Pacific Garbage Patch</button></p>
 
 </section>
 
@@ -264,6 +267,7 @@ img[width],video[width]{height:auto !important}
 <span class="nr" style="background:var(--koralle)">🎬 Olfi fragt nach</span>
 <h2>Was ist Recycling?</h2>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/U16ijcT9qAY" title="Olfi und Prof. Anabel: Was ist Recycling?" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('rec-2')">📚 Wissen vertiefen: Recycling &amp; Plastik</button></p>
 </section>
 
 <p class="sprech" style="max-width:520px;margin:22px auto 26px">Aha! Aus Alt wird Neu – aber wie geht das genau? Zum Glück kennt Prof. Anabel die Tricks …</p>
@@ -271,6 +275,7 @@ img[width],video[width]{height:auto !important}
 <span class="nr" style="background:var(--koralle)">🎬 Olfi fragt nach</span>
 <h2>Wie wird recycelt?</h2>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/xPOowWwRQo8" title="Olfi und Prof. Anabel: Methoden des Recyclings" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('rec-4')">📚 Wissen vertiefen: Kann man alles recyceln?</button></p>
 </section>
 
 <section class="lektion" id="rec-5">
@@ -285,6 +290,7 @@ img[width],video[width]{height:auto !important}
 <figure><img src="img/rec-k3-8.jpg" alt="Comic-Panel 8" loading="lazy" width="1500" height="1297"></figure>
 </div>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/OrkmayDFZrU" title="Olfi und Prof. Anabel: Textilrecycling" loading="lazy" allowfullscreen allow="autoplay; accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="wv"><button type="button" onclick="lektionAuf('rec-5-wissen')">📚 Wissen vertiefen: Der Kreislauf</button></p>
 </section>
 <section class="karte" style="text-align:center">
 <h2>🏅 Mission geschafft?</h2>
@@ -1378,6 +1384,14 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </div>
 <script>
 function popAuf(id){popZu();document.getElementById(id).hidden=false;document.body.style.overflow="hidden";if(typeof tafelZeichnen==="function")tafelZeichnen();}
+function lektionAuf(ziel){
+  popAuf('pop-lektionen');
+  setTimeout(function(){
+    var e = document.getElementById(ziel);
+    var b = document.querySelector('#pop-lektionen .popup-box');
+    if (e && b) b.scrollTop = e.offsetTop - 70;
+  }, 60);
+}
 function popZu(){document.querySelectorAll(".popup-hinter").forEach(function(p){p.hidden=true});document.body.style.overflow="";}
 document.querySelectorAll(".popup-hinter").forEach(function(p){
   p.addEventListener("click",function(e){if(e.target===p)popZu();});
