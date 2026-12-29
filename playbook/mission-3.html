@@ -1249,7 +1249,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="quelle">Bilder: KI-Olfi. Olfi sammelt mit Kindern – und bringt das Thema bis in die Politik.</p>
 
 
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button></p>
 </section>
 </div>
 </div>
@@ -1456,6 +1456,16 @@ function lektZeichnen(){
   secs.forEach(function(s){
     var ok=!!st[s.id]; if(ok)done++;
     s.classList.toggle('gelesen', ok);
+    var fb=s.querySelector('button.lekt-fertig');
+    if(fb){
+      if(ok){
+        fb.textContent='✅ Lektion gecheckt – zurück zur Geschichte';
+        fb.style.background='var(--oliv)'; fb.style.color='#fff';
+      } else {
+        fb.textContent='🧠 Noch offen: Frage beantworten & Lektion abhaken';
+        fb.style.background='var(--koralle)'; fb.style.color='#fff';
+      }
+    }
     var nr=s.querySelector('.nr');
     if(nr){
       nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');

@@ -1232,7 +1232,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://www.hanisauland.de/wissen/lexikon/grosses-lexikon/k/klima_wetter.html" target="_blank" rel="noopener">HanisauLand – Klima/Wetter</a> · <a href="https://www.sivakids.de/entstehung-atmosphaere/" target="_blank" rel="noopener">Sivakids – Entstehung der Atmosphäre</a> · <a href="https://www.kinderweltreise.de/lexikon/k/klimazonen-der-erde/" target="_blank" rel="noopener">Kinderweltreise – Klimazonen</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button></p>
 </section><section class="lektion" id="lektion-2">
 <span class="nr">Lektion 2</span>
 <h2>Klimawandel und planetare Grenzen</h2>
@@ -1265,7 +1265,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://utopia.de/ratgeber/planetare-grenzen-einfach-erklaert-und-auf-den-punkt-gebracht_690202/" target="_blank" rel="noopener">Utopia – Planetare Grenzen einfach erklärt</a> · <a href="https://www.duh.de/projekte/planetare-grenzen/" target="_blank" rel="noopener">Deutsche Umwelthilfe – Planetare Grenzen</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button></p>
 </section><section class="lektion" id="lektion-3">
 <span class="nr">Lektion 3</span>
 <h2>Der Overshoot Day</h2>
@@ -1285,7 +1285,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Quellen: <a href="https://www.wwf.de/earth-overshoot-day" target="_blank" rel="noopener">WWF – Earth Overshoot Day</a> · <a href="https://www.friedrich-verlag.de/friedrich-plus/sekundarstufe/geographie/oekologie/earth-overshoot-day-2019/" target="_blank" rel="noopener">Friedrich-Verlag – Earth Overshoot Day</a> · <a href="https://ccca.ac.at/news/detail/earth-overshoot-day" target="_blank" rel="noopener">CCCA – Earth Overshoot Day</a></p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button></p>
 </section><section class="lektion" id="lektion-4">
 <span class="nr">Lektion 4</span>
 <h2>Klimawandel – müssen wir Angst haben?</h2>
@@ -1309,7 +1309,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p class="hinweis">Es gibt nicht die eine richtige Antwort – besprecht eure Entdeckungen in der Klasse oder mit Freund:innen!</p></div>
 </div>
 <p class="quelle">Literatur: Fischer &amp; Riedesser (2009), <em>Entwicklungspsychologie des Kindes- und Jugendalters</em>, Hogrefe · Petermann &amp; Wiedebusch (2016), <em>Kognitive Verhaltenstherapie mit Kindern und Jugendlichen</em>, Springer · Bauer (2012), <em>Warum ich fühle, was du fühlst</em>, Heyne · Bandura (1997), <em>Selbstwirksamkeit: Grundriss einer Theorie</em>, Beltz</p>
-<p class="wv" style="margin:16px 0 2px"><button type="button" onclick="lektFertig(this)">✅ Lektion fertig – zurück zur Geschichte</button></p>
+<p class="wv" style="margin:16px 0 2px"><button type="button" class="lekt-fertig" onclick="lektFertig(this)">Lektion abhaken</button></p>
 </section>
 </div>
 </div>
@@ -1434,6 +1434,16 @@ function lektZeichnen(){
   secs.forEach(function(s){
     var ok=!!st[s.id]; if(ok)done++;
     s.classList.toggle('gelesen', ok);
+    var fb=s.querySelector('button.lekt-fertig');
+    if(fb){
+      if(ok){
+        fb.textContent='✅ Lektion gecheckt – zurück zur Geschichte';
+        fb.style.background='var(--oliv)'; fb.style.color='#fff';
+      } else {
+        fb.textContent='🧠 Noch offen: Frage beantworten & Lektion abhaken';
+        fb.style.background='var(--koralle)'; fb.style.color='#fff';
+      }
+    }
     var nr=s.querySelector('.nr');
     if(nr){
       nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');

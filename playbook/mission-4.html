@@ -1316,6 +1316,16 @@ function lektZeichnen(){
   secs.forEach(function(s){
     var ok=!!st[s.id]; if(ok)done++;
     s.classList.toggle('gelesen', ok);
+    var fb=s.querySelector('button.lekt-fertig');
+    if(fb){
+      if(ok){
+        fb.textContent='✅ Lektion gecheckt – zurück zur Geschichte';
+        fb.style.background='var(--oliv)'; fb.style.color='#fff';
+      } else {
+        fb.textContent='🧠 Noch offen: Frage beantworten & Lektion abhaken';
+        fb.style.background='var(--koralle)'; fb.style.color='#fff';
+      }
+    }
     var nr=s.querySelector('.nr');
     if(nr){
       nr.textContent=(ok?'✓ ':'')+nr.textContent.replace(/^✓ /,'');
