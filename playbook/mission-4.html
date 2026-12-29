@@ -123,6 +123,9 @@ img[width],video[width]{height:auto !important}
 <!-- ===== Lektionen ===== -->
 <style>
 .wv{text-align:center;margin:18px 0}
+.lekt-antwort{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 14px;border:2px solid var(--tinte);border-radius:12px;background:var(--karte);color:var(--tinte);font:inherit;font-size:16px;cursor:pointer}
+.lekt-antwort:hover{background:var(--gelb);color:#2b2545}
+.lekt-tipp{color:var(--koralle);font-weight:700}
 .wv button{font-family:'Patrick Hand',cursive;font-size:19px;padding:8px 20px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2b2545;cursor:pointer;box-shadow:3px 3px 0 var(--rand)}
 .lektion{margin-top:40px;margin-bottom:40px}
 .lektion .nr{font-family:'Patrick Hand',cursive;display:inline-block;background:var(--oliv);color:#fff;border:2px solid var(--tinte);border-radius:999px;padding:2px 16px;font-size:18px}
@@ -1265,7 +1268,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")popZu();});
 document.querySelectorAll(".popup-hinter .tafel a").forEach(function(a){a.addEventListener("click",function(){popZu();});});
 </script>
 <script>
-/* Lektions-Fortschritt: abhaken, speichern (olfi-stand/Olfi-Code), visualisieren */
+/* Lektions-Fortschritt: Checkfrage beantworten = abhaken; Chip-Klick nimmt Haken zurück */
 var LEKT_M=(location.pathname.match(/mission-(\d)/)||[0,'1'])[1];
 function lektStand(){
   if(typeof QUIZ_SPEICHER==='undefined')return {};
@@ -1273,6 +1276,7 @@ function lektStand(){
   if(!QUIZ_SPEICHER.lekt['m'+LEKT_M])QUIZ_SPEICHER.lekt['m'+LEKT_M]={};
   return QUIZ_SPEICHER.lekt['m'+LEKT_M];
 }
+function lektSpeichern(){try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}}
 function lektZeichnen(){
   var secs=Array.prototype.slice.call(document.querySelectorAll('#pop-lektionen section.lektion'));
   if(!secs.length)return;
@@ -1285,12 +1289,10 @@ function lektZeichnen(){
       if(!nr.dataset.klick){
         nr.dataset.klick="1";
         nr.style.cursor="pointer";
-        nr.title="Antippen: gelesen/ungelesen umschalten";
+        nr.title="Antippen: Häkchen zurücknehmen";
         nr.addEventListener('click',function(){
           var st2=lektStand();
-          if(st2[s.id]) delete st2[s.id]; else st2[s.id]=1;
-          try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
-          lektZeichnen();
+          if(st2[s.id]){ delete st2[s.id]; lektSpeichern(); lektZeichnen(); }
         });
       }
     }
@@ -1298,22 +1300,41 @@ function lektZeichnen(){
   var b=document.getElementById('lekt-balken');
   if(b) b.style.width=Math.round(done/secs.length*100)+'%';
   var z=document.getElementById('lekt-stand');
-  if(z) z.textContent=done+' von '+secs.length+' Lektionen gelesen'+(done===secs.length?' – stark! 🎉':'');
+  if(z) z.textContent=done+' von '+secs.length+' Lektionen gecheckt'+(done===secs.length?' – stark! 🎉':'');
   var nav=Array.prototype.slice.call(document.querySelectorAll('.nav2 button')).filter(function(x){return x.textContent.indexOf('Lektionen')>-1})[0];
   if(nav) nav.textContent='📚 Lektionen '+done+'/'+secs.length;
 }
 function lektFertig(btn){
   var s=btn.closest('section');
-  if(s&&s.id){
-    lektStand()[s.id]=1;
-    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
-  }
-  lektZeichnen(); popZu();
+  if(!s||!s.id){ popZu(); return; }
+  var st=lektStand();
+  if(st[s.id]){ popZu(); return; }
+  var q=(window.LEKT_FRAGEN||{})[s.id];
+  if(!q){ st[s.id]=1; lektSpeichern(); lektZeichnen(); popZu(); return; }
+  var wrap=btn.closest('.wv')||btn.parentNode;
+  var ant=[{t:q.r,ok:1}];
+  q.w.forEach(function(w){ant.push({t:w,ok:0})});
+  ant.sort(function(){return Math.random()-0.5});
+  var html='<span style="display:block;font-weight:700;margin:0 0 8px">🧠 Kurz gecheckt: '+q.f+'</span>';
+  ant.forEach(function(a){ html+='<button type="button" class="lekt-antwort" data-ok="'+a.ok+'">'+a.t+'</button>'; });
+  html+='<span class="lekt-tipp" style="display:none">🔍 Hmm – das steht anders in der Lektion. Schau noch mal nach!</span>';
+  wrap.innerHTML=html;
+  wrap.onclick=function(e){
+    var b=e.target.closest('.lekt-antwort'); if(!b)return;
+    if(b.dataset.ok==='1'){
+      st[s.id]=1; lektSpeichern(); lektZeichnen();
+      wrap.innerHTML='<span style="font-weight:700;font-size:19px">✅ Richtig! Lektion abgehakt …</span>';
+      setTimeout(popZu,1100);
+    } else {
+      b.disabled=true; b.style.opacity='.45';
+      var t=wrap.querySelector('.lekt-tipp'); if(t) t.style.display='block';
+    }
+  };
 }
 function lektReset(){
   if(typeof QUIZ_SPEICHER!=='undefined' && QUIZ_SPEICHER.lekt){
     delete QUIZ_SPEICHER.lekt['m'+LEKT_M];
-    try{localStorage.setItem('olfi-stand',JSON.stringify(QUIZ_SPEICHER));}catch(e){}
+    lektSpeichern();
   }
   lektZeichnen();
 }
