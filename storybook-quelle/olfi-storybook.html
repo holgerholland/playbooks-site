@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Olfi und die verlorene Erinnerung</title>
+<style>
+@font-face{font-family:'Patrick Hand';font-weight:400;src:url('file:///root/.fonts/PatrickHand-400.ttf')}
+@font-face{font-family:'Nunito';font-weight:400;src:url('file:///root/.fonts/Nunito-400.ttf')}
+@font-face{font-family:'Nunito';font-weight:700;src:url('file:///root/.fonts/Nunito-700.ttf')}
+@font-face{font-family:'Nunito';font-weight:800;src:url('file:///root/.fonts/Nunito-800.ttf')}
+
+@page{size:A4;margin:15mm 15mm 17mm 15mm;background:#fdf6e3;
+  @bottom-center{content:"Olfi und die verlorene Erinnerung · playbooks.worldcleanup.org";
+    font-family:'Patrick Hand';font-size:9pt;color:#a89f7d}}
+@page cover{margin:0;background:#fdf4da;@bottom-center{content:none}}
+
+body{font-family:'Nunito';font-size:11.5pt;line-height:1.6;color:#2b2545;hyphens:auto}
+h1,h2,h3{font-family:'Patrick Hand';font-weight:400}
+
+/* ---------- Cover ---------- */
+.cover{page:cover;page-break-after:always;width:210mm;height:296mm;
+  position:relative;text-align:center;overflow:hidden}
+.cover .welle1{position:absolute;left:-12mm;right:-12mm;bottom:0;height:88mm;background:#a8cfe6;
+  border-radius:48% 52% 0 0 / 26mm 30mm 0 0}
+.cover .welle2{position:absolute;left:-10mm;right:-10mm;bottom:0;height:62mm;background:#7fb6d9;
+  border-top:2.5mm solid #2b2545;border-radius:52% 48% 0 0 / 22mm 18mm 0 0}
+.cover .sonne{position:absolute;top:24mm;right:26mm;width:30mm;height:30mm;background:#f2c94c;
+  border:2.5mm solid #2b2545;border-radius:50%}
+.cover .kicker{padding-top:26mm;font-family:'Nunito';font-weight:800;font-size:12.5pt;
+  letter-spacing:.14em;text-transform:uppercase;color:#6b6c2e;position:relative;z-index:2}
+.cover h1{font-size:46pt;margin:7mm 14mm 2mm;line-height:1.1;position:relative;z-index:2}
+.cover .unter{font-family:'Patrick Hand';font-size:17.5pt;color:#43415e;margin:0 24mm;position:relative;z-index:2}
+.cover .olfi{position:absolute;bottom:34mm;left:50%;margin-left:-62mm;width:124mm;z-index:3}
+.cover .fuss{position:absolute;bottom:10mm;left:0;right:0;color:#fff;
+  font-family:'Nunito';font-weight:700;font-size:11.5pt;z-index:4}
+
+/* ---------- Kapitel ---------- */
+.kap{page-break-before:always}
+.kopf{position:relative;margin-bottom:4mm}
+.knr{display:inline-block;background:#8a8b3e;color:#fff;border:2pt solid #2b2545;
+  border-radius:99pt;padding:1pt 13pt;font-family:'Patrick Hand';font-size:12.5pt;transform:rotate(-1.2deg)}
+.knr.blau{background:#5d8fb3}.knr.gelb{background:#f2c94c;color:#2b2545}
+.knr.koralle{background:#e2725b}.knr.lila{background:#8e7cc3}.knr.dunkel{background:#43415e}
+h2{font-size:27pt;margin:2.5mm 0 3mm;display:inline-block;
+  background:linear-gradient(transparent 68%, #f2c94c 68%, #f2c94c 94%, transparent 94%);padding:0 2mm}
+.deko{position:absolute;right:0;top:-3mm;width:30mm}
+p{margin:0 0 3.2mm}
+
+.sprech{background:#fff;border:2.5pt solid #2b2545;border-radius:14pt;padding:4mm 6mm;
+  font-family:'Patrick Hand';font-size:14pt;margin:4mm 2mm;transform:rotate(-.5deg)}
+.merk{background:#f2c94c;border:2.5pt solid #2b2545;border-radius:11pt;padding:3.5mm 5.5mm;
+  font-weight:700;margin:5mm 2mm;transform:rotate(.5deg)}
+
+/* Panels: freier Comic-Look ohne Karten */
+.reihe{display:flex;gap:7mm;margin:5mm 2mm;page-break-inside:avoid;align-items:flex-start}
+.reihe figure{flex:1;margin:0;text-align:center}
+.reihe img{width:100%;border:2.5pt solid #2b2545;border-radius:10pt;background:#fff}
+.reihe figure:nth-child(odd){transform:rotate(-1.4deg)}
+.reihe figure:nth-child(even){transform:rotate(1.2deg);margin-top:2.5mm}
+.reihe figcaption{font-family:'Patrick Hand';font-size:12pt;color:#43415e;margin-top:1.8mm;line-height:1.25}
+.einzel{max-width:112mm;margin-left:auto;margin-right:auto}
+/* Fotos: Polaroid-Look */
+.foto img{border:2.5pt solid #2b2545;border-radius:4pt;padding:2.5mm 2.5mm 0;background:#fff;
+  box-shadow:3pt 3pt 0 rgba(43,37,69,.18)}
+
+/* frei gestellte Olfis neben Text */
+.frei{float:right;margin:0 0 3mm 6mm}
+.frei img{border:none;background:none}
+
+/* Stärken-Karten */
+.staerken{display:flex;gap:5mm;margin:4mm 2mm}
+.staerke{flex:1;border:2.5pt solid #2b2545;border-radius:11pt;padding:3mm 4.5mm;page-break-inside:avoid}
+.staerke b{font-family:'Patrick Hand';font-weight:400;font-size:14.5pt;display:block}
+.staerke span{font-size:10.5pt}
+.s-blau{background:#dceaf4;transform:rotate(-.7deg)}
+.s-oliv{background:#e7e9d2;transform:rotate(.6deg)}
+.s-koralle{background:#f9ddd5;transform:rotate(.7deg)}
+.s-gelb{background:#fbedc4;transform:rotate(-.6deg)}
+
+.ende{text-align:center;font-family:'Patrick Hand';font-size:16pt;color:#6b6c2e;margin-top:3mm}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="sonne"></div>
+  <div class="kicker">We Create Future Playbooks</div>
+  <h1>Olfi und die<br>verlorene Erinnerung</h1>
+  <p class="unter">Die ganze Geschichte vom Müllmonster,<br>das sich selbst wiederfand</p>
+  <div class="welle1"></div>
+  <div class="welle2"></div>
+  <img class="olfi" src="file:///home/claude/playbooks-site/playbook/img/olfi-erklaert.png" alt="Olfi zeigt nach oben">
+  <div class="fuss">playbooks.worldcleanup.org</div>
+</div>
+
+<!-- ============ PROLOG ============ -->
+<section>
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/deko-briefkasten.png" alt="">
+    <span class="knr dunkel">Prolog</span><br>
+    <h2>Der Vergessliche</h2>
+  </div>
+  <p>Bevor diese Geschichte richtig beginnt, müssen wir von jemandem erzählen, den niemand mehr kennt – nicht einmal er selbst.</p>
+  <p>Er kaufte gern Neues. Fast jeden Tag kam ein Paket: ein neues Spielzeug, ein neues Handy, neue Schuhe. Und kaum war etwas nicht mehr ganz neu, flog es in die Tonne. Wohin seine Sachen danach verschwanden? Da schaute er nie hin.</p>
+  <div class="sprech">„Weg ist weg“, dachte er. „Und einer allein kann sowieso nichts ändern.“</div>
+  <p>Aber weggeworfene Dinge sind nicht weg. Der Wind trug sie in die Flüsse. Die Flüsse trugen sie ins Meer. Und die großen Meeresströmungen schoben sie jahrelang vor sich her, einmal um die halbe Welt – bis alles, was er je vergessen hatte, an einem einzigen Ort schwamm: im <b>Great Pacific Garbage Patch</b>, dem größten Müllstrudel der Welt.</p>
+  <p>Merkt euch diesen Jemand. Wir treffen ihn gleich wieder.</p>
+  <p><b>Aber ihr werdet ihn kaum wiedererkennen.</b></p>
+</section>
+
+<!-- ============ DER BLITZ ============ -->
+<section class="kap">
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/deko-vogel.png" alt="" style="width:34mm">
+    <span class="knr gelb">Wie alles begann</span><br>
+    <h2>Der Blitz</h2>
+  </div>
+  <p>Dann kam ein <b>20. September</b> – der World Cleanup Day. Auf der ganzen Welt sammelten Millionen Menschen gleichzeitig Müll: an Stränden, in Wäldern, in Städten. So viele helfende Hände auf einmal! Ihre gemeinsame Kraft setzte eine gewaltige Energie frei.</p>
+  <p>Ein Blitz zuckte über den Ozean und schlug mitten in den Müllstrudel ein.</p>
+  <div class="reihe einzel" style="max-width:102mm">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k1-1.jpg" alt="BOOM"><figcaption>BOOM!</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-1.jpg" alt="Sturz ins Meer"><figcaption>Platsch – mitten ins Meer!</figcaption></figure>
+  </div>
+  <p>In diesem Augenblick geschah das Unglaubliche: All die vergessenen Dinge <b>erinnerten sich an den, der sie vergessen hatte</b> – und fügten sich zusammen. Mitten im Meer erwachte … ein Monster. Grün und zottelig, mit wilden gelben Haaren.</p>
+  <p>Es wusste nicht, wo es war. Es wusste nicht einmal, <i>wer</i> es war. Denn wer nur aus Bruchstücken besteht, dessen Gedächtnis ist in tausend Stücke zerbrochen.</p>
+  <div class="merk">🧩 Vier Erinnerungsstücke gingen im Strudel verloren. Vier Missionen würde es brauchen, sie zurückzuholen. Das Monster bekam einen Namen: <b>Olfi</b>.</div>
+</section>
+
+<!-- ============ KAPITEL 1 ============ -->
+<section class="kap">
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/olfi-fragt.png" alt="" style="width:32mm">
+    <span class="knr blau">Mission 1 · Klima</span><br>
+    <h2>Die Insel, die versank</h2>
+  </div>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-2.jpg" alt="Olfi taucht auf"><figcaption>Hilfe! Wo bin ich?</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-7.jpg" alt="Olfi kann sich an nichts erinnern"><figcaption>„Ich kann mich an nichts erinnern …“</figcaption></figure>
+  </div>
+  <p>Olfi klammerte sich an ein Stück Treibholz und paddelte los. Da – eine Insel! Doch als er näher kam, geschah etwas Seltsames: Die Insel wurde kleiner und kleiner. Das Meer stieg. Sie versank direkt vor seinen Augen.</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-8.jpg" alt="Eine Insel"><figcaption>„Eine Insel!“</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-13.jpg" alt="Die Insel versinkt"><figcaption>„Das darf doch alles nicht wahr sein.“</figcaption></figure>
+  </div>
+  <p>Im Treibgut fand Olfi ein altes Handy – und es funktionierte noch! Er rief die klügste Person an, die im Telefonbuch stand: <b>Professorin Anabel</b>. Von ihr lernte er, was das Klima ist, warum es sich verändert und warum das Meer steigt. Je mehr er verstand, desto mutiger wurde er.</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-17.jpg" alt="Ein altes Handy"><figcaption>Ein altes Handy – und es geht noch!</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-reise-18.jpg" alt="Anruf bei Prof. Anabel"><figcaption>„Hallo, Frau Professorin Anabel?“</figcaption></figure>
+  </div>
+  <p>Doch dann tauchten dunkle Flossen auf. Haie! Olfi hatte schreckliche Angst – bis ihm einfiel, was er gerade gelernt hatte: Angst ist in Ordnung. Man darf sie haben. Aber man darf sich von ihr nicht festhalten lassen.</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-finale-2.jpg" alt="Olfi und der Hai"><figcaption>„ICH BRAUCHE KEINE ANGST HABEN!!!“</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/k1-finale-3.jpg" alt="Flucht"><figcaption>SWOOOSH – nichts wie weg!</figcaption></figure>
+  </div>
+  <div class="merk">🧩 Das erste Erinnerungsstück kehrte zurück: <b>Achtsamkeit</b> – genau hinschauen und verstehen, was um uns herum passiert.</div>
+</section>
+
+<!-- ============ KAPITEL 2 ============ -->
+<section class="kap">
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/sk-sortieren.png" alt="" style="width:36mm">
+    <span class="knr">Mission 2 · Recycling</span><br>
+    <h2>Das Schiff der zweiten Chancen</h2>
+  </div>
+  <p>Olfi schwamm, so schnell er konnte – und wurde mitsamt einer Ladung Meeresmüll von einem riesigen Rüssel eingesaugt! Er landete weich: auf einem Berg alter Textilien, an Bord eines seltsamen Schiffs.</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k2-6.jpg" alt="Der Meeres-Sauger"><figcaption>„Es ist ein Schiff!“</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k2-7.jpg" alt="Die Flagge"><figcaption>Der „Meeres-Sauger“ – was soll das denn sein?</figcaption></figure>
+  </div>
+  <p>Der Kapitän erklärte es ihm: Der Meeres-Sauger fischt Müll aus dem Wasser, damit daraus Neues entstehen kann. Denn kaum etwas ist wirklich wertlos – man muss es nur sortieren, zerkleinern und wiederverwerten. <b>Aus Altem wird Neues.</b> Das nennt man Recycling.</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k2-10.jpg" alt="Der Kapitän"><figcaption>„Moin.“</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k3-3.jpg" alt="Der Teddy"><figcaption>„Hi.“</figcaption></figure>
+  </div>
+  <p>In der Sortieranlage sah Olfi plötzlich zwei Knopfaugen im Müllberg: ein Teddy! Und das Band lief direkt auf den Schredder zu …</p>
+  <div class="reihe">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k3-5.jpg" alt="Oh nein, halt!"><figcaption>„OH NEIN!!! HALT!!!“</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/rec-k3-7.jpg" alt="Der rote Knopf"><figcaption>„Keine Panik.“</figcaption></figure>
+  </div>
+  <p>Eine Hand drückte den roten Knopf. Das Band stoppte. Der Teddy war gerettet – denn hier kommt nichts hinein, was nicht hineingehört. Ein Arbeiter zwinkerte Olfi zu:</p>
+  <div class="sprech">„Und wenn ich auch mal was sagen dürfte: Am besten wäre es, wenn Sachen gleich so hergestellt würden, dass sie gar nicht erst zu Müll werden.“</div>
+  <div class="merk">🧩 Das zweite Erinnerungsstück kehrte zurück: <b>Wertschätzung</b> – nichts ist einfach „weg“, alles hat einen Wert.</div>
+</section>
+
+<!-- ============ KAPITEL 3 ============ -->
+<section class="kap">
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/deko-megaphon.png" alt="" style="width:34mm">
+    <span class="knr koralle">Mission 3 · World Cleanup Day</span><br>
+    <h2>Der Tag der Millionen Hände</h2>
+  </div>
+  <p>Endlich an Land! Doch was Olfi dort sah, verschlug ihm die Sprache: Müll, wohin er schaute. In Parks, an Flussufern, am Straßenrand. Es sah aus wie zu Hause – wie im Strudel.</p>
+  <div class="reihe foto">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/m3-muellberg.jpg" alt="Olfi vor dem Müllberg"><figcaption>So viel Vergessenes – auch an Land.</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/m3-cleanup-kinder.jpg" alt="Olfi sammelt mit Kindern"><figcaption>Gemeinsam geht es leichter.</figcaption></figure>
+  </div>
+  <p>Aber diesmal war Olfi nicht allein. Kinder in Warnwesten kamen mit Zangen und Säcken – und gemeinsam verschwand der Müll viel schneller, als er gekommen war. Dabei erfuhr Olfi etwas, das ihn beinahe umwarf: Der Tag, an dem er erwacht war, hat einen Namen. Der <b>World Cleanup Day</b>, jedes Jahr am <b>20. September</b>. Der Tag der Millionen helfenden Hände. <i>Sein</i> Tag.</p>
+  <div class="reihe foto">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/olfi-flagge-kind.jpg" alt="Olfi und ein Mädchen vor der Fahne"><figcaption>Olfis eigener Tag: der 20. September.</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/mauerpark-cleanup.jpg" alt="Großes Cleanup im Mauerpark"><figcaption>Beim großen Cleanup: viele Hände, ein Ziel.</figcaption></figure>
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/m3-eu.jpg" alt="Olfi im Europäischen Parlament"><figcaption>… sogar im Europäischen Parlament.</figcaption></figure>
+  </div>
+  <p>Jetzt verstand Olfi, woher der Blitz seine Kraft hatte. Nicht vom Müll. Von den Menschen, die sich erinnerten. Seitdem hilft Olfi überall mit, wo aufgeräumt wird – und erzählt allen davon, sogar den wichtigsten Leuten in großen Sälen.</p>
+  <div class="merk">🧩 Das dritte Erinnerungsstück kehrte zurück: <b>Selbstwirksamkeit</b> – gemeinsam können wir wirklich etwas verändern.</div>
+</section>
+
+<!-- ============ KAPITEL 4 ============ -->
+<section class="kap">
+  <div class="kopf">
+    <span class="knr lila">Mission 4 · Digital Cleanup</span><br>
+    <h2>Der unsichtbare Müll</h2>
+  </div>
+  <div class="frei"><img src="file:///home/claude/storybook/olfi-tablet-frei.png" alt="Olfi mit Tablet" style="width:62mm"></div>
+  <p>Ein Erinnerungsstück fehlte noch. Und es versteckte sich an einem Ort, an dem niemand Müll vermutet: hinter dem Bildschirm.</p>
+  <p>Olfi bekam ein Tablet geschenkt – und staunte: Da drin sah es aus wie im Müllstrudel! Tausend Fotos, dreimal dasselbe. Apps, die niemand mehr öffnet. Videos, Dateien, uralte Nachrichten. Digitaler Müll ist unsichtbar, aber er ist da – gespeichert in großen Rechenzentren, die Tag und Nacht Strom brauchen.</p>
+  <div class="sprech" style="margin-right:60mm">„Weg ist weg?“, murmelte Olfi. „Von wegen. Nicht mal hier drin ist etwas einfach weg.“</div>
+  <p>Also räumte Olfi auf, Datei für Datei. Löschen, sortieren, Ordnung halten – ein Cleanup für die unsichtbare Welt. Und noch wichtiger: vorher überlegen, was man wirklich braucht. Denn der beste Müll ist der, der gar nicht erst entsteht – draußen wie drinnen.</p>
+  <div class="merk" style="clear:both">🧩 Das vierte Erinnerungsstück kehrte zurück: <b>Bewusster Konsum</b> – auch bei dem achtsam bleiben, was man nicht sieht.</div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="kap">
+  <div class="kopf">
+    <span class="knr gelb">Finale</span><br>
+    <h2>Der bessere Olfi</h2>
+  </div>
+  <div class="frei"><img src="file:///home/claude/storybook/olfi-herz-frei.png" alt="Olfi formt ein Herz" style="width:52mm"></div>
+  <p>Mit dem letzten Erinnerungsstück kam alles zurück. Olfi schloss die Augen – und erkannte sich wieder.</p>
+  <p><b>Der Vergessliche vom Anfang der Geschichte … das war er selbst.</b> Der Müllstrudel war voll von seinen eigenen vergessenen Dingen. Aus ihnen ist er gemacht. Doch das Monster war nie der Müll: Es war das Vergessen.</p>
+  <p>Olfi wurde nicht traurig. Denn auf seiner Reise hatte er genau die vier Stärken gefunden, die ihm damals gefehlt hatten:</p>
+  <div class="staerken" style="clear:both">
+    <div class="staerke s-blau"><b>🌡️ Achtsamkeit</b><span>genau hinschauen und verstehen, was um uns herum passiert</span></div>
+    <div class="staerke s-oliv"><b>♻️ Wertschätzung</b><span>nichts ist einfach „weg“ – alles hat einen Wert</span></div>
+  </div>
+  <div class="staerken">
+    <div class="staerke s-koralle"><b>🌍 Selbstwirksamkeit</b><span>gemeinsam können wir wirklich etwas verändern</span></div>
+    <div class="staerke s-gelb"><b>💾 Bewusster Konsum</b><span>auch bei dem achtsam bleiben, was man nicht sieht</span></div>
+  </div>
+  <p>Und so bekam Olfi einen neuen Auftrag – den wichtigsten von allen: <b>anderen helfen, sich zu erinnern.</b> Jedes Jahr am 20. September. Und an jedem Tag dazwischen.</p>
+</section>
+
+<!-- ============ EPILOG ============ -->
+<section class="kap">
+  <div class="kopf">
+    <img class="deko" src="file:///home/claude/playbooks-site/playbook/img/schritt-8.png" alt="" style="width:30mm">
+    <span class="knr dunkel">Epilog</span><br>
+    <h2>Und jetzt ihr!</h2>
+  </div>
+  <p>Olfis Geschichte ist hier zu Ende erzählt – aber eure fängt gerade erst an:</p>
+  <div class="staerken">
+    <div class="staerke s-blau"><b>🎮 Spielt die vier Missionen</b><span>mit Comics, Videos, Lektionen und Quizzen auf <b>playbooks.worldcleanup.org</b> – für jede Mission gibt es eine Urkunde</span></div>
+    <div class="staerke s-koralle"><b>🌍 Macht euer eigenes Cleanup</b><span>am 20. September, dem World Cleanup Day – oder wann immer ihr wollt. Meldet es auf <b>worldcleanupday.de</b> an, dann zählt ihr zur weltweiten Bewegung</span></div>
+  </div>
+  <div class="staerken">
+    <div class="staerke s-gelb"><b>💾 Räumt digital auf</b><span>Handys, Tablets und Rechner haben auch einen Keller – Olfis Challenges zeigen euch, wie ihr ihn ausmistet</span></div>
+    <div class="staerke s-oliv"><b>📖 Erzählt die Geschichte weiter</b><span>denn jedes Kind, das Olfi kennt, schaut beim nächsten Wegwerfen zweimal hin</span></div>
+  </div>
+  <div class="reihe foto einzel" style="max-width:30mm;margin-top:2mm">
+    <figure><img src="file:///home/claude/playbooks-site/playbook/img/olfi-puppe.jpg" alt="Der echte Olfi als Puppe"><figcaption>Der echte Olfi – er besucht Schulen und Cleanups.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ SCHLUSSSEITE ============ -->
+<section class="kap" style="text-align:center">
+  <img src="file:///home/claude/playbooks-site/playbook/img/olfi-fragt.png" alt="Olfi denkt nach" style="width:52mm;margin-top:58mm">
+  <p class="ende" style="font-size:22pt;line-height:1.5;margin-top:10mm">Was du wegwirfst, ist nicht weg.<br>Es erinnert sich an dich.<br>– Olfi 💚</p>
+  <p style="font-size:9pt;color:#a89f7d;margin-top:22mm">Ein Storybook der We Create Future Playbooks · Let’s Do It Germany e.&#8239;V.<br>playbooks.worldcleanup.org · worldcleanupday.de</p>
+</section>
+
+</body>
+</html>
