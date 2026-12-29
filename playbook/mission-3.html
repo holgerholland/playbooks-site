@@ -98,6 +98,7 @@ img[width],video[width]{height:auto !important}
 #lupe.offen{display:grid}
 #lupe img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lupe-tipp{cursor:zoom-in}
+#lupe a{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:8px 20px;font-family:'Patrick Hand',cursive;font-size:19px;text-decoration:none;cursor:pointer}
 .player{max-width:none;margin:14px 0}
 .player iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--tinte);border-radius:14px;box-shadow:4px 4px 0 var(--rand);display:block;background:#000}
 .player .vq{font-size:13.5px;opacity:.75;margin:6px 2px 0}
@@ -339,7 +340,7 @@ footer{border-top:3px solid var(--tinte);margin-top:44px;padding:22px 0 40px;fon
 </div></footer>
 
 <a class="hoch" href="#start" aria-label="Nach oben">⬆</a>
-<div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""></div>
+<div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""><a id="lupe-dl" href="#">⬇️ Bild speichern</a></div>
 <script>
 // ===== Rollenwahl =====
 function waehleRolle(r, still){
@@ -355,10 +356,17 @@ document.querySelectorAll('.rolle-karte').forEach(function(k){
 
 // ===== Lightbox =====
 var lupe = document.getElementById('lupe');
-document.querySelectorAll('.lupe-tipp').forEach(function(b){
-  b.addEventListener('click', function(){ lupe.querySelector('img').src = b.src; lupe.classList.add('offen'); });
+var lupeDl = document.getElementById('lupe-dl');
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.lupe-tipp');
+  if (b) {
+    lupe.querySelector('img').src = b.src;
+    lupeDl.href = b.src;
+    lupeDl.download = b.src.split('/').pop();
+    lupe.classList.add('offen');
+  }
 });
-lupe.addEventListener('click', function(){ lupe.classList.remove('offen'); });
+lupe.addEventListener('click', function(e){ if (e.target === lupeDl) return; lupe.classList.remove('offen'); });
 addEventListener('keydown', function(e){ if (e.key === 'Escape') lupe.classList.remove('offen'); });
 
 // ===== Quiz (zwei Serien) =====
@@ -1234,9 +1242,9 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <h4 style="font-size:1.15rem;margin:18px 0 4px">📖 Die kleine Müllfibel – für Schulen</h4>
 <p>Das Begleitmaterial zum World Cleanup Day für Schulklassen — in zwei Versionen: <strong>fürs Orga-Team</strong> (Lehrkräfte) und <strong>für Schüler:innen</strong> („für echte Umweltheld:innen“). Die Fibel begleitet von der Vorbereitung über den Aktionstag bis zur Auswertung – der World Cleanup Day ist jedes Jahr am <strong>20. September</strong>. Alle Fibeln und Materialien zum Download gibt es unter <a href="https://www.worldcleanupday.de/mach-mit/anleitung/download/" target="_blank" rel="noopener">worldcleanupday.de/mach-mit/anleitung/download</a>; kostenfreie Cleanup-Kits und die WCD-Flagge für eure Schule bekommt ihr über die <a href="https://www.worldcleanupday.de/mach-mit/aktion-anmelden/" target="_blank" rel="noopener">Aktions-Anmeldung</a>.</p>
 <div class="fibel-grid">
-<figure><img class="lupe-tipp" src="img/fibel-orga-poster.jpg" alt="Müllfibel fürs Orga-Team: illustrierte Zeitachse von der Vorbereitung bis zur Auswertung" loading="lazy" width="1800" height="1278"><figcaption>Müllfibel fürs Orga-Team · antippen zum Vergrößern</figcaption></figure>
-<figure><img class="lupe-tipp" src="img/fibel-kids-poster.jpg" alt="Müllfibel für Schüler:innen: Es gibt für jede:n was zu tun" loading="lazy" width="1287" height="910"><figcaption>Müllfibel für Schüler:innen · antippen zum Vergrößern</figcaption></figure>
-<figure><img class="lupe-tipp" src="img/wcd-sticker.jpg" alt="WCD-Stickerbogen mit Umweltheld:innen-Motiven" loading="lazy" width="1186" height="1652"><figcaption>WCD-Stickerbogen · Illustration: sandruschka · antippen zum Vergrößern</figcaption></figure>
+<figure><img class="lupe-tipp" src="img/fibel-orga-poster.jpg" alt="Müllfibel fürs Orga-Team: illustrierte Zeitachse von der Vorbereitung bis zur Auswertung" loading="lazy" width="1800" height="1278"><figcaption>Müllfibel fürs Orga-Team · antippen zum Vergrößern · <a href="img/fibel-orga-poster.jpg" download="Muellfibel-Seite-1-Orga-Team.jpg">⬇️ speichern</a></figcaption></figure>
+<figure><img class="lupe-tipp" src="img/fibel-kids-poster.jpg" alt="Müllfibel für Schüler:innen: Es gibt für jede:n was zu tun" loading="lazy" width="1287" height="910"><figcaption>Müllfibel für Schüler:innen · antippen zum Vergrößern · <a href="img/fibel-kids-poster.jpg" download="Muellfibel-Seite-2-Schuelerinnen.jpg">⬇️ speichern</a></figcaption></figure>
+<figure><img class="lupe-tipp" src="img/wcd-sticker.jpg" alt="WCD-Stickerbogen mit Umweltheld:innen-Motiven" loading="lazy" width="1186" height="1652"><figcaption>WCD-Stickerbogen · Illustration: sandruschka · antippen zum Vergrößern · <a href="img/wcd-sticker.jpg" download="WCD-Stickerbogen.jpg">⬇️ speichern</a></figcaption></figure>
 </div>
 <h4 style="font-size:1.1rem;margin:16px 0 4px">5 gute Gründe, warum der World Cleanup Day das perfekte Projekt für deine Klasse ist</h4>
 <ol class="gruende">

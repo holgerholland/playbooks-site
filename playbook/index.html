@@ -98,6 +98,7 @@ img[width],video[width]{height:auto !important}
 #lupe.offen{display:grid}
 #lupe img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lupe-tipp{cursor:zoom-in}
+#lupe a{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:8px 20px;font-family:'Patrick Hand',cursive;font-size:19px;text-decoration:none;cursor:pointer}
 .player{max-width:none;margin:14px 0}
 .player iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--tinte);border-radius:14px;box-shadow:4px 4px 0 var(--rand);display:block;background:#000}
 .player .vq{font-size:13.5px;opacity:.75;margin:6px 2px 0}
@@ -342,7 +343,7 @@ footer{border-top:3px solid var(--tinte);margin-top:44px;padding:22px 0 40px;fon
 </div></footer>
 
 <a class="hoch" href="#start" aria-label="Nach oben">⬆</a>
-<div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""></div>
+<div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""><a id="lupe-dl" href="#">⬇️ Bild speichern</a></div>
 <script>
 // ===== Rollenwahl =====
 function waehleRolle(r, still){
@@ -358,10 +359,17 @@ document.querySelectorAll('.rolle-karte').forEach(function(k){
 
 // ===== Lightbox =====
 var lupe = document.getElementById('lupe');
-document.querySelectorAll('.lupe-tipp').forEach(function(b){
-  b.addEventListener('click', function(){ lupe.querySelector('img').src = b.src; lupe.classList.add('offen'); });
+var lupeDl = document.getElementById('lupe-dl');
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.lupe-tipp');
+  if (b) {
+    lupe.querySelector('img').src = b.src;
+    lupeDl.href = b.src;
+    lupeDl.download = b.src.split('/').pop();
+    lupe.classList.add('offen');
+  }
 });
-lupe.addEventListener('click', function(){ lupe.classList.remove('offen'); });
+lupe.addEventListener('click', function(e){ if (e.target === lupeDl) return; lupe.classList.remove('offen'); });
 addEventListener('keydown', function(e){ if (e.key === 'Escape') lupe.classList.remove('offen'); });
 
 // ===== Quiz (zwei Serien) =====
