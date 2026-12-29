@@ -545,7 +545,7 @@ function makeQuiz(cfg){
   }
   zeigeFrage();
 }
-function urkundeBild(titel, badge, nm, punkte, max){
+function urkundeBild(titel, badge, nm, punkte, max, zeile){
   var img = new Image();
   img.src = 'img/urkunde-wcf.png';
   img.onload = function(){
@@ -579,7 +579,7 @@ function urkundeBild(titel, badge, nm, punkte, max){
         c.font = f2 + 'px Nunito, sans-serif';
         c.fillText('die ' + badge + ' der We Create Future Playbooks abgeschlossen', cx, y, maxB);
         y += f2*1.55;
-        c.fillText('und ' + titel + ' mit ' + punkte + ' von ' + max + ' Punkten bestanden hat!', cx, y, maxB);
+        c.fillText(zeile || ('und ' + titel + ' mit ' + punkte + ' von ' + max + ' Punkten bestanden hat!'), cx, y, maxB);
         y += f2*2.1;
         c.globalAlpha = 0.65;
         c.fillText(new Date().toLocaleDateString('de-DE') + ' · playbooks.worldcleanup.org', cx, y, maxB);
@@ -1193,7 +1193,7 @@ window.addEventListener("load",function(){
 </script>
 <script>
 window.tafelZeichnen=function(){
-  var min={k:14,r:14,w:11};
+  var min={k:14,r:14,w:11}, fertigN=0, gesamtN=0;
   document.querySelectorAll('.tstat').forEach(function(el){
     var m=el.getAttribute('data-m'), ok=false, s=(typeof QUIZ_SPEICHER!=='undefined')?QUIZ_SPEICHER[m]:null;
     if(m==='dc'){ var n=0; if(s){for(var k in s){if(/^n(10|[1-9])$/.test(k)&&s[k])n++;}} ok=(n>=10); }
@@ -1201,7 +1201,15 @@ window.tafelZeichnen=function(){
     el.textContent= ok?'✅ Erinnerung zurück!':'🧩 noch verloren';
     el.classList.toggle('zurueck',ok);
     var ka=el.closest('a'); if(ka) ka.classList.toggle('fertig',ok);
+    gesamtN++; if(ok) fertigN++;
   });
+  var fin=document.getElementById('finale');
+  if(fin){
+    var alle=(gesamtN===4&&fertigN===4);
+    fin.hidden=!alle;
+    var pt=document.getElementById('pop-tafel');
+    if(alle&&pt&&!pt.hidden&&!window._finKonf){ window._finKonf=true; if(typeof konfetti==='function') konfetti(); }
+  }
 };
 tafelZeichnen(); setTimeout(tafelZeichnen,800);
 </script>
@@ -1293,6 +1301,22 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <a href="mission-2.html"><span class="tnr">Mission 2</span><b>♻️ Recycling</b><span class="tinfo">Vom Müll zum Rohstoff</span><em class="tstat" data-m="r">🧩 noch verloren</em></a>
 <a href="mission-3.html"><span class="tnr">Mission 3</span><b>🌍 World Cleanup Day</b><span class="tinfo">Olfis eigener Tag: der 20. September</span><em class="tstat" data-m="w">🧩 noch verloren</em></a>
 <a href="mission-4.html"><span class="tnr">Mission 4</span><b>💾 Digital Cleanup</b><span class="tinfo">Die Spur ins Unsichtbare</span><em class="tstat" data-m="dc">🧩 noch verloren</em></a>
+</div>
+<div id="finale" hidden style="margin-top:16px;border:3px solid var(--oliv);border-radius:16px;padding:16px 18px;background:rgba(158,201,127,.16)">
+<h3 style="margin:0 0 8px">🧩 Olfis Gedächtnis ist vollständig!</h3>
+<p>Mit dem letzten Erinnerungsstück kommt alles zurück. Olfi schließt die Augen – und erkennt sich wieder: Vor dem großen Blitz war er jemand, der ständig Neues kaufte und alles schnell wieder wegwarf. Der nie genau hinschaute, wohin die Dinge verschwinden. Und der glaubte, dass einer allein sowieso nichts ändern kann.</p>
+<p>Im Müllstrudel trieb auch <strong>sein eigener Müll</strong>. Doch das Monster war nie der Müll – es war das Vergessen. Ihr habt Olfi die vier Stärken zurückgebracht, die ihm damals fehlten:</p>
+<ul style="margin:8px 0 10px">
+<li>🌡️ <strong>Achtsamkeit</strong> – genau hinschauen und verstehen, was um uns herum passiert</li>
+<li>♻️ <strong>Wertschätzung</strong> – nichts ist einfach „weg“, alles hat einen Wert</li>
+<li>🌍 <strong>Selbstwirksamkeit</strong> – gemeinsam können wir wirklich etwas verändern</li>
+<li>💾 <strong>Bewusster Konsum</strong> – auch bei dem achtsam bleiben, was man nicht sieht</li>
+</ul>
+<p>Jetzt ist Olfi ein <strong>besserer Olfi</strong> – mit einem neuen Auftrag: anderen helfen, sich zu erinnern. Jedes Jahr am <strong>20. September</strong> und an jedem Tag dazwischen. Und ihr seid dabei!</p>
+<div id="finale-media"><!-- Platz für Comic-Finale / Video-Outro --></div>
+<p style="margin:12px 0 6px"><strong>🏅 Eure Master-Urkunde:</strong></p>
+<input id="fin-name" placeholder="Dein Name oder Teamname" style="font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);width:min(320px,90%)">
+<p style="margin:10px 0 0"><button type="button" class="knopf" style="font-family:'Patrick Hand',cursive;font-size:1.05rem;padding:8px 18px;border-radius:999px;border:2px solid var(--tinte);background:var(--gelb);color:#2b2545;cursor:pointer" onclick="urkundeBild('Olfis Gedächtnis','vier Missionen',(document.getElementById('fin-name').value.trim()||'…'),4,4,'und Olfis Gedächtnis vollständig zurückgebracht hat!')">🖼️ Master-Urkunde als Bild speichern</button></p>
 </div>
 <details class="geschichte" style="margin-top:14px;background:rgba(138,139,62,.08);border:2px solid var(--oliv);border-radius:14px;padding:10px 16px">
 <summary style="cursor:pointer;font-family:'Patrick Hand',cursive;font-size:1.25rem">📖 Wie alles begann: Olfis Geschichte</summary>
