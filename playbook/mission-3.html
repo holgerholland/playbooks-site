@@ -204,7 +204,8 @@ img[width],video[width]{height:auto !important}
 @media (max-width:700px){.serie2-kopf{grid-template-columns:1fr}}
 .urkunde2{position:relative;border:3px solid var(--tinte);border-radius:14px;overflow:hidden;max-width:560px;margin:14px auto 0}
 .urkunde2 img{width:100%;display:block}
-.urkunde2 .u2{position:absolute;top:36%;left:50%;transform:translateX(-50%);width:74%;text-align:center;color:#2b2545}
+.urkunde2 .u2{position:absolute;top:30.5%;left:50%;transform:translateX(-50%);width:74%;text-align:center;color:#2b2545}
+.urkunde2 .u-kick{font-weight:800;letter-spacing:.04em;font-size:clamp(10px,2.1vw,21px);color:#43415e;margin:0 0 12%}
 .urkunde2 .u-sig{display:block;width:30%;margin:4% auto 0}
 .urkunde2 .u-amt{font-size:clamp(9px,1.7vw,15px);opacity:.75;margin-top:2px}
 .urkunde2 h3{font-size:clamp(20px,4.5vw,42px);margin:0}
@@ -342,7 +343,7 @@ footer{border-top:3px solid var(--tinte);margin-top:44px;padding:22px 0 40px;fon
 <p>Alle Videos: <a href="https://www.youtube.com/channel/UCeIdLLlwoPXKoR-c0CJRZDg/videos" target="_blank" rel="noopener">YouTube-Kanal World Cleanup Day</a>. Externe Videoquellen: Die Sternsinger (Kindermissionswerk), #MoveTheDate Switzerland, BAFU. Bildquellen: World Cleanup, Mystic Art Design.</p>
 </div></footer>
 
-<a class="hoch" href="#start" aria-label="Nach oben">⬆</a>
+<a class="hoch" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false" aria-label="Nach oben">⬆</a>
 <div id="lupe" role="dialog" aria-label="Vergrößertes Bild"><img alt=""><a id="lupe-dl" href="#">⬇️ Bild speichern</a></div>
 <script>
 // ===== Rollenwahl =====
@@ -491,9 +492,9 @@ function makeQuiz(cfg){
       konfetti();
       h += '<p>Trag deinen Namen ein für deine Urkunde:</p>' +
         '<input class="q-name" placeholder="Dein Name" maxlength="60" style="font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);margin:10px 0;width:min(320px,90%)" value="' + zustand.name.replace(/"/g,'&quot;') + '">';
-      h += '<div class="urkunde2"><img src="' + cfg.bild + '" alt=""><div class="u2"><p>Hiermit wird bestätigt, dass</p>' +
+      h += '<div class="urkunde2"><img src="' + cfg.bild + '" alt=""><div class="u2"><p class="u-kick">We Create Future Playbooks</p><p>Hiermit wird bestätigt, dass</p>' +
         '<div class="name u-name">' + (zustand.name || '…') + '</div>' +
-        '<p>' + cfg.titel + ' mit <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Punkten bestanden hat<br>und damit das Olfi-Badge <strong>' + cfg.badge + '</strong> trägt!</p>' +
+        '<p>die <strong>' + cfg.badge + '</strong> der We Create Future Playbooks abgeschlossen<br>und ' + cfg.titel + ' mit <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Punkten bestanden hat!</p>' +
         '<p style="opacity:.7">' + new Date().toLocaleDateString('de-DE') + ' · playbooks.worldcleanup.org</p><img class="u-sig" src="img/unterschrift-hh.png" alt="Unterschrift Holger Holland"><p class="u-amt">Holger Holland · Vorsitzender Let’s Do It Germany e. V.</p></div></div>';
       h += '<div class="qzeile" style="margin-top:10px"><button class="knopf u-save">🖼️ Urkunde als Bild speichern</button></div>';
     } else {
@@ -510,58 +511,7 @@ function makeQuiz(cfg){
     });
     var sv = box.querySelector('.u-save');
     if (sv) sv.addEventListener('click', function(){
-      var img = new Image();
-      img.src = cfg.bild;
-      img.onload = function(){
-        var sig = new Image();
-        sig.src = 'img/unterschrift-hh.png';
-        sig.onload = function(){
-        document.fonts.ready.then(function(){
-          var w = img.naturalWidth, hh = img.naturalHeight;
-          var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
-          var c = cv.getContext('2d');
-          c.drawImage(img, 0, 0);
-          var cx = w/2, f2 = w*0.030, f3 = w*0.055, maxB = w*0.74;
-          c.textAlign = 'center'; c.fillStyle = '#2b2545';
-          var y = hh*0.40;
-          c.font = f2 + 'px Nunito, sans-serif';
-          c.fillText('Hiermit wird bestätigt, dass', cx, y, maxB);
-          y += f3*1.55;
-          c.font = f3 + 'px "Patrick Hand", cursive';
-          var nm = zustand.name || '…';
-          var nw = Math.min(c.measureText(nm).width, maxB*0.9);
-          var bw = Math.max(nw + f3*1.6, w*0.34), bh = f3*1.5, bx = cx - bw/2, by = y - f3*1.08;
-          c.fillStyle = '#f2c94c';
-          c.strokeStyle = '#2b2545'; c.lineWidth = Math.max(2, w*0.0025);
-          c.beginPath(); c.roundRect(bx, by, bw, bh, bh/2); c.fill(); c.stroke();
-          c.fillStyle = '#2b2545';
-          c.fillText(nm, cx, y, maxB*0.86);
-          y += f2*2.7;
-          c.font = f2 + 'px Nunito, sans-serif';
-          c.fillText(cfg.titel + ' mit ' + zustand.richtig + ' von ' + fragen.length + ' Punkten bestanden hat', cx, y, maxB);
-          y += f2*1.55;
-          c.fillText('und damit das Olfi-Badge „' + cfg.badge + '“ trägt!', cx, y, maxB);
-          y += f2*2.1;
-          c.globalAlpha = 0.65;
-          c.fillText(new Date().toLocaleDateString('de-DE') + ' · playbooks.worldcleanup.org', cx, y, maxB);
-          c.globalAlpha = 1;
-          y += f2*1.7;
-          var sw = w*0.28, sh = sw*sig.naturalHeight/sig.naturalWidth;
-          c.drawImage(sig, cx - sw/2, y, sw, sh);
-          y += sh + f2*1.4;
-          c.fillText('Holger Holland', cx, y, maxB);
-          y += f2*1.35;
-          c.globalAlpha = 0.7;
-          c.font = (f2*0.85) + 'px Nunito, sans-serif';
-          c.fillText('Vorsitzender Let’s Do It Germany e. V.', cx, y, maxB);
-          c.globalAlpha = 1;
-          var a = document.createElement('a');
-          a.download = 'Olfi-Urkunde-' + cfg.badge.replace(/\s+/g, '-') + '.png';
-          a.href = cv.toDataURL('image/png');
-          document.body.appendChild(a); a.click(); a.remove();
-        });
-        };
-      };
+      urkundeBild(cfg.titel, cfg.badge, zustand.name || '…', zustand.richtig, fragen.length);
     });
     box.querySelector('.neu').addEventListener('click', function(){
       var name = zustand.name;
@@ -573,6 +523,76 @@ function makeQuiz(cfg){
     });
   }
   zeigeFrage();
+}
+function urkundeBild(titel, badge, nm, punkte, max){
+  var img = new Image();
+  img.src = 'img/urkunde-wcf.png';
+  img.onload = function(){
+    var sig = new Image();
+    sig.src = 'img/unterschrift-hh.png';
+    sig.onload = function(){
+      document.fonts.ready.then(function(){
+        var w = img.naturalWidth, hh = img.naturalHeight;
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+        var c = cv.getContext('2d');
+        c.drawImage(img, 0, 0);
+        var cx = w/2, f2 = w*0.030, f3 = w*0.055, maxB = w*0.74;
+        c.textAlign = 'center';
+        c.fillStyle = '#43415e';
+        c.font = '800 ' + (f2*1.1) + 'px Nunito, sans-serif';
+        c.fillText('We Create Future Playbooks', cx, hh*0.332, maxB);
+        c.fillStyle = '#2b2545';
+        var y = hh*0.40;
+        c.font = f2 + 'px Nunito, sans-serif';
+        c.fillText('Hiermit wird bestÃ¤tigt, dass', cx, y, maxB);
+        y += f3*1.55;
+        c.font = f3 + 'px "Patrick Hand", cursive';
+        var nw = Math.min(c.measureText(nm).width, maxB*0.9);
+        var bw = Math.max(nw + f3*1.6, w*0.34), bh = f3*1.5, bx = cx - bw/2, by = y - f3*1.08;
+        c.fillStyle = '#f2c94c';
+        c.strokeStyle = '#2b2545'; c.lineWidth = Math.max(2, w*0.0025);
+        c.beginPath(); c.roundRect(bx, by, bw, bh, bh/2); c.fill(); c.stroke();
+        c.fillStyle = '#2b2545';
+        c.fillText(nm, cx, y, maxB*0.86);
+        y += f2*2.7;
+        c.font = f2 + 'px Nunito, sans-serif';
+        c.fillText('die ' + badge + ' der We Create Future Playbooks abgeschlossen', cx, y, maxB);
+        y += f2*1.55;
+        c.fillText('und ' + titel + ' mit ' + punkte + ' von ' + max + ' Punkten bestanden hat!', cx, y, maxB);
+        y += f2*2.1;
+        c.globalAlpha = 0.65;
+        c.fillText(new Date().toLocaleDateString('de-DE') + ' Â· playbooks.worldcleanup.org', cx, y, maxB);
+        c.globalAlpha = 1;
+        y += f2*1.7;
+        var sw = w*0.28, sh = sw*sig.naturalHeight/sig.naturalWidth;
+        c.drawImage(sig, cx - sw/2, y, sw, sh);
+        y += sh + f2*1.4;
+        c.fillText('Holger Holland', cx, y, maxB);
+        y += f2*1.35;
+        c.globalAlpha = 0.7;
+        c.font = (f2*0.85) + 'px Nunito, sans-serif';
+        c.fillText('Vorsitzender Let’s Do It Germany e. V.', cx, y, maxB);
+        c.globalAlpha = 1;
+        var a = document.createElement('a');
+        a.download = 'Olfi-Urkunde-' + badge.replace(/\s+/g, '-') + '.png';
+        a.href = cv.toDataURL('image/png');
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    };
+  };
+}
+function wcfDaten(){
+  var q = QUIZ_SPEICHER || {};
+  function m(st, max, min){ st = st || {}; var p = st.fertig ? (st.richtig||0) : (st.richtig||0);
+    return { score: p, max: max, passed: !!(st.fertig && p >= min) }; }
+  var dc = q.dc || {}, n = 0;
+  for (var k in dc){ if (k.charAt(0) === 'n' && dc[k]) n++; }
+  var d = { v: 1, source: 'playbooks', created: new Date().toISOString(),
+    name: (q.k && q.k.name) || (q.r && q.r.name) || (q.w && q.w.name) || (dc.name) || '',
+    missions: { climate: m(q.k, 20, 14), recycling: m(q.r, 20, 14), wcd: m(q.w, 15, 11),
+      digital: { score: n, max: 10, passed: n === 10 } } };
+  d.master_passed = d.missions.climate.passed && d.missions.recycling.passed && d.missions.wcd.passed && d.missions.digital.passed;
+  return d;
 }
 var QUIZ_KLIMA = [
  {
@@ -951,8 +971,18 @@ function initDigital(gesp){
     if (b) b.style.width = (n / felder.length * 100) + '%';
     var fertig = (n === felder.length);
     document.getElementById('dc-badge').style.display = fertig ? 'block' : 'none';
+    var du = document.getElementById('dc-urkunde');
+    if (du) du.hidden = !fertig;
     if (fertig && frisch && !st._gefeiert){ st._gefeiert = true; konfetti(); sichern(); }
     if (!fertig && st._gefeiert){ st._gefeiert = false; }
+  }
+  var dn = document.getElementById('dcu-name');
+  if (dn){
+    dn.value = st.name || '';
+    dn.addEventListener('input', function(){ st.name = dn.value; sichern(); });
+    document.getElementById('dcu-save').addEventListener('click', function(){
+      urkundeBild('Olfis 10 Aufräum-Challenges', 'Mission Digital Cleanup', dn.value || '…', 10, 10);
+    });
   }
   felder.forEach(function(f){
     f.checked = !!st[f.dataset.nr];
@@ -982,6 +1012,14 @@ function initCode(){
       navigator.clipboard.writeText(ta.value).then(function(){ kopie.textContent = '✔ Kopiert!'; }).catch(function(){ try { document.execCommand('copy'); kopie.textContent = '✔ Kopiert!'; } catch(e){} });
     } else { try { document.execCommand('copy'); kopie.textContent = '✔ Kopiert!'; } catch(e){} }
   });
+  var wj = document.getElementById('wcf-json');
+  if (wj) wj.addEventListener('click', function(){
+    var d = wcfDaten();
+    var a = document.createElement('a');
+    a.download = 'playbooks-wcf-status.json';
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(d, null, 2));
+    document.body.appendChild(a); a.click(); a.remove();
+  });
   lade.addEventListener('click', function(){
     var v = document.getElementById('code-ein').value.trim();
     if (v.indexOf('OLFI1.') !== 0){ meld.textContent = 'Hmm, das sieht nicht nach einem Olfi-Code aus (er beginnt mit OLFI1.).'; return; }
@@ -1002,9 +1040,9 @@ function start(d){ d = d || {};
   initCode();
   var r0 = d.rolle; if (!r0){ try { r0 = localStorage.getItem('olfi-rolle'); } catch(e){} }
   if (r0) waehleRolle(r0, true);
-  makeQuiz({key:"k", daten:QUIZ_KLIMA, balken:"q-balken", inhalt:"q-inhalt", min:14, titel:"das Olfi-Klima-Quiz", bild:"img/urkunde-wcd.png", badge:"Mission Klima", alt:d.k});
-  makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/urkunde-wcd.png", badge:"Mission Recycling", alt:d.r});
-  makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/urkunde-wcd.png", badge:"Mission World Cleanup Day", alt:d.w});
+  makeQuiz({key:"k", daten:QUIZ_KLIMA, balken:"q-balken", inhalt:"q-inhalt", min:14, titel:"das Olfi-Klima-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission Klima", alt:d.k});
+  makeQuiz({key:"r", daten:QUIZ_RECYCLING, balken:"q2-balken", inhalt:"q2-inhalt", min:14, titel:"das Olfi-Recycling-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission Recycling", alt:d.r});
+  makeQuiz({key:"w", daten:QUIZ_WCD, balken:"q3-balken", inhalt:"q3-inhalt", min:11, titel:"das Olfi-WCD-Quiz", bild:"img/urkunde-wcf.png", badge:"Mission World Cleanup Day", alt:d.w});
   ["k","r","w","dc"].forEach(function(x){ if(!QUIZ_SPEICHER[x] && d[x]) QUIZ_SPEICHER[x]=d[x]; });
   if (window.tafelZeichnen) tafelZeichnen();
   gratZeigen();
@@ -1308,8 +1346,10 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <h4 style="font-size:1.15rem;margin:18px 0 8px">📎 Material zur Mission</h4>
 <img class="tb-illu" src="img/deko-litfass.png" alt="Litfaßsäule" loading="lazy">
 <ul style="margin:0 0 6px;padding-left:22px">
-<li><a href="img/fibel-orga-poster.jpg" download="Muellfibel-Seite-1-Orga-Team.jpg">Die kleine Müllfibel – Seite 1: fürs Orga-Team (Bild)</a></li>
-<li><a href="img/fibel-kids-poster.jpg" download="Muellfibel-Seite-2-Schuelerinnen-und-Schueler.jpg">Die kleine Müllfibel – Seite 2: für Schüler:innen (Bild)</a></li>
+<li><a href="material/Muellfibel-Orga-Team-A4.pdf" target="_blank" rel="noopener">Die kleine Müllfibel fürs Orga-Team – A4, 6 Seiten (PDF)</a></li>
+<li><a href="material/Muellfibel-Schuelerinnen-A4.pdf" target="_blank" rel="noopener">Die kleine Müllfibel für Schüler:innen – A4, 6 Seiten (PDF)</a></li>
+<li><a href="material/Muellfibel-Orga-Team-Poster.pdf" target="_blank" rel="noopener">Müllfibel Orga-Team als Poster – Vorder- und Rückseite (PDF)</a></li>
+<li><a href="material/Muellfibel-Schuelerinnen-Poster.pdf" target="_blank" rel="noopener">Müllfibel Schüler:innen als Poster – Vorder- und Rückseite (PDF)</a></li>
 <li><a href="material/Arbeitsblatt-Olfi-und-der-WCD.pdf" target="_blank" rel="noopener">Arbeitsblatt: Olfi und der World Cleanup Day (PDF)</a></li>
 <li><a href="material/Quiz-Olfi-am-WCD.pdf" target="_blank" rel="noopener">Quiz zum Ausdrucken: Olfi am World Cleanup Day (PDF)</a></li>
 <li><a href="https://www.worldcleanupday.de/mach-mit/anleitung/download/" target="_blank" rel="noopener">Anleitungen &amp; Material zum Download (worldcleanupday.de)</a></li>
@@ -1321,7 +1361,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <div class="code-kasten">
 <button type="button" class="code-knopf" id="code-mach">Code erzeugen</button>
 <button type="button" class="code-knopf" id="code-kopie" style="display:none">📋 Kopieren</button>
-<a class="code-knopf" id="code-mail" style="display:none;text-decoration:none" href="#">📧 Per Mail an mich senden</a>
+<a class="code-knopf" id="code-mail" style="display:none;text-decoration:none" href="#">📧 Per Mail an mich senden</a> <button type="button" class="code-knopf" id="wcf-json">🧾 WCF-Datensatz (JSON)</button>
 <div id="code-aus-halter" style="display:none;margin-top:8px"><textarea id="code-aus" readonly></textarea></div>
 <p style="margin:14px 0 6px"><strong>Du hast schon einen Code?</strong></p>
 <textarea id="code-ein" placeholder="OLFI1.…"></textarea>
