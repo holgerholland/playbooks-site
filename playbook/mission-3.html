@@ -1593,9 +1593,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var st=lektStand(), n=0;
     felder.forEach(function(c){ c.checked=!!st[c.dataset.s]; if(c.checked)n++; });
     var q=quizOk(); if(q)n++;
-    var gesamt=felder.length+1;
+    var lsecs=Array.prototype.slice.call(document.querySelectorAll('#pop-lektionen section.lektion'));
+    lsecs.forEach(function(s){ if(st[s.id])n++; });
+    var gesamt=felder.length+lsecs.length+1;
     var z=document.getElementById('schritte-stand');
-    if(z) z.textContent=n+' von '+gesamt+' erledigt (8 Schritte + Cleanup + Quiz)'+((st.cleanup&&q)?' – ihr seid echte Umweltheld:innen! 🎉':'');
+    if(z) z.textContent=n+' von '+gesamt+' erledigt (Lektionen + 8 Schritte + Cleanup + Quiz)'+((n===gesamt)?' – ihr seid echte Umweltheld:innen! 🎉':'');
     var b=document.getElementById('schritte-balken');
     if(b) b.style.width=Math.round(n/gesamt*100)+'%';
     var n8=0;
