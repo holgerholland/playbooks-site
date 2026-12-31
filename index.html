@@ -43,7 +43,7 @@ a{color:var(--blau)}
 .karte .nr{display:inline-block;font-family:'Patrick Hand',cursive;background:var(--tinte);color:#fff;border-radius:999px;padding:1px 12px;font-size:.95rem;margin-bottom:6px}
 .karte p{margin:.3em 0 0;font-size:.98rem}
 .karte .badge{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:700;background:rgba(242,201,76,.35);border:1.5px solid var(--tinte);border-radius:999px;padding:2px 10px}
-.karte.storybuch img{object-fit:contain;background:#fdf4da;padding:10px 14px 0}
+.karte.storybuch img{object-fit:contain;background:#fdf4da;padding:10px 14px 0}.karte.storybuch.gesperrt img{filter:grayscale(1);opacity:.7}.karte.storybuch.gesperrt{filter:saturate(.5)}.karte.storybuch.gesperrt h3::after{content:" \1F512"}
 /* So funktioniert's */
 .schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:24px}
 .schritt{background:#fff;border:3px solid var(--tinte);border-radius:16px;padding:18px 20px}
@@ -100,7 +100,7 @@ img[width]{height:auto !important}
 <p>Bevor alles begann, war Olfi jemand wie wir: Er kaufte gern Neues, benutzte es kurz – und warf es schnell wieder weg. Wohin seine Sachen verschwanden? Da schaute er nie hin. Aber weggeworfene Dinge sind nicht weg: Der Wind trug sie in die Flüsse, die Flüsse trugen sie ins Meer, und die großen Meeresströmungen schoben sie jahrelang vor sich her – bis alles, was Olfi je vergessen hatte, an einem einzigen Ort schwamm: im <strong>Great Pacific Garbage Patch</strong>, dem größten Müllstrudel der Welt.</p>
 <p>Dann kam ein 20. September – der World Cleanup Day. Millionen Menschen auf der ganzen Welt sammelten gleichzeitig Müll: an Stränden, in Wäldern, in Städten. Ihre gemeinsame Kraft setzte eine gewaltige Energie frei. Ein Blitz zuckte über den Ozean und schlug mitten in den Strudel ein – <strong>BOOM!</strong> In diesem Augenblick geschah das Unglaubliche: All die vergessenen Dinge erinnerten sich an den, der sie vergessen hatte, und fügten sich zusammen. Olfi erwachte mitten im Meer – ein Monster aus seinen eigenen weggeworfenen Sachen. Und weil er nur noch aus Bruchstücken bestand, war auch sein Gedächtnis in tausend Stücke zerbrochen.</p>
 <p>Genau darum geht es in diesen Playbooks: <strong>Mit jeder Mission, die du abschließt, kehrt ein Stück von Olfis Erinnerung zurück.</strong> Mission für Mission hilfst du Olfi herauszufinden, wer er war – und wer er sein will. Und nebenbei wirst du selbst zur Expertin oder zum Experten für unseren Planeten.</p>
-<p>📖 <strong><a href="playbook/material/Olfi-Storybook.pdf?v=3" target="_blank">Olfis ganze Geschichte als Storybook (PDF)</a></strong> – zum Lesen, Ausdrucken und Weitererzählen.</p>
+<p>📖 <span class="sb-zu">🔒 <strong>Olfis ganze Geschichte – Storybook &amp; Film</strong>: wird freigeschaltet, sobald alle 4 Missionen geschafft sind.</span><span class="sb-auf" hidden><strong><a href="playbook/material/Olfi-Storybook.pdf?v=3" target="_blank">Olfis ganze Geschichte als Storybook (PDF)</a></strong> · <a href="playbook/material/olfi-outro.mp4" target="_blank">🎬 Olfis Film</a> – freigeschaltet! 🎉</span></p>
 <p><strong>Die vier Missionen bauen aufeinander auf</strong> – am besten spielt ihr sie der Reihe nach: erst verstehen, dann handeln.</p>
     </div>
   </div>
@@ -111,12 +111,14 @@ img[width]{height:auto !important}
     <h2>Vier Missionen – eine Geschichte</h2>
     <p style="max-width:44em">Olfi erwachte an einem 20. September mitten im größten Müllstrudel der Welt – ohne Erinnerung. Mit jeder Mission, die Kinder abschließen, kehrt ein Stück davon zurück. Und nebenbei werden sie selbst zu Expertinnen und Experten für unseren Planeten.</p>
     <div class="missionen">
-      <a class="karte storybuch" href="playbook/material/Olfi-Storybook.pdf?v=3" target="_blank">
+      <a class="karte storybuch gesperrt" id="karte-sb" href="#missionen" target="_blank">
         <img src="img/olfi-erklaert.png" alt="Olfi zeigt nach oben" width="1000" height="860">
-        <div class="inhalt"><span class="nr" style="background:var(--gelb);color:#2b2545">Zuerst lesen!</span>
+        <div class="inhalt"><span class="nr" style="background:var(--gelb);color:#2b2545">🏆 Belohnung</span>
           <h3>Olfis Geschichte</h3>
-          <p>Wie kam Olfi in den Müllstrudel – und warum hat er sein Gedächtnis verloren? Die ganze Geschichte als Storybook: zum Lesen, Vorlesen und Ausdrucken.</p>
-          <span class="badge">📖 Storybook als PDF</span>
+          <p class="sb-zu">🔒 Das ganze Storybook und Olfis Film werden freigeschaltet, sobald alle 4 Missionen geschafft sind. Erst spielen – dann lesen!</p>
+          <p class="sb-auf" hidden>🎉 Alle 4 Missionen geschafft! Hier ist Olfis ganze Geschichte – zum Lesen, Vorlesen und Ausdrucken.</p>
+          <span class="badge sb-zu">🔒 Noch gesperrt</span>
+          <span class="badge sb-auf" hidden>📖 Storybook als PDF</span>
         </div>
       </a>
       <a class="karte" href="playbook/">
@@ -210,5 +212,32 @@ img[width]{height:auto !important}
   </div>
 </footer>
 
+<script>
+(function(){
+  function fertig(){
+    try{
+      var s = JSON.parse(localStorage.getItem('olfi-stand')||'{}');
+      function q(m,min){ return !!(s[m] && s[m].fertig && s[m].richtig >= min); }
+      var d = s.dc||{}, n = 0;
+      for (var k in d){ if (/^n(10|[1-9])$/.test(k) && d[k]) n++; }
+      return q('k',14) && q('r',14) && q('w',11) && n >= 10;
+    } catch(e){ return false; }
+  }
+  var karte = document.getElementById('karte-sb');
+  function zeigen(){
+    var auf = fertig();
+    document.querySelectorAll('.sb-zu').forEach(function(e){ e.hidden = auf; });
+    document.querySelectorAll('.sb-auf').forEach(function(e){ e.hidden = !auf; });
+    if (karte){
+      karte.classList.toggle('gesperrt', !auf);
+      if (auf) karte.setAttribute('href','playbook/material/Olfi-Storybook.pdf?v=3');
+      else karte.setAttribute('href','#missionen');
+    }
+  }
+  if (karte) karte.addEventListener('click', function(e){ if (!fertig()) e.preventDefault(); });
+  zeigen();
+  setInterval(zeigen, 4000);
+})();
+</script>
 </body>
 </html>

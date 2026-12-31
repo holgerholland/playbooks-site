@@ -1274,7 +1274,7 @@ tafelZeichnen(); setTimeout(tafelZeichnen,800);
 <p>Bevor alles begann, war Olfi jemand wie wir: Er kaufte gern Neues, benutzte es kurz – und warf es schnell wieder weg. Wohin seine Sachen verschwanden? Da schaute er nie hin. Aber weggeworfene Dinge sind nicht weg: Der Wind trug sie in die Flüsse, die Flüsse trugen sie ins Meer, und die großen Meeresströmungen schoben sie jahrelang vor sich her – bis alles, was Olfi je vergessen hatte, an einem einzigen Ort schwamm: im <strong>Great Pacific Garbage Patch</strong>, dem größten Müllstrudel der Welt.</p>
 <p>Dann kam ein 20. September – der World Cleanup Day. Millionen Menschen auf der ganzen Welt sammelten gleichzeitig Müll: an Stränden, in Wäldern, in Städten. Ihre gemeinsame Kraft setzte eine gewaltige Energie frei. Ein Blitz zuckte über den Ozean und schlug mitten in den Strudel ein – <strong>BOOM!</strong> In diesem Augenblick geschah das Unglaubliche: All die vergessenen Dinge erinnerten sich an den, der sie vergessen hatte, und fügten sich zusammen. Olfi erwachte mitten im Meer – ein Monster aus seinen eigenen weggeworfenen Sachen. Und weil er nur noch aus Bruchstücken bestand, war auch sein Gedächtnis in tausend Stücke zerbrochen.</p>
 <p>Genau darum geht es in diesen Playbooks: <strong>Mit jeder Mission, die du abschließt, kehrt ein Stück von Olfis Erinnerung zurück.</strong> Mission für Mission hilfst du Olfi herauszufinden, wer er war – und wer er sein will. Und nebenbei wirst du selbst zur Expertin oder zum Experten für unseren Planeten.</p>
-<p>📖 <strong><a href="material/Olfi-Storybook.pdf?v=3" target="_blank">Olfis ganze Geschichte als Storybook (PDF)</a></strong> – zum Lesen, Ausdrucken und Weitererzählen.</p>
+<p>📖 <span class="sb-zu">🔒 <strong>Olfis ganze Geschichte – Storybook &amp; Film</strong>: wird freigeschaltet, sobald alle 4 Missionen geschafft sind.</span><span class="sb-auf" hidden><strong><a href="material/Olfi-Storybook.pdf?v=3" target="_blank">Olfis ganze Geschichte als Storybook (PDF)</a></strong> · <a href="material/olfi-outro.mp4" target="_blank">🎬 Olfis Film</a> – freigeschaltet! 🎉</span></p>
 </div>
 <figure style="flex:0 1 220px;margin:0"><img src="img/olfi-puppe.jpg" alt="Der echte Olfi: eine grüne Klappmaulpuppe mit gelben Haaren und World-Cleanup-Day-Weste" loading="lazy" style="width:100%;border-radius:12px;border:2px solid var(--tinte)" width="1000" height="1500"><figcaption class="quelle">Der echte Olfi – als Puppe besucht er Schulen und Cleanups.</figcaption></figure>
 </div>
@@ -1436,6 +1436,33 @@ function lektReset(){
   lektZeichnen();
 }
 document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,80)});
+</script>
+<script>
+(function(){
+  function fertig(){
+    try{
+      var s = JSON.parse(localStorage.getItem('olfi-stand')||'{}');
+      function q(m,min){ return !!(s[m] && s[m].fertig && s[m].richtig >= min); }
+      var d = s.dc||{}, n = 0;
+      for (var k in d){ if (/^n(10|[1-9])$/.test(k) && d[k]) n++; }
+      return q('k',14) && q('r',14) && q('w',11) && n >= 10;
+    } catch(e){ return false; }
+  }
+  var karte = document.getElementById('karte-sb');
+  function zeigen(){
+    var auf = fertig();
+    document.querySelectorAll('.sb-zu').forEach(function(e){ e.hidden = auf; });
+    document.querySelectorAll('.sb-auf').forEach(function(e){ e.hidden = !auf; });
+    if (karte){
+      karte.classList.toggle('gesperrt', !auf);
+      if (auf) karte.setAttribute('href','playbook/material/Olfi-Storybook.pdf?v=3');
+      else karte.setAttribute('href','#missionen');
+    }
+  }
+  if (karte) karte.addEventListener('click', function(e){ if (!fertig()) e.preventDefault(); });
+  zeigen();
+  setInterval(zeigen, 4000);
+})();
 </script>
 </body>
 </html>
