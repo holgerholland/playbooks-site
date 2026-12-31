@@ -1590,7 +1590,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var st=lektStand(), n=0;
     felder.forEach(function(c){ c.checked=!!st[c.dataset.s]; if(c.checked)n++; });
     var z=document.getElementById('schritte-stand');
-    if(z) z.textContent=n+' von '+felder.length+' erledigt'+(st.cleanup?' – ihr seid echte Umweltheld:innen! 🎉':'');
+    if(z) z.textContent=n+' von '+felder.length+' erledigt (8 Schritte + euer Cleanup)'+(st.cleanup?' – ihr seid echte Umweltheld:innen! 🎉':'');
     var b=document.getElementById('schritte-balken');
     if(b) b.style.width=Math.round(n/felder.length*100)+'%';
     var n8=0;
