@@ -1525,7 +1525,7 @@ function lektZeichnen(){
   var z=document.getElementById('lekt-stand');
   if(z) z.textContent=done+' von '+secs.length+' Lektionen gecheckt'+(done===secs.length?' – stark! 🎉':'');
   var nav=Array.prototype.slice.call(document.querySelectorAll('.nav2 button')).filter(function(x){return x.textContent.indexOf('Lektionen')>-1})[0];
-  if(nav) nav.textContent='📚 Lektionen '+done+'/'+secs.length;
+  if(nav) nav.textContent='📚 Lektionen';
   /* Stream-Knöpfe spiegeln den Lektionsstand */
   Array.prototype.slice.call(document.querySelectorAll('.wv button[onclick*="lektionAuf"]')).forEach(function(b){
     var m=(b.getAttribute('onclick')||'').match(/lektionAuf\('([^']+)'\)/);
@@ -1597,13 +1597,11 @@ document.addEventListener('DOMContentLoaded',function(){
     lsecs.forEach(function(s){ if(st[s.id])n++; });
     var gesamt=felder.length+lsecs.length+1;
     var z=document.getElementById('schritte-stand');
-    if(z) z.textContent=n+' von '+gesamt+' erledigt (Lektionen + 8 Schritte + Cleanup + Quiz)'+((n===gesamt)?' – ihr seid echte Umweltheld:innen! 🎉':'');
+    if(z) z.textContent=n+' von '+gesamt+' erledigt'+((n===gesamt)?' – ihr seid echte Umweltheld:innen! 🎉':'');
     var b=document.getElementById('schritte-balken');
     if(b) b.style.width=Math.round(n/gesamt*100)+'%';
-    var n8=0;
-    felder.forEach(function(c){ if(c.checked && c.dataset.s!=='cleanup') n8++; });
     var navS=document.getElementById('nav-schritte');
-    if(navS) navS.textContent='🧭 8 Schritte '+n8+'/8'+(st.cleanup?' 🎉':'');
+    if(navS) navS.textContent='🧭 Mission '+n+'/'+gesamt+((n===gesamt)?' 🎉':'');
   }
   felder.forEach(function(c){
     c.addEventListener('change',function(){
