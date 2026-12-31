@@ -43,7 +43,7 @@ a{color:var(--blau)}
 .karte .nr{display:inline-block;font-family:'Patrick Hand',cursive;background:var(--tinte);color:#fff;border-radius:999px;padding:1px 12px;font-size:.95rem;margin-bottom:6px}
 .karte p{margin:.3em 0 0;font-size:.98rem}
 .karte .badge{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:700;background:rgba(242,201,76,.35);border:1.5px solid var(--tinte);border-radius:999px;padding:2px 10px}
-.karte.storybuch img{object-fit:contain;background:#fdf4da;padding:10px 14px 0}.karte.mgesperrt{filter:grayscale(1);opacity:.85}.karte.mgesperrt .badge{background:rgba(43,37,69,.08)}.karte.mfertig{border-color:#2e6b1f;box-shadow:5px 5px 0 rgba(46,107,31,.25)}.karte.mfertig h3::after{content:" \2705"}.karte .mhinweis{display:block;margin-top:8px;font-size:.85rem;font-weight:700;color:#2b2545;opacity:.8}[hidden]{display:none!important}.karte.storybuch.gesperrt img{filter:grayscale(1);opacity:.7}.karte.storybuch.gesperrt{filter:saturate(.5)}.karte.storybuch.gesperrt h3::after{content:" \1F512"}
+.karte.storybuch img{object-fit:contain;background:#fdf4da;padding:10px 14px 0}.karte.mgesperrt{filter:grayscale(1);opacity:.85}.karte.mgesperrt .badge{background:rgba(43,37,69,.08)}.karte.mfertig{border-color:#2e6b1f;box-shadow:5px 5px 0 rgba(46,107,31,.25)}.karte.mfertig h3::after{content:" \2705"}.karte .mhinweis{display:block;margin-top:8px;font-size:.85rem;font-weight:700;color:#2b2545;opacity:.8}[hidden]{display:none!important}.karte.mdran img{filter:grayscale(.9);opacity:.92}.karte .mstart{display:inline-block;margin-top:10px;font-size:.9rem;font-weight:700;background:var(--gelb);color:#2b2545;border:2px solid var(--tinte);border-radius:999px;padding:3px 14px}.karte.storybuch.gesperrt img{filter:grayscale(1);opacity:.7}.karte.storybuch.gesperrt{filter:saturate(.5)}.karte.storybuch.gesperrt h3::after{content:" \1F512"}
 /* So funktioniert's */
 .schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:24px}
 .schritt{background:#fff;border:3px solid var(--tinte);border-radius:16px;padding:18px 20px}
@@ -239,15 +239,24 @@ img[width]{height:auto !important}
     var st = stand();
     var frei = {1: true, 2: st.m1, 3: st.m1 && st.m2, 4: st.m1 && st.m2};
     var tipp = {2: 'Olfi empfiehlt: erst Mission 1', 3: 'Olfi empfiehlt: erst Mission 1 und 2', 4: 'Olfi empfiehlt: erst Mission 1 und 2'};
+    var naechste = 0;
+    for (var i = 1; i <= 4; i++){ if (!st['m'+i] && frei[i]){ naechste = i; break; } }
+    var schonWas = st.m1 || st.m2 || st.m3 || st.m4;
     document.querySelectorAll('.karte[data-mnr]').forEach(function(a){
       var nr = +a.dataset.mnr, geschafft = st['m'+nr];
       a.classList.toggle('mfertig', !!geschafft);
-      a.classList.toggle('mgesperrt', !geschafft && !frei[nr]);
+      a.classList.toggle('mdran', !geschafft && nr === naechste);
+      a.classList.toggle('mgesperrt', !geschafft && nr !== naechste && !frei[nr]);
       var hin = a.querySelector('.mhinweis');
-      if (!geschafft && !frei[nr]){
+      if (!geschafft && nr !== naechste && !frei[nr]){
         if (!hin){ hin = document.createElement('span'); hin.className = 'mhinweis'; a.querySelector('.inhalt').appendChild(hin); }
         hin.textContent = '\uD83D\uDD12 ' + tipp[nr];
       } else if (hin){ hin.remove(); }
+      var start = a.querySelector('.mstart');
+      if (!geschafft && nr === naechste){
+        if (!start){ start = document.createElement('span'); start.className = 'mstart'; a.querySelector('.inhalt').appendChild(start); }
+        start.textContent = schonWas ? '\u25B6 Hier geht\u2019s weiter' : '\u25B6 Hier starten';
+      } else if (start){ start.remove(); }
     });
   }
   document.querySelectorAll('.karte[data-mnr]').forEach(function(a){
