@@ -525,7 +525,7 @@ function makeQuiz(cfg){
     } else {
       h += '<p>Für die Urkunde brauchst du mindestens ' + cfg.min + ' richtige Antworten. Schau oben in die 📚 Lektionen und in Olfis Geschichte – dann klappt es bestimmt!</p>';
     }
-    h += '<div class="qzeile" style="margin-top:14px"><button class="knopf neu">Quiz neu starten</button></div>';
+    h += '<div class="qzeile" style="margin-top:14px"><button class="knopf" onclick="popZu()">✅ Weiter – Quiz schließen</button> <button class="knopf neu">Quiz neu starten</button></div>';
     box.innerHTML = h;
     var inp = box.querySelector('.q-name');
     if (inp) inp.addEventListener('input', function(){
