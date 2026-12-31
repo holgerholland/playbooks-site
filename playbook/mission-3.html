@@ -1586,13 +1586,18 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(lektZeichnen,
 document.addEventListener('DOMContentLoaded',function(){
   var felder=Array.prototype.slice.call(document.querySelectorAll('.s-check input'));
   if(!felder.length)return;
+  function quizOk(){
+    try{ var s=JSON.parse(localStorage.getItem('olfi-stand')||'{}'); return !!(s.w && s.w.fertig && s.w.richtig>=11); }catch(e){ return false; }
+  }
   function zeichnen(){
     var st=lektStand(), n=0;
     felder.forEach(function(c){ c.checked=!!st[c.dataset.s]; if(c.checked)n++; });
+    var q=quizOk(); if(q)n++;
+    var gesamt=felder.length+1;
     var z=document.getElementById('schritte-stand');
-    if(z) z.textContent=n+' von '+felder.length+' erledigt (8 Schritte + euer Cleanup)'+(st.cleanup?' – ihr seid echte Umweltheld:innen! 🎉':'');
+    if(z) z.textContent=n+' von '+gesamt+' erledigt (8 Schritte + Cleanup + Quiz)'+((st.cleanup&&q)?' – ihr seid echte Umweltheld:innen! 🎉':'');
     var b=document.getElementById('schritte-balken');
-    if(b) b.style.width=Math.round(n/felder.length*100)+'%';
+    if(b) b.style.width=Math.round(n/gesamt*100)+'%';
     var n8=0;
     felder.forEach(function(c){ if(c.checked && c.dataset.s!=='cleanup') n8++; });
     var navS=document.getElementById('nav-schritte');
@@ -1606,6 +1611,7 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   });
   setTimeout(zeichnen,120);
+  setInterval(zeichnen,4000);
 });
 </script>
 <script>
