@@ -446,7 +446,10 @@ function makeQuiz(cfg){
   var zustand = { i:0, richtig:0, fertig:false, name:'' };
   if (cfg.alt && typeof cfg.alt.i === 'number'){ zustand = cfg.alt; }
   QUIZ_SPEICHER[cfg.key] = zustand;
-  var fragen = mischen(cfg.daten.slice());
+  if (!zustand.folge || zustand.folge.length !== cfg.daten.length){
+    zustand.folge = mischen(cfg.daten.map(function(_, ix){ return ix; }));
+  }
+  var fragen = zustand.folge.map(function(ix){ return cfg.daten[ix]; });
   var beantwortet = false;
 
   function zeigeFrage(){
@@ -504,7 +507,9 @@ function makeQuiz(cfg){
   }
 
   function zeigeErgebnis(){
-    zustand.fertig = true; sichern();
+    zustand.fertig = true;
+    if (zustand.richtig > fragen.length) zustand.richtig = fragen.length;
+    sichern();
     balken.style.width = '100%';
     var bestanden = zustand.richtig >= cfg.min;
     var h = '<p class="frage">' + (bestanden ? '🎉 Geschafft!' : '💪 Fast geschafft!') + ' Du hast <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Fragen richtig beantwortet.</p>';
@@ -514,7 +519,7 @@ function makeQuiz(cfg){
         '<input class="q-name" placeholder="Dein Name" maxlength="60" style="font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--tinte);border-radius:10px;background:var(--karte);color:var(--tinte);margin:10px 0;width:min(320px,90%)" value="' + zustand.name.replace(/"/g,'&quot;') + '">';
       h += '<div class="urkunde2"><img src="' + cfg.bild + '" alt=""><div class="u2"><p class="u-kick">We Create Future Playbooks</p><p>Hiermit wird bestätigt, dass</p>' +
         '<div class="name u-name">' + (zustand.name || '…') + '</div>' +
-        '<p>die <strong>' + cfg.badge + '</strong> der We Create Future Playbooks abgeschlossen<br>und ' + cfg.titel + ' mit <strong>' + zustand.richtig + ' von ' + fragen.length + '</strong> Punkten bestanden hat!</p>' +
+        '<p>die <strong>' + cfg.badge + '</strong> der We Create Future Playbooks abgeschlossen<br>und ' + cfg.titel + ' bestanden hat!</p>' +
         '<p style="opacity:.7">' + new Date().toLocaleDateString('de-DE') + ' · playbooks.worldcleanup.org</p><img class="u-sig" src="img/unterschrift-hh.png" alt="Unterschrift Holger Holland"><p class="u-amt">Holger Holland · Vorsitzender Let’s Do It Germany e. V.</p></div></div>';
       h += '<div class="qzeile" style="margin-top:10px"><button class="knopf u-save">🖼️ Urkunde als Bild speichern</button></div>';
     } else {
@@ -531,13 +536,14 @@ function makeQuiz(cfg){
     });
     var sv = box.querySelector('.u-save');
     if (sv) sv.addEventListener('click', function(){
-      urkundeBild(cfg.titel, cfg.badge, zustand.name || '…', zustand.richtig, fragen.length);
+      urkundeBild(cfg.titel, cfg.badge, zustand.name || '…', zustand.richtig, fragen.length, 'und ' + cfg.titel + ' bestanden hat!');
     });
     box.querySelector('.neu').addEventListener('click', function(){
       var name = zustand.name;
       zustand = { i:0, richtig:0, fertig:false, name:name, offen:[], runde2:false, j:0 };
+      zustand.folge = mischen(cfg.daten.map(function(_, ix){ return ix; }));
       QUIZ_SPEICHER[cfg.key] = zustand;
-      fragen = mischen(fragen.slice());
+      fragen = zustand.folge.map(function(ix){ return cfg.daten[ix]; });
       sichern();
       zeigeFrage();
     });
